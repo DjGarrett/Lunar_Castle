@@ -166,6 +166,12 @@
       color: #cffafe;
     }
 
+    .love-bar-fill {
+      background: linear-gradient(90deg, #ec4899 0%, #d946ef 58%, #fde047 100%);
+      box-shadow: 0 0 10px rgba(236, 72, 153, 0.45);
+      transition: width 0.25s ease;
+    }
+
     .castle-canvas {
       display: block;
       width: 100%;
@@ -341,7 +347,7 @@
       </div>
 
       <div id="inspector-bar" class="glass-panel rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div id="inspector-content" class="space-y-1">
+        <div id="inspector-content" class="space-y-1 flex-1 min-w-0">
           <div class="text-xs uppercase tracking-wider text-amber-300/80">Inspector del Castillo</div>
           <div class="text-sm opacity-85">Selecciona una zona o una integrante en el corredor para ver su estado y moverla.</div>
         </div>
@@ -380,6 +386,7 @@
           <select id="roster-sort" aria-label="Ordenar plantilla" class="bg-black/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-purple-100">
             <option value="energy_desc">Ordenar: Mayor energía</option>
             <option value="energy_asc">Ordenar: Menor energía</option>
+            <option value="affinity_desc">Ordenar: Mayor afinidad</option>
             <option value="charm_desc">Ordenar: Mayor encanto</option>
             <option value="service_desc">Ordenar: Mayor servicio</option>
             <option value="salary_desc">Ordenar: Mayor salario</option>
@@ -393,7 +400,7 @@
     <section id="tab-mejoras" class="tab-panel hidden space-y-4">
       <div class="glass-panel rounded-2xl p-4">
         <h2 class="font-serif-luxury text-lg text-amber-300">Mejoras de Instalaciones</h2>
-        <p class="text-xs opacity-75">Amplía la capacidad, producción y recuperación de las cuatro alas del castillo.</p>
+        <p class="text-xs opacity-75">Amplía la capacidad, producción y recuperación de las seis alas del castillo.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="upgrades-grid"></div>
       <div class="glass-panel rounded-2xl p-4 space-y-3">
@@ -427,7 +434,7 @@
         <div>
           <h2 id="grimoire-title" class="font-serif-luxury text-lg sm:text-xl text-amber-200">Grimorio de Reclutamiento</h2>
           <p id="grimoire-offer-banner" class="text-xs text-amber-300/90">Oferta nocturna cargando...</p>
-          <p class="text-xs text-purple-200/75">Catálogo escalable de chicas conejo (20 en v1, meta 100 integrantes).</p>
+          <p class="text-xs text-purple-200/75">Catálogo escalable de chicas conejo (22 en v1, meta 100 integrantes).</p>
         </div>
         <div class="flex items-center gap-2">
           <input
@@ -588,6 +595,20 @@
       }
     ];
 
+    const AFFINITY_LEVEL_LABELS = [
+      "Conocida",
+      "Cercana",
+      "Confidente",
+      "Devota",
+      "Alma Lunar"
+    ];
+
+    const AFFINITY_ACTIONS = {
+      talk: { id: "talk", label: "Charlar", goldCost: 0, affinityGain: 8, energyGain: 0 },
+      flowers: { id: "flowers", label: "Flores", goldCost: 180, affinityGain: 16, energyGain: 12 },
+      elixir: { id: "elixir", label: "Elixir", goldCost: 400, affinityGain: 22, energyGain: 30 }
+    };
+
     const spriteCache = new Map();
 
     function preloadBunnySprites() {
@@ -709,6 +730,7 @@
         coin() { playTone(987.77, 0.08, "triangle", 0.04); playTone(1318.51, 0.12, "triangle", 0.035, 0.06); },
         upgrade() { playTone(523.25, 0.1, "triangle", 0.05); playTone(783.99, 0.16, "triangle", 0.05, 0.08); },
         vip() { playTone(659.25, 0.12, "sine", 0.05); playTone(880, 0.14, "sine", 0.05, 0.09); playTone(1174.66, 0.22, "sine", 0.05, 0.18); },
+        heart() { playTone(698.46, 0.11, "sine", 0.045); playTone(1046.5, 0.16, "sine", 0.04, 0.08); },
         nightBell() { playTone(392.0, 0.35, "sine", 0.05); playTone(587.33, 0.45, "sine", 0.04, 0.14); }
       };
     })();
@@ -758,7 +780,6 @@
 
         coinCtx.clearRect(0, 0, w, h);
 
-        // Halo dorado
         const glow = coinCtx.createRadialGradient(cx, cy, 4, cx, cy, 38);
         glow.addColorStop(0, burstTimer > 0 ? "rgba(253, 224, 71, 0.48)" : "rgba(229, 193, 88, 0.24)");
         glow.addColorStop(1, "rgba(229, 193, 88, 0)");
@@ -767,7 +788,6 @@
         coinCtx.arc(cx, cy, 38, 0, Math.PI * 2);
         coinCtx.fill();
 
-        // Cuerpo de la moneda con rotación en eje Y
         const grad = coinCtx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
         grad.addColorStop(0, "#fef08a");
         grad.addColorStop(0.5, "#e5c158");
@@ -781,7 +801,6 @@
         coinCtx.fill();
         coinCtx.stroke();
 
-        // Emblema interior cuando la cara es visible
         if (rx > 12) {
           coinCtx.strokeStyle = "rgba(120, 53, 15, 0.72)";
           coinCtx.lineWidth = 2;
@@ -813,8 +832,8 @@
           observatorio_astral: { level: 1, assigned: [] }
         },
         hired: {
-          1: { energy: 100, tired: false, rank: 1 },
-          2: { energy: 100, tired: false, rank: 1 }
+          1: { energy: 100, tired: false, rank: 1, affinity: 15, lastTalkNight: 0 },
+          2: { energy: 100, tired: false, rank: 1, affinity: 15, lastTalkNight: 0 }
         },
         logs: [
           { night: 1, type: "info", text: "Castillo Lunar abierto. Selene y Mina ya recorren el corredor." }
@@ -824,6 +843,99 @@
 
     function getBunnyById(id) { return BUNNY_ROSTER.find(b => b.id === Number(id)); }
     function getRoomDef(id) { return ROOM_DEFINITIONS.find(r => r.id === id); }
+
+    function getBunnyAffinity(bunnyId) {
+      const h = state.hired[Number(bunnyId)];
+      if (!h) return 0;
+      return Math.max(0, Math.min(100, Number(h.affinity) || 0));
+    }
+
+    function getAffinityLevel(affinity) {
+      const a = Math.max(0, Math.min(100, Number(affinity) || 0));
+      if (a >= 90) return 5;
+      if (a >= 70) return 4;
+      if (a >= 45) return 3;
+      if (a >= 20) return 2;
+      return 1;
+    }
+
+    function getAffinityLabel(affinity) {
+      const lv = getAffinityLevel(affinity);
+      return AFFINITY_LEVEL_LABELS[lv - 1] || AFFINITY_LEVEL_LABELS[0];
+    }
+
+    function renderLoveMeterHtml(affinity, compact = false) {
+      const pct = Math.max(0, Math.min(100, Math.round(Number(affinity) || 0)));
+      const level = getAffinityLevel(pct);
+      const label = getAffinityLabel(pct);
+      const hearts = "♥".repeat(level);
+      return `
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-pink-300 font-medium">♥ Afinidad · ${escapeHtml(label)} <span class="opacity-75">(${hearts})</span></span>
+            <span class="tabular-nums text-amber-200 font-semibold">${pct}%</span>
+          </div>
+          <div class="w-full ${compact ? 'h-1.5' : 'h-2.5'} bg-black/55 rounded-full overflow-hidden border border-pink-400/25">
+            <div class="h-full love-bar-fill" style="width:${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addAffinity(bunnyId, delta, sourceLabel = "") {
+      const b = getBunnyById(bunnyId);
+      const h = state.hired[Number(bunnyId)];
+      if (!b || !h) return 0;
+      const prev = getBunnyAffinity(bunnyId);
+      const prevLv = getAffinityLevel(prev);
+      const next = Math.max(0, Math.min(100, prev + delta));
+      h.affinity = next;
+      const nextLv = getAffinityLevel(next);
+      const gained = next - prev;
+
+      if (nextLv > prevLv) {
+        soundEngine.vip();
+        const vis = ensureBunnyVisual(b.id);
+        spawnFloatingText(vis.x, -98, `♥ ${b.nombre}: ${getAffinityLabel(next)}!`, "#f472b6", 14);
+        addLog(`¡La afinidad con ${b.nombre} subió a ${getAffinityLabel(next)} (Nv. ${nextLv})!`, "gold");
+        showToast(`♥ ${b.nombre} alcanzó "${getAffinityLabel(next)}".`, "success");
+      } else if (gained > 0 && sourceLabel) {
+        const vis = ensureBunnyVisual(b.id);
+        spawnFloatingText(vis.x, -86, `+${gained} ♥`, "#f472b6", 12);
+      }
+      return gained;
+    }
+
+    function interactWithBunny(bunnyId, actionKey) {
+      const b = getBunnyById(bunnyId);
+      const h = state.hired[Number(bunnyId)];
+      const action = AFFINITY_ACTIONS[actionKey];
+      if (!b || !h || !action) return;
+
+      if (actionKey === "talk" && Number(h.lastTalkNight) === Number(state.night)) {
+        showToast(`Ya charlaste con ${b.nombre} esta noche. Prueba Flores o Elixir.`, "gold");
+        return;
+      }
+
+      if (action.goldCost > 0 && state.gold < action.goldCost) {
+        showToast(`Necesitas ${formatNumber(action.goldCost)} Oro para ${action.label}.`, "error");
+        return;
+      }
+
+      if (action.goldCost > 0) state.gold -= action.goldCost;
+      if (actionKey === "talk") h.lastTalkNight = state.night;
+      if (action.energyGain > 0) {
+        h.energy = Math.min(b.energiaMax, h.energy + action.energyGain);
+        if (h.tired && h.energy >= b.energiaMax * 0.4) h.tired = false;
+      }
+
+      const gained = addAffinity(b.id, action.affinityGain, action.label);
+      soundEngine.heart();
+      addLog(`${action.label} con ${b.nombre} (+${gained} ♥${action.goldCost ? `, -${action.goldCost} Oro` : ""}).`, "info");
+      showToast(`${action.label} con ${b.nombre}: +${gained} Afinidad.`, "success");
+      saveState();
+      renderAll();
+    }
 
     function getNightlyOfferBunny() {
       const candidates = BUNNY_ROSTER.filter(b => b.costoContrato > 0);
@@ -870,7 +982,9 @@
           ? Math.max(0, Math.min(b.energiaMax, Number(entry.energy)))
           : b.energiaMax;
         const rank = Number.isFinite(Number(entry.rank)) ? Math.max(1, Math.min(5, Math.floor(Number(entry.rank)))) : 1;
-        safe.hired[b.id] = { energy, tired: Boolean(entry.tired) || energy <= 0, rank };
+        const affinity = Number.isFinite(Number(entry.affinity)) ? Math.max(0, Math.min(100, Number(entry.affinity))) : 10;
+        const lastTalkNight = Number.isFinite(Number(entry.lastTalkNight)) ? Math.max(0, Math.floor(Number(entry.lastTalkNight))) : 0;
+        safe.hired[b.id] = { energy, tired: Boolean(entry.tired) || energy <= 0, rank, affinity, lastTalkNight };
       });
       if (Object.keys(safe.hired).length === 0) safe.hired = base.hired;
 
@@ -919,6 +1033,7 @@
     let vipSpawnTimer = 9;
     let floatingTexts = [];
     let floatGoldTimer = 0;
+    let passiveAffinityTimer = 0;
 
     function spawnFloatingText(worldX, yOffset, text, color = "#fde68a", size = 13) {
       floatingTexts.push({
@@ -974,19 +1089,20 @@
       if (activeVip) {
         activeVip.timer -= simDt;
         const room = state.rooms[activeVip.roomId];
-        const fulfilled = room.assigned.some(id => {
+        const fulfilledIds = room.assigned.filter(id => {
           const b = getBunnyById(id);
           const h = state.hired[id];
           return b && h && !h.tired && h.energy > 0 && b.rol === activeVip.requiredRole;
         });
 
-        if (fulfilled) {
+        if (fulfilledIds.length > 0) {
           state.gold += activeVip.rewardGold;
           state.nightEarnings += activeVip.rewardGold;
           state.reputation += activeVip.rewardRep;
+          fulfilledIds.forEach(id => addAffinity(id, 3));
           soundEngine.vip();
           spawnFloatingText(activeVip.x, -92, `+${formatNumber(activeVip.rewardGold)} Oro VIP`, "#fde047", 15);
-          spawnFloatingText(activeVip.x, -112, `+${activeVip.rewardRep} Rep`, "#e879f9", 12);
+          spawnFloatingText(activeVip.x, -112, `+${activeVip.rewardRep} Rep · +3 ♥`, "#e879f9", 12);
           addLog(`¡VIP atendido en ${getRoomDef(activeVip.roomId).nombre}! +${formatNumber(activeVip.rewardGold)} Oro y +${activeVip.rewardRep} Rep.`, "gold");
           showToast(`¡VIP satisfecho! +${formatNumber(activeVip.rewardGold)} Oro.`, "success");
           activeVip = null;
@@ -1068,24 +1184,25 @@
         const b = getBunnyById(bunnyId);
         const h = state.hired[bunnyId];
         if (!b || !h || h.tired || h.energy <= 0) return;
+        const eff = getEffectiveBunnyStats(bunnyId);
         rolesPresent.add(b.rol);
         let baseGold = 0;
         let baseRep = 0.04;
         if (roomId === "gran_salon") {
           const mult = b.rol === "Anfitriona" ? 1.25 : 1;
-          baseGold = (b.encanto * 0.14 + b.servicio * 0.10) * mult;
+          baseGold = (eff.encanto * 0.14 + eff.servicio * 0.10) * mult;
           baseRep = 0.06 * mult;
         } else if (roomId === "cava_real") {
           const mult = b.rol === "Barista" ? 1.3 : 1;
-          baseGold = (b.servicio * 0.24 + b.encanto * 0.06) * mult;
+          baseGold = (eff.servicio * 0.24 + eff.encanto * 0.06) * mult;
           baseRep = 0.04 * mult;
         } else if (roomId === "salon_trono") {
           const mult = (b.rol === "Bailarina" || b.rol === "Anfitriona") ? 1.25 : 1;
-          baseGold = (b.encanto * 0.32 + b.servicio * 0.08) * mult;
+          baseGold = (eff.encanto * 0.32 + eff.servicio * 0.08) * mult;
           baseRep = 0.09 * mult;
         } else if (roomId === "observatorio_astral") {
           const mult = (b.rol === "Anfitriona" || b.rol === "Barista") ? 1.25 : 1;
-          baseGold = (b.encanto * 0.12 + b.servicio * 0.12) * mult;
+          baseGold = (eff.encanto * 0.12 + eff.servicio * 0.12) * mult;
           baseRep = 0.22 * mult;
         }
         goldPerSec += baseGold * levelMult;
@@ -1156,7 +1273,7 @@
         return;
       }
       state.gold -= cost;
-      state.hired[bunnyId] = { energy: b.energiaMax, tired: false };
+      state.hired[bunnyId] = { energy: b.energiaMax, tired: false, rank: 1, affinity: 10, lastTalkNight: 0 };
       ensureBunnyVisual(bunnyId);
       soundEngine.coin();
       addLog(`Contrataste a ${b.nombre} (${b.rareza} · ${b.rol}) por ${formatNumber(cost)} Oro.`, "gold");
@@ -1230,14 +1347,12 @@
     }
 
     function optimizeShift() {
-      // Limpiar asignaciones para redistribuir de forma óptima
       ROOM_DEFINITIONS.forEach(def => { state.rooms[def.id].assigned = []; });
 
       const allIds = Object.keys(state.hired).map(Number);
       const restCap = getRoomCapacity("aposentos_luna");
       const used = new Set();
 
-      // 1) Agotadas a Aposentos de la Luna
       allIds
         .filter(id => state.hired[id].tired || state.hired[id].energy <= 0)
         .sort((a, b) => state.hired[a].energy - state.hired[b].energy)
@@ -1247,7 +1362,6 @@
           used.add(id);
         });
 
-      // 2) Activas ordenadas por rol afín y energía en salas de trabajo
       const rolePrefs = {
         gran_salon: b => (b.rol === "Anfitriona" ? 1.25 : 1) * (b.encanto * 0.14 + b.servicio * 0.10),
         cava_real: b => (b.rol === "Barista" ? 1.3 : 1) * (b.servicio * 0.24 + b.encanto * 0.06),
@@ -1271,7 +1385,6 @@
         });
       });
 
-      // 3) Actualizar posición visual de todas las reasignadas
       ROOM_DEFINITIONS.forEach(def => {
         state.rooms[def.id].assigned.forEach(id => {
           const vis = ensureBunnyVisual(id);
@@ -1494,6 +1607,12 @@
       ctx.fillStyle = h.tired ? "#f43f5e" : "#22d3ee";
       ctx.fillRect(-16, boxY + boxH + 3, 32 * pct, 3);
 
+      const affPct = Math.max(0, Math.min(1, (Number(h.affinity) || 0) / 100));
+      ctx.fillStyle = "rgba(244, 114, 182, 0.22)";
+      ctx.fillRect(-16, boxY + boxH + 7, 32, 2.5);
+      ctx.fillStyle = "#f472b6";
+      ctx.fillRect(-16, boxY + boxH + 7, 32 * affPct, 2.5);
+
       ctx.restore();
     }
 
@@ -1543,36 +1662,6 @@
         ctx.fillStyle = "rgba(18, 12, 30, 0.72)";
         ctx.fillRect(sx, 36, def.width, floorTop - 36);
 
-        // Ambientación temática del Observatorio Astral (cúpula y constelaciones)
-        if (def.id === "observatorio_astral") {
-          const domeGrad = ctx.createRadialGradient(sx + def.width * 0.5, 110, 20, sx + def.width * 0.5, 140, 260);
-          domeGrad.addColorStop(0, "rgba(129, 140, 248, 0.24)");
-          domeGrad.addColorStop(1, "rgba(15, 23, 42, 0)");
-          ctx.fillStyle = domeGrad;
-          ctx.fillRect(sx, 36, def.width, floorTop - 36);
-
-          ctx.fillStyle = "#e0e7ff";
-          const stars = [
-            [95, 92], [180, 128], [265, 86], [355, 134], [445, 98], [495, 148]
-          ];
-          stars.forEach(([ox, oy], idx) => {
-            const pulse = 0.55 + 0.45 * Math.sin(performance.now() * 0.003 + idx);
-            ctx.globalAlpha = pulse;
-            ctx.beginPath();
-            ctx.arc(sx + ox, oy, 2.2, 0, Math.PI * 2);
-            ctx.fill();
-          });
-          ctx.globalAlpha = 1;
-          ctx.strokeStyle = "rgba(129, 140, 248, 0.45)";
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          stars.forEach(([ox, oy], idx) => {
-            if (idx === 0) ctx.moveTo(sx + ox, oy);
-            else ctx.lineTo(sx + ox, oy);
-          });
-          ctx.stroke();
-        }
-
         ctx.strokeStyle = isSelected ? "rgba(229, 193, 88, 0.55)" : "rgba(255, 255, 255, 0.08)";
         ctx.lineWidth = isSelected ? 2.5 : 1.5;
         for (let ax = sx + 75; ax < sx + def.width - 50; ax += 160) {
@@ -1599,7 +1688,6 @@
           ctx.fillStyle = domeGrad;
           ctx.fillRect(sx + 8, 36, def.width - 16, floorTop - 36);
 
-          // Arcos de invernadero y enredaderas colgantes
           ctx.strokeStyle = "rgba(94, 234, 212, 0.34)";
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -1622,7 +1710,6 @@
             ctx.fill();
           }
 
-          // Macetas y flores luminosas a lo largo del corredor
           const potXs = [sx + 70, sx + 175, sx + 385, sx + 490];
           potXs.forEach((px, idx) => {
             const pulse = 0.72 + 0.28 * Math.sin(t * 1.6 + idx * 1.4);
@@ -1657,7 +1744,6 @@
           ctx.fillStyle = domeGrad;
           ctx.fillRect(sx + 8, 36, def.width - 16, floorTop - 36);
 
-          // Anillos astrológicos
           ctx.save();
           ctx.translate(sx + def.width * 0.5, 132);
           ctx.strokeStyle = "rgba(125, 211, 252, 0.34)";
@@ -1672,7 +1758,6 @@
           ctx.stroke();
           ctx.restore();
 
-          // Constelación conectada en el muro
           const stars = [
             { x: sx + 85, y: 105 },
             { x: sx + 150, y: 82 },
@@ -1697,7 +1782,6 @@
             ctx.fill();
           });
 
-          // Telescopio de bronce sobre pedestal
           const tx = sx + def.width - 96;
           const ty = floorTop - 10;
           ctx.strokeStyle = "rgba(229, 193, 88, 0.75)";
@@ -1720,6 +1804,17 @@
           ctx.fillStyle = "#fde68a";
           ctx.fillRect(28, -9, 10, 18);
           ctx.restore();
+
+          ctx.fillStyle = "#e0e7ff";
+          const bgStars = [[95, 92], [180, 128], [265, 86], [355, 134], [445, 98], [495, 148]];
+          bgStars.forEach(([ox, oy], idx) => {
+            const pulse = 0.45 + 0.4 * Math.sin(performance.now() * 0.003 + idx);
+            ctx.globalAlpha = pulse;
+            ctx.beginPath();
+            ctx.arc(sx + ox, oy, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
         }
 
         ctx.fillStyle = "rgba(9, 6, 16, 0.85)";
@@ -1743,7 +1838,6 @@
       ctx.fillStyle = floorGrad;
       ctx.fillRect(0, floorTop, viewW, floorBottom - floorTop);
 
-      // Sendero de piedra y musgo bioluminiscente en el tramo del Jardín de Cristal
       const gardenDef = getRoomDef("jardin_cristal");
       if (gardenDef) {
         const gsx = gardenDef.x - cameraX;
@@ -1785,7 +1879,6 @@
         hitboxes.push({ type: "bunny", id, x: sx - 36, y: floorY - 118, w: 72, h: 126 });
       });
 
-      // Visitante VIP en el corredor 2.5D
       if (activeVip) {
         const vx = activeVip.x - cameraX;
         if (vx > -120 && vx < viewW + 120) {
@@ -1817,7 +1910,6 @@
         }
       }
 
-      // Números flotantes
       floatingTexts.forEach(ft => {
         const sx = ft.x - cameraX;
         if (sx < -100 || sx > viewW + 100) return;
@@ -1974,10 +2066,11 @@
         content.innerHTML = `
           <div class="flex items-center gap-3">
             ${getBunnyPortraitHtml(b, "w-12 h-12")}
-            <div>
+            <div class="min-w-0 flex-1 space-y-1">
               <div class="text-xs uppercase tracking-wider text-amber-300/80">${escapeHtml(b.rareza)} · ${escapeHtml(b.rol)}</div>
-              <div class="text-base font-semibold">${escapeHtml(b.nombre)} <span class="text-xs font-normal opacity-75">— ${escapeHtml(b.titulo)}</span></div>
+              <div class="text-base font-semibold truncate">${escapeHtml(b.nombre)} <span class="text-xs font-normal opacity-75">— ${escapeHtml(b.titulo)}</span></div>
               <div class="text-xs opacity-80">Energía: ${Math.round(h.energy)}/${b.energiaMax} ${h.tired ? '(Agotada)' : ''} · Encanto ${b.encanto} · Servicio ${b.servicio}</div>
+              <div class="max-w-xs">${renderLoveMeterHtml(h.affinity, true)}</div>
             </div>
           </div>
         `;
@@ -2102,6 +2195,7 @@
       document.getElementById("bunny-detail-title").textContent = b.nombre;
       document.getElementById("bunny-detail-subtitle").textContent = `${b.titulo} · ${b.rareza} · ${b.rol}`;
 
+      const talkedTonight = h && Number(h.lastTalkNight) === Number(state.night);
       const body = document.getElementById("bunny-detail-body");
       body.innerHTML = `
         <div class="space-y-3">
@@ -2123,6 +2217,20 @@
           </div>
           ${h
             ? `
+              <div class="bg-black/35 border border-pink-400/30 rounded-xl p-3 space-y-2.5">
+                ${renderLoveMeterHtml(h.affinity, false)}
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                  <button data-aff-action="talk" class="aff-action-btn py-2 px-2 rounded-lg text-[11px] font-semibold border transition ${!talkedTonight ? 'bg-pink-500/20 border-pink-400/50 text-pink-200 hover:bg-pink-500/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">
+                    ${talkedTonight ? 'Charlado' : 'Charlar (+8♥)'}
+                  </button>
+                  <button data-aff-action="flowers" class="aff-action-btn py-2 px-2 rounded-lg text-[11px] font-semibold border transition ${state.gold >= AFFINITY_ACTIONS.flowers.goldCost ? 'bg-fuchsia-500/20 border-fuchsia-400/50 text-fuchsia-200 hover:bg-fuchsia-500/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">
+                    Flores (180)
+                  </button>
+                  <button data-aff-action="elixir" class="aff-action-btn py-2 px-2 rounded-lg text-[11px] font-semibold border transition ${state.gold >= AFFINITY_ACTIONS.elixir.goldCost ? 'bg-amber-400/20 border-amber-300/55 text-amber-200 hover:bg-amber-400/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">
+                    Elixir (400)
+                  </button>
+                </div>
+              </div>
               <div class="bg-black/35 border border-amber-300/25 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
                 <div>
                   <div class="opacity-75">Rango actual</div>
@@ -2155,6 +2263,13 @@
       document.getElementById("btn-toggle-bunny-pose").addEventListener("click", () => {
         detailPoseAlt = !detailPoseAlt;
         renderBunnyDetailModal();
+      });
+
+      body.querySelectorAll(".aff-action-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          interactWithBunny(b.id, btn.dataset.affAction);
+          renderBunnyDetailModal();
+        });
       });
 
       const roomSel = document.getElementById("detail-room-select");
@@ -2207,7 +2322,8 @@
       const b = getBunnyById(bunnyId);
       if (!b) return { encanto: 0, servicio: 0, rank: 1 };
       const rank = getBunnyRank(bunnyId);
-      const mult = 1 + (rank - 1) * 0.14;
+      const affLv = getAffinityLevel(getBunnyAffinity(bunnyId));
+      const mult = 1 + (rank - 1) * 0.14 + (affLv - 1) * 0.04;
       return {
         encanto: Math.round(b.encanto * mult),
         servicio: Math.round(b.servicio * mult),
@@ -2262,6 +2378,7 @@
         const ba = getBunnyById(a), bb = getBunnyById(b);
         const ha = state.hired[a], hb = state.hired[b];
         if (sortMode === "energy_asc") return (ha.energy / ba.energiaMax) - (hb.energy / bb.energiaMax);
+        if (sortMode === "affinity_desc") return (Number(hb.affinity) || 0) - (Number(ha.affinity) || 0);
         if (sortMode === "charm_desc") return bb.encanto - ba.encanto;
         if (sortMode === "service_desc") return bb.servicio - ba.servicio;
         if (sortMode === "salary_desc") return bb.salario - ba.salario;
@@ -2291,6 +2408,7 @@
               </div>
               <span class="px-2 py-0.5 rounded-md text-[10px] font-bold rarity-${escapeHtml(b.rareza)}">${escapeHtml(b.rareza)}</span>
             </div>
+            ${renderLoveMeterHtml(h.affinity, true)}
             <div class="space-y-1">
               <div class="flex justify-between text-[11px]">
                 <span class="${h.tired ? 'text-rose-400 font-semibold' : 'opacity-75'}">${h.tired ? 'Agotada' : 'Energía'}</span>
@@ -2469,7 +2587,7 @@
               </div>
             </div>
             ${hired
-              ? `<div class="w-full py-2 rounded-xl text-center text-xs font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">Contratada</div>`
+              ? `<div class="w-full py-2 rounded-xl text-center text-xs font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">Contratada · ♥ ${getBunnyAffinity(b.id)}%</div>`
               : `<button data-hire-id="${b.id}" class="hire-bunny-btn w-full py-2.5 rounded-xl text-xs font-semibold border transition ${canAfford ? 'bg-fuchsia-500/20 border-fuchsia-400/60 text-fuchsia-200 hover:bg-fuchsia-500/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">Contratar — ${formatNumber(cost)} Oro</button>`
             }
           </article>
@@ -2613,6 +2731,7 @@
         const simDt = dt * state.speed;
         state.nightElapsed += simDt;
         floatGoldTimer += simDt;
+        passiveAffinityTimer += simDt;
 
         ROOM_DEFINITIONS.forEach(def => {
           const room = state.rooms[def.id];
@@ -2653,6 +2772,15 @@
             });
           }
         });
+
+        if (passiveAffinityTimer >= 15) {
+          passiveAffinityTimer = 0;
+          Object.keys(state.hired).forEach(idStr => {
+            const id = Number(idStr);
+            const h = state.hired[id];
+            if (h && !h.tired && getBunnyRoom(id)) addAffinity(id, 1);
+          });
+        }
 
         if (floatGoldTimer >= 2.2) floatGoldTimer = 0;
 
@@ -2775,6 +2903,7 @@
       vipSpawnTimer = 9;
       floatingTexts = [];
       floatGoldTimer = 0;
+      passiveAffinityTimer = 0;
       bunnyVisuals.clear();
       selectedBunnyId = null;
       selectedZoneId = "gran_salon";
