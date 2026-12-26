@@ -1,0 +1,2826 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Castillo Lunar — Gestión Nocturna</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #07050c;
+      --bg-panel: #100c1a;
+      --text-main: #f3f0f8;
+      --text-muted: rgba(233, 213, 255, 0.78);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --gold: #e5c158;
+      --magenta: #d946ef;
+      --cyan: #22d3ee;
+    }
+
+    html.light {
+      --bg-obsidian: #f4efe8;
+      --bg-panel: #fffdf9;
+      --text-main: #1d1629;
+      --text-muted: rgba(49, 34, 71, 0.78);
+      --border-soft: rgba(49, 34, 71, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html.dark body {
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(229, 193, 88, 0.10), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(34, 211, 238, 0.08), transparent 45%);
+    }
+
+    html.light body {
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(217, 70, 239, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(229, 193, 88, 0.18), transparent 42%);
+    }
+
+    .font-serif-luxury { font-family: 'Cinzel', serif; }
+
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(22, 16, 36, 0.94), rgba(11, 8, 20, 0.97));
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    html.light .glass-panel {
+      background: linear-gradient(160deg, rgba(255, 253, 249, 0.96), rgba(244, 238, 229, 0.98));
+      box-shadow: 0 12px 28px rgba(49, 34, 71, 0.10);
+    }
+
+    .gold-border {
+      border: 1px solid rgba(229, 193, 88, 0.38);
+      box-shadow: 0 0 22px rgba(229, 193, 88, 0.08);
+    }
+
+    .tab-btn { transition: all 0.18s ease; }
+    .tab-btn.active {
+      background: linear-gradient(90deg, rgba(229, 193, 88, 0.22), rgba(217, 70, 239, 0.18));
+      border-color: rgba(229, 193, 88, 0.68);
+      color: #fde68a;
+      box-shadow: 0 0 16px rgba(229, 193, 88, 0.15);
+    }
+
+    html.light .tab-btn.active {
+      color: #6b4400;
+    }
+
+    /* Botón en forma de libro gótico (Grimorio) */
+    .book-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.62rem 1.05rem 0.62rem 1.25rem;
+      border-radius: 0.35rem 0.8rem 0.8rem 0.35rem;
+      background: linear-gradient(135deg, #3b1236 0%, #1c0c29 58%, #2a180d 100%);
+      border: 1px solid rgba(229, 193, 88, 0.62);
+      box-shadow:
+        inset 10px 0 0 -5px rgba(229, 193, 88, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+        0 6px 0 #120714,
+        0 12px 24px rgba(0, 0, 0, 0.55);
+      color: #fde68a;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      cursor: pointer;
+    }
+
+    .book-btn::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: -4px;
+      bottom: 4px;
+      width: 5px;
+      border-radius: 0 4px 4px 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        #e8dec8 0px,
+        #e8dec8 2px,
+        #b5a78e 2px,
+        #b5a78e 3px
+      );
+      box-shadow: 2px 0 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .book-btn::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: 14px;
+      width: 7px;
+      height: 12px;
+      background: linear-gradient(to bottom, #e879f9, #a21caf);
+      border-bottom-left-radius: 3px;
+      border-bottom-right-radius: 3px;
+      box-shadow: 0 2px 6px rgba(217, 70, 239, 0.45);
+    }
+
+    .book-btn:hover {
+      transform: translateY(-2px) rotate(-0.8deg);
+      filter: brightness(1.09);
+      box-shadow:
+        inset 10px 0 0 -5px rgba(253, 224, 71, 0.65),
+        0 8px 0 #120714,
+        0 16px 28px rgba(217, 70, 239, 0.24);
+    }
+
+    .book-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        inset 10px 0 0 -5px rgba(229, 193, 88, 0.42),
+        0 2px 0 #120714,
+        0 6px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .rarity-SSR {
+      background: linear-gradient(135deg, rgba(229, 193, 88, 0.24), rgba(217, 70, 239, 0.24));
+      border: 1px solid rgba(229, 193, 88, 0.72);
+      color: #fde68a;
+    }
+    .rarity-SR {
+      background: rgba(217, 70, 239, 0.16);
+      border: 1px solid rgba(217, 70, 239, 0.62);
+      color: #f5d0fe;
+    }
+    .rarity-R {
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.52);
+      color: #cffafe;
+    }
+
+    .castle-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .castle-canvas.dragging { cursor: grabbing; }
+
+    .coin-2d-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 243, 161, 0.24), rgba(16, 12, 26, 0.92));
+      border: 1px solid rgba(229, 193, 88, 0.45);
+      box-shadow: 0 0 12px rgba(229, 193, 88, 0.2);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .coin-2d-box.burst {
+      transform: scale(1.12);
+      box-shadow: 0 0 20px rgba(253, 224, 71, 0.55);
+    }
+
+    .coin-2d-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(11, 7, 20, 0.4); }
+    ::-webkit-scrollbar-thumb { background: #3b2d59; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5a4487; }
+  </style>
+</head>
+<body class="antialiased selection:bg-fuchsia-500/30 selection:text-amber-200">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
+
+    <!-- Barra Superior -->
+    <header class="glass-panel gold-border rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/20 via-fuchsia-500/20 to-cyan-400/20 border border-amber-300/40 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 24 24" class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M9 3c-1.5 2-2 5-1.5 7.5M15 3c1.5 2 2 5 1.5 7.5" stroke-linecap="round"/>
+              <path d="M12 10c-3.5 0-6 2.5-6 6s2.5 5 6 5 6-1.5 6-5-2.5-6-6-6z"/>
+              <circle cx="9.8" cy="15.2" r="0.8" fill="currentColor"/>
+              <circle cx="14.2" cy="15.2" r="0.8" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-serif-luxury text-xl sm:text-2xl font-bold tracking-wide text-amber-300">
+              Castillo Lunar
+            </h1>
+            <p id="roster-goal-label" class="text-xs sm:text-sm opacity-80">
+              Integrantes: 2 / 100 (22 disponibles en v1)
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full lg:w-auto">
+          <div class="bg-black/35 dark:bg-black/45 border border-amber-400/30 rounded-xl px-3 py-2 flex items-center gap-2.5">
+            <div id="gold-coin-mount" class="coin-2d-box" aria-hidden="true"></div>
+            <div class="min-w-0">
+              <div class="text-[10px] uppercase tracking-wider text-amber-300/80">Oro</div>
+              <div id="stat-gold" class="text-base sm:text-lg font-bold text-amber-300 tabular-nums truncate">800</div>
+            </div>
+          </div>
+
+          <div class="bg-black/35 dark:bg-black/45 border border-fuchsia-400/25 rounded-xl px-3 py-2">
+            <div class="text-[10px] uppercase tracking-wider text-fuchsia-300/80">Reputación</div>
+            <div id="stat-rep" class="text-base sm:text-lg font-bold text-fuchsia-300 tabular-nums">10</div>
+          </div>
+          <div class="bg-black/35 dark:bg-black/45 border border-cyan-400/25 rounded-xl px-3 py-2">
+            <div class="text-[10px] uppercase tracking-wider text-cyan-300/80">Flujo / seg</div>
+            <div id="stat-gps" class="text-base sm:text-lg font-bold text-cyan-300 tabular-nums">+0.0</div>
+          </div>
+          <div class="bg-black/35 dark:bg-black/45 border border-purple-400/25 rounded-xl px-3 py-2">
+            <div class="text-[10px] uppercase tracking-wider opacity-75">Noche</div>
+            <div id="stat-night" class="text-base sm:text-lg font-bold tabular-nums">1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-white/10">
+        <div class="flex-1 space-y-1.5">
+          <div class="flex items-center justify-between text-xs opacity-85">
+            <span id="night-phase-label">Ciclo nocturno en curso</span>
+            <span id="night-timer-label" class="tabular-nums">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-white/10">
+            <div id="night-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-amber-300 transition-all duration-150" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl bg-black/40 p-1 border border-white/10">
+            <button data-speed="0" class="speed-btn px-3 py-1.5 text-xs font-medium rounded-lg opacity-80 hover:opacity-100">Pausa</button>
+            <button data-speed="1" class="speed-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-400/20 text-amber-300 border border-amber-300/40">1x</button>
+            <button data-speed="2" class="speed-btn px-3 py-1.5 text-xs font-medium rounded-lg opacity-80 hover:opacity-100">2x</button>
+          </div>
+          <button id="btn-theme" class="px-3 py-2 text-xs font-medium rounded-xl bg-purple-500/15 border border-purple-400/40 hover:bg-purple-500/25 transition">
+            Tema: Oscuro
+          </button>
+          <button id="btn-audio" class="px-3 py-2 text-xs font-medium rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/25 transition">
+            Audio: Sí
+          </button>
+          <button id="btn-save" class="px-3 py-2 text-xs font-medium rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/25 transition">
+            Guardar
+          </button>
+          <button id="btn-reset" class="px-3 py-2 text-xs font-medium rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-300 hover:bg-rose-500/25 transition">
+            Reiniciar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navegación + Botón Grimorio -->
+    <nav class="flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap gap-2">
+        <button data-tab="castillo" class="tab-btn active px-4 py-2.5 rounded-xl text-sm font-medium border border-white/10 bg-black/30 hover:border-amber-300/40">
+          Castillo 2.5D
+        </button>
+        <button data-tab="plantilla" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium border border-white/10 bg-black/30 hover:border-amber-300/40">
+          Plantilla
+        </button>
+        <button data-tab="mejoras" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium border border-white/10 bg-black/30 hover:border-amber-300/40">
+          Mejoras
+        </button>
+        <button data-tab="registro" class="tab-btn px-4 py-2.5 rounded-xl text-sm font-medium border border-white/10 bg-black/30 hover:border-amber-300/40">
+          Registro
+        </button>
+      </div>
+
+      <button id="btn-open-grimoire" class="book-btn text-xs sm:text-sm font-serif-luxury font-bold tracking-wide" aria-label="Abrir Grimorio de Reclutamiento">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          <path d="M12 6.5l1.1 2.2 2.4.4-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.4L12 6.5z"/>
+        </svg>
+        <span>Grimorio</span>
+        <span id="grimoire-badge" class="px-1.5 py-0.5 rounded bg-amber-300/20 border border-amber-300/40 text-[10px] font-sans text-amber-200">
+          18
+        </span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: CASTILLO 2.5D -->
+    <main id="tab-castillo" class="tab-panel space-y-4">
+      <div class="glass-panel gold-border rounded-2xl overflow-hidden">
+        <div class="px-4 py-2.5 bg-black/45 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="pan-left" class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs hover:bg-white/15">
+              Izquierda
+            </button>
+            <button id="pan-right" class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs hover:bg-white/15">
+              Derecha
+            </button>
+            <div id="zone-pills" class="hidden sm:flex items-center gap-1.5 ml-2"></div>
+          </div>
+          <div id="selected-zone-summary" class="text-xs text-amber-300/90">
+            Arrastra el corredor o haz clic en una integrante para inspeccionar
+          </div>
+        </div>
+
+        <div id="canvas-wrap" class="relative w-full h-[380px] sm:h-[440px] lg:h-[480px] bg-[#07050d]">
+          <canvas id="castle-canvas" class="castle-canvas"></canvas>
+        </div>
+      </div>
+
+      <div id="inspector-bar" class="glass-panel rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div id="inspector-content" class="space-y-1">
+          <div class="text-xs uppercase tracking-wider text-amber-300/80">Inspector del Castillo</div>
+          <div class="text-sm opacity-85">Selecciona una zona o una integrante en el corredor para ver su estado y moverla.</div>
+        </div>
+        <div id="inspector-actions" class="flex flex-wrap items-center gap-2 shrink-0"></div>
+      </div>
+    </main>
+
+    <!-- TAB 2: PLANTILLA -->
+    <section id="tab-plantilla" class="tab-panel hidden space-y-4">
+      <div class="glass-panel rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif-luxury text-lg text-amber-300">Plantilla del Castillo</h2>
+            <p class="text-xs opacity-75">Asigna salas, optimiza el turno o filtra tus integrantes por estado.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-optimize-shift" class="px-3 py-2 text-xs font-medium rounded-xl bg-amber-400/15 border border-amber-300/45 text-amber-200 hover:bg-amber-400/25 transition">
+              Optimizar turno
+            </button>
+            <button id="btn-rest-all-tired" class="px-3 py-2 text-xs font-medium rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/25 transition">
+              Enviar agotadas a Aposentos
+            </button>
+            <div id="salary-summary" class="text-xs px-3 py-2 rounded-xl bg-black/40 border border-amber-400/25 text-amber-300">
+              Nómina por noche: 0 Oro
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
+          <select id="roster-filter-status" aria-label="Filtrar plantilla por estado" class="bg-black/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-purple-100">
+            <option value="ALL">Estado: Todas</option>
+            <option value="ACTIVE">Activas</option>
+            <option value="TIRED">Agotadas</option>
+            <option value="RESTING">Descansando</option>
+            <option value="UNASSIGNED">Sin asignar</option>
+          </select>
+          <select id="roster-sort" aria-label="Ordenar plantilla" class="bg-black/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-purple-100">
+            <option value="energy_desc">Ordenar: Mayor energía</option>
+            <option value="energy_asc">Ordenar: Menor energía</option>
+            <option value="charm_desc">Ordenar: Mayor encanto</option>
+            <option value="service_desc">Ordenar: Mayor servicio</option>
+            <option value="salary_desc">Ordenar: Mayor salario</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="roster-grid"></div>
+    </section>
+
+    <!-- TAB 3: MEJORAS -->
+    <section id="tab-mejoras" class="tab-panel hidden space-y-4">
+      <div class="glass-panel rounded-2xl p-4">
+        <h2 class="font-serif-luxury text-lg text-amber-300">Mejoras de Instalaciones</h2>
+        <p class="text-xs opacity-75">Amplía la capacidad, producción y recuperación de las cuatro alas del castillo.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="upgrades-grid"></div>
+      <div class="glass-panel rounded-2xl p-4 space-y-3">
+        <div>
+          <h3 class="font-serif-luxury text-base text-amber-300">Hitos del Castillo</h3>
+          <p class="text-xs opacity-75">Reclama recompensas únicas al alcanzar metas nocturnas, de plantilla o de rango.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="milestones-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: REGISTRO -->
+    <section id="tab-registro" class="tab-panel hidden space-y-4">
+      <div class="glass-panel rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <h2 class="font-serif-luxury text-lg text-amber-300">Registro Nocturno</h2>
+          <p class="text-xs opacity-75">Historial de ganancias, salarios pagados y sucesos del castillo.</p>
+        </div>
+        <button id="btn-clear-log" class="px-3 py-1.5 text-xs rounded-xl bg-white/10 border border-white/15 hover:bg-white/15 transition">
+          Limpiar
+        </button>
+      </div>
+      <div class="glass-panel rounded-2xl p-4 max-h-[460px] overflow-y-auto space-y-2" id="log-container"></div>
+    </section>
+  </div>
+
+  <!-- Grimorio de Reclutamiento -->
+  <div id="grimoire-drawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="grimoire-title">
+    <div class="glass-panel gold-border rounded-t-2xl sm:rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-amber-300/25 bg-gradient-to-r from-[#26102c] via-[#170e28] to-[#261b10] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="grimoire-title" class="font-serif-luxury text-lg sm:text-xl text-amber-200">Grimorio de Reclutamiento</h2>
+          <p id="grimoire-offer-banner" class="text-xs text-amber-300/90">Oferta nocturna cargando...</p>
+          <p class="text-xs text-purple-200/75">Catálogo escalable de chicas conejo (20 en v1, meta 100 integrantes).</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input
+            id="filter-search"
+            type="search"
+            placeholder="Buscar nombre o rol..."
+            aria-label="Buscar integrante por nombre o rol"
+            class="bg-black/60 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-purple-100 placeholder:text-purple-200/45 w-40 sm:w-52 focus:outline-none focus:border-amber-300/60"
+          />
+          <select id="filter-rarity" class="bg-black/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-purple-100">
+            <option value="ALL">Todas las rarezas</option>
+            <option value="SSR">SSR</option>
+            <option value="SR">SR</option>
+            <option value="R">R</option>
+          </select>
+          <select id="filter-status" class="bg-black/60 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs text-purple-100">
+            <option value="ALL">Todas</option>
+            <option value="AVAILABLE">Disponibles</option>
+            <option value="HIRED">Contratadas</option>
+          </select>
+          <button id="btn-close-grimoire" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs text-purple-100 hover:bg-white/20">
+            Cerrar
+          </button>
+        </div>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="recruitment-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal Ficha Completa de Chica Conejo -->
+  <div id="bunny-detail-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="bunny-detail-title">
+    <div class="glass-panel gold-border rounded-2xl w-full max-w-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-amber-300/25 bg-gradient-to-r from-[#26102c] via-[#170e28] to-[#261b10] flex items-center justify-between gap-3">
+        <div>
+          <h3 id="bunny-detail-title" class="font-serif-luxury text-lg sm:text-xl text-amber-200">Ficha de Integrante</h3>
+          <p id="bunny-detail-subtitle" class="text-xs text-purple-200/75"></p>
+        </div>
+        <button id="btn-close-bunny-detail" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs text-purple-100 hover:bg-white/20">
+          Cerrar
+        </button>
+      </div>
+      <div id="bunny-detail-body" class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-5 items-center"></div>
+    </div>
+  </div>
+
+  <!-- Modal Resumen de Fin de Noche -->
+  <div id="night-summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="night-summary-title">
+    <div class="glass-panel gold-border rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="night-summary-title" class="font-serif-luxury text-lg text-amber-300">Resumen Nocturno</h3>
+        <span id="summary-night-badge" class="px-2.5 py-0.5 rounded-lg text-xs bg-amber-400/15 border border-amber-300/40 text-amber-200">Noche 1</span>
+      </div>
+      <div id="night-summary-body" class="space-y-2 text-sm"></div>
+      <div class="flex justify-end pt-2">
+        <button id="btn-close-summary" class="px-4 py-2 text-xs font-semibold rounded-xl bg-amber-400/20 border border-amber-300/50 text-amber-200 hover:bg-amber-400/30">
+          Continuar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Modal Reinicio -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="glass-panel gold-border rounded-2xl max-w-sm w-full p-6 space-y-4">
+      <h3 id="reset-title" class="font-serif-luxury text-lg text-amber-300">¿Reiniciar progreso?</h3>
+      <p class="text-sm opacity-80">
+        Se borrarán el oro, reputación, mejoras y contrataciones guardadas en este navegador.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btn-cancel-reset" class="px-4 py-2 text-xs font-medium rounded-xl bg-white/10 border border-white/15 hover:bg-white/15">
+          Cancelar
+        </button>
+        <button id="btn-confirm-reset" class="px-4 py-2 text-xs font-medium rounded-xl bg-rose-600/85 border border-rose-400 text-white hover:bg-rose-500">
+          Sí, reiniciar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TARGET_TOTAL_BUNNIES = 100;
+    const SAVE_KEY = "castillo_lunar_save_v3";
+    const THEME_KEY = "castillo_lunar_theme_v1";
+    const AUDIO_KEY = "castillo_lunar_audio_v1";
+    const NIGHT_DURATION_SECONDS = 45;
+    const WORLD_WIDTH = 3360;
+
+    // Catálogo de integrantes (id 17: Cinnabar — Rosa del Reloj, SSR, Bailarina)
+    const BUNNY_ROSTER = [
+      { id: 1, nombre: "Selene", titulo: "Anfitriona de la Luna", rareza: "R", rol: "Anfitriona", encanto: 28, servicio: 24, energiaMax: 100, costoContrato: 0, salario: 45, imagen: "./imagenes/bunny1.png", earColor: "#e2e8f0", dressColor: "#1e3a8a", accentColor: "#38bdf8" },
+      { id: 2, nombre: "Mina", titulo: "Aprendiz de la Cava", rareza: "R", rol: "Barista", encanto: 20, servicio: 32, energiaMax: 100, costoContrato: 0, salario: 40, imagen: "./imagenes/bunny2.png", earColor: "#cffafe", dressColor: "#164e63", accentColor: "#22d3ee" },
+      { id: 3, nombre: "Velvet", titulo: "Bailarina de Terciopelo", rareza: "R", rol: "Bailarina", encanto: 34, servicio: 22, energiaMax: 95, costoContrato: 350, salario: 55, imagen: "./imagenes/bunny3.png", earColor: "#ede9fe", dressColor: "#4c1d95", accentColor: "#a78bfa" },
+      { id: 4, nombre: "Kuro", titulo: "Centinela del Umbral", rareza: "R", rol: "Guardia", encanto: 18, servicio: 38, energiaMax: 120, costoContrato: 400, salario: 60, imagen: "./imagenes/bunny4.png", earColor: "#334155", dressColor: "#0f172a", accentColor: "#60a5fa" },
+      { id: 5, nombre: "Liora", titulo: "Sommelier de Estrellas", rareza: "SR", rol: "Barista", encanto: 36, servicio: 48, energiaMax: 110, costoContrato: 750, salario: 85, imagen: "./imagenes/bunny5.png", earColor: "#fae8ff", dressColor: "#701a75", accentColor: "#d946ef" },
+      { id: 6, nombre: "Soraia", titulo: "Dama de los Faroles", rareza: "SR", rol: "Anfitriona", encanto: 50, servicio: 38, energiaMax: 105, costoContrato: 900, salario: 95, imagen: "./imagenes/bunny6.png", earColor: "#fdf4ff", dressColor: "#86198f", accentColor: "#e879f9" },
+      { id: 7, nombre: "Nyxia", titulo: "Vals de Medianoche", rareza: "SR", rol: "Bailarina", encanto: 56, servicio: 34, energiaMax: 100, costoContrato: 1100, salario: 105, imagen: "./imagenes/bunny7.png", earColor: "#f3e8ff", dressColor: "#581c87", accentColor: "#c084fc" },
+      { id: 8, nombre: "Vesper", titulo: "Escolta del Trono", rareza: "SR", rol: "Guardia", encanto: 30, servicio: 58, energiaMax: 135, costoContrato: 1050, salario: 100, imagen: "./imagenes/bunny8.png", earColor: "#cbd5e1", dressColor: "#1e1b4b", accentColor: "#818cf8" },
+      { id: 9, nombre: "Nocturne", titulo: "Emperatriz de Obsidiana", rareza: "SSR", rol: "Anfitriona", encanto: 78, servicio: 62, energiaMax: 120, costoContrato: 2200, salario: 165, imagen: "./imagenes/bunny9.png", earColor: "#fef3c7", dressColor: "#291528", accentColor: "#e5c158" },
+      { id: 10, nombre: "Solenne", titulo: "Soberana del Eclipse", rareza: "SSR", rol: "Bailarina", encanto: 86, servicio: 56, energiaMax: 125, costoContrato: 2600, salario: 185, imagen: "./imagenes/bunny10.png", earColor: "#fde68a", dressColor: "#3b1725", accentColor: "#fbbf24" },
+      { id: 11, nombre: "Amethyst", titulo: "Oráculo de Amatista", rareza: "SR", rol: "Anfitriona", encanto: 58, servicio: 42, energiaMax: 110, costoContrato: 1150, salario: 110, imagen: "./imagenes/bunny11.png", earColor: "#f3e8ff", dressColor: "#3b0764", accentColor: "#c084fc" },
+      { id: 12, nombre: "Cacao", titulo: "Alquimista de Licor", rareza: "R", rol: "Barista", encanto: 32, servicio: 44, energiaMax: 105, costoContrato: 520, salario: 68, imagen: "./imagenes/bunny12.png", earColor: "#fed7aa", dressColor: "#451a03", accentColor: "#f59e0b" },
+      { id: 13, nombre: "Morana", titulo: "Sombra de Crepúsculo", rareza: "SR", rol: "Bailarina", encanto: 62, servicio: 36, energiaMax: 105, costoContrato: 1250, salario: 115, imagen: "./imagenes/bunny13.png", earColor: "#e9d5ff", dressColor: "#2e1065", accentColor: "#a855f7" },
+      { id: 14, nombre: "Violetta", titulo: "Cardenal de la Corte", rareza: "SR", rol: "Anfitriona", encanto: 54, servicio: 46, energiaMax: 112, costoContrato: 1180, salario: 112, imagen: "./imagenes/bunny14.png", earColor: "#fbcfe8", dressColor: "#500724", accentColor: "#ec4899" },
+      { id: 15, nombre: "Carmine", titulo: "Guardia Escarlata", rareza: "SR", rol: "Guardia", encanto: 40, servicio: 64, energiaMax: 140, costoContrato: 1350, salario: 122, imagen: "./imagenes/bunny15.png", earColor: "#fecaca", dressColor: "#450a0a", accentColor: "#ef4444" },
+      { id: 16, nombre: "Moka", titulo: "Dama de Ámbar", rareza: "R", rol: "Anfitriona", encanto: 38, servicio: 30, energiaMax: 102, costoContrato: 480, salario: 65, imagen: "./imagenes/bunny16.png", earColor: "#fde68a", dressColor: "#27140d", accentColor: "#d97706" },
+      { id: 17, nombre: "Cinnabar", titulo: "Rosa del Reloj", rareza: "SSR", rol: "Bailarina", encanto: 82, servicio: 60, energiaMax: 122, costoContrato: 2450, salario: 175, imagen: "./imagenes/bunny17.png", earColor: "#fecdd3", dressColor: "#4c0519", accentColor: "#fb7185" },
+      { id: 18, nombre: "Rosalia", titulo: "Musa de Azúcar", rareza: "SR", rol: "Anfitriona", encanto: 64, servicio: 44, energiaMax: 108, costoContrato: 1300, salario: 118, imagen: "./imagenes/bunny18.png", earColor: "#fce7f3", dressColor: "#831843", accentColor: "#f472b6" },
+      { id: 19, nombre: "Heliodora", titulo: "Destello de Champagne", rareza: "SSR", rol: "Barista", encanto: 72, servicio: 76, energiaMax: 128, costoContrato: 2550, salario: 180, imagen: "./imagenes/bunny19.png", earColor: "#fef08a", dressColor: "#291d14", accentColor: "#facc15" },
+      { id: 20, nombre: "Zafira", titulo: "Centinela de Medianoche", rareza: "SSR", rol: "Guardia", encanto: 52, servicio: 84, energiaMax: 150, costoContrato: 2400, salario: 172, imagen: "./imagenes/bunny20.png", earColor: "#ddd6fe", dressColor: "#171129", accentColor: "#8b5cf6" },
+      { id: 21, nombre: "Shiro", titulo: "As de Picas · Collab 21", rareza: "SSR", rol: "Anfitriona", encanto: 84, servicio: 68, energiaMax: 126, costoContrato: 2650, salario: 188, imagen: "./imagenes/shiro.png", earColor: "#f8fafc", dressColor: "#111827", accentColor: "#f43f5e" },
+      { id: 22, nombre: "Akane", titulo: "Dama del 21 · Collab 21", rareza: "SSR", rol: "Bailarina", encanto: 88, servicio: 66, energiaMax: 124, costoContrato: 2700, salario: 192, imagen: "./imagenes/akane.png", earColor: "#450a0a", dressColor: "#1f0912", accentColor: "#ef4444" }
+    ];
+
+    const ROOM_DEFINITIONS = [
+      { id: "gran_salon", nombre: "Gran Salón", subtitulo: "Recepción y flujo principal", tipo: "trabajo", x: 0, width: 560, costoBase: 250, capBase: 2, accent: "#22d3ee" },
+      { id: "cava_real", nombre: "Cava Real", subtitulo: "Barra de elixires nocturnos", tipo: "trabajo", x: 560, width: 560, costoBase: 320, capBase: 2, accent: "#d946ef" },
+      { id: "salon_trono", nombre: "Salón del Trono", subtitulo: "Recinto VIP de la corte", tipo: "trabajo", x: 1120, width: 560, costoBase: 550, capBase: 1, accent: "#e5c158" },
+      { id: "aposentos_luna", nombre: "Aposentos de la Luna", subtitulo: "Santuario de descanso", tipo: "descanso", x: 1680, width: 560, costoBase: 220, capBase: 3, accent: "#34d399" },
+      { id: "jardin_cristal", nombre: "Jardín de Cristal", subtitulo: "Invernadero bioluminiscente · Elixires", tipo: "descanso", x: 2240, width: 560, costoBase: 380, capBase: 2, accent: "#2dd4bf" },
+      { id: "observatorio_astral", nombre: "Observatorio Astral", subtitulo: "Cúpula celeste · Reputación y VIP", tipo: "trabajo", x: 2800, width: 560, costoBase: 480, capBase: 2, accent: "#38bdf8" }
+    ];
+
+    const MILESTONE_DEFINITIONS = [
+      {
+        id: "night_3",
+        titulo: "Tres Lunas",
+        desc: "Alcanza la Noche 3.",
+        rewardGold: 450,
+        rewardRep: 8,
+        check: s => s.night >= 3
+      },
+      {
+        id: "roster_5",
+        titulo: "Corte en Expansión",
+        desc: "Recluta al menos 5 integrantes.",
+        rewardGold: 700,
+        rewardRep: 12,
+        check: s => Object.keys(s.hired).length >= 5
+      },
+      {
+        id: "rooms_lv8",
+        titulo: "Arquitectura Lunar",
+        desc: "Suma Nivel 8 o más entre todas las salas.",
+        rewardGold: 950,
+        rewardRep: 15,
+        check: s => ROOM_DEFINITIONS.reduce((acc, r) => acc + (s.rooms[r.id]?.level || 1), 0) >= 8
+      },
+      {
+        id: "rank_3",
+        titulo: "Ascenso de Élite",
+        desc: "Lleva a una integrante a Rango 3 (★★★) o superior.",
+        rewardGold: 1200,
+        rewardRep: 20,
+        check: s => Object.keys(s.hired).some(id => (Number(s.hired[id]?.rank) || 1) >= 3)
+      }
+    ];
+
+    const spriteCache = new Map();
+
+    function preloadBunnySprites() {
+      BUNNY_ROSTER.forEach(b => {
+        if (spriteCache.has(b.id)) return;
+        const entry = { img: new Image(), loaded: false, failed: false };
+        entry.img.onload = () => {
+          entry.loaded = true;
+          entry.failed = false;
+        };
+        entry.img.onerror = () => {
+          entry.loaded = false;
+          entry.failed = true;
+        };
+        entry.img.src = b.imagen;
+        spriteCache.set(b.id, entry);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getBunnyPortraitHtml(b, sizeClass = "w-12 h-12") {
+      const safeName = escapeHtml(b.nombre);
+      const safeImg = escapeHtml(b.imagen);
+      return `
+        <div class="${sizeClass} rounded-xl overflow-hidden border border-amber-300/35 bg-black/50 shrink-0 relative flex items-center justify-center">
+          <img
+            src="${safeImg}"
+            alt="${safeName}"
+            class="w-full h-full object-cover object-top"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden w-full h-full items-center justify-center text-xs font-bold text-amber-200 bg-gradient-to-br from-fuchsia-900/60 to-slate-900">
+            ${escapeHtml(b.nombre.slice(0, 2).toUpperCase())}
+          </div>
+        </div>
+      `;
+    }
+
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.documentElement.classList.toggle("light", isLight);
+      document.documentElement.classList.toggle("dark", !isLight);
+      const btn = document.getElementById("btn-theme");
+      if (btn) btn.textContent = isLight ? "Tema: Claro" : "Tema: Oscuro";
+      try { localStorage.setItem(THEME_KEY, isLight ? "light" : "dark"); } catch {}
+    }
+
+    function initTheme() {
+      let saved = "dark";
+      try {
+        const raw = localStorage.getItem(THEME_KEY);
+        if (raw === "light" || raw === "dark") saved = raw;
+      } catch {}
+      applyTheme(saved);
+    }
+
+    // Audio ligero sintético con Web Audio API (sin archivos externos)
+    const soundEngine = (() => {
+      let ctxAudio = null;
+      let enabled = true;
+
+      function init() {
+        try {
+          const raw = localStorage.getItem(AUDIO_KEY);
+          if (raw === "0" || raw === "false") enabled = false;
+        } catch {}
+        syncButton();
+      }
+
+      function syncButton() {
+        const btn = document.getElementById("btn-audio");
+        if (btn) btn.textContent = enabled ? "Audio: Sí" : "Audio: No";
+      }
+
+      function toggle() {
+        enabled = !enabled;
+        try { localStorage.setItem(AUDIO_KEY, enabled ? "1" : "0"); } catch {}
+        syncButton();
+        if (enabled) playTone(587.33, 0.09, "triangle", 0.05);
+      }
+
+      function playTone(freq, duration, type = "sine", gainVal = 0.05, delay = 0) {
+        if (!enabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!ctxAudio) ctxAudio = new AudioCtx();
+          if (ctxAudio.state === "suspended") ctxAudio.resume();
+
+          const now = ctxAudio.currentTime + delay;
+          const osc = ctxAudio.createOscillator();
+          const gain = ctxAudio.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(ctxAudio.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch {}
+      }
+
+      return {
+        init,
+        toggle,
+        click() { playTone(440, 0.06, "sine", 0.035); },
+        coin() { playTone(987.77, 0.08, "triangle", 0.04); playTone(1318.51, 0.12, "triangle", 0.035, 0.06); },
+        upgrade() { playTone(523.25, 0.1, "triangle", 0.05); playTone(783.99, 0.16, "triangle", 0.05, 0.08); },
+        vip() { playTone(659.25, 0.12, "sine", 0.05); playTone(880, 0.14, "sine", 0.05, 0.09); playTone(1174.66, 0.22, "sine", 0.05, 0.18); },
+        nightBell() { playTone(392.0, 0.35, "sine", 0.05); playTone(587.33, 0.45, "sine", 0.04, 0.14); }
+      };
+    })();
+
+    // Controlador 2D de la moneda animada de Oro en la barra superior
+    const goldCoinController = (() => {
+      let canvasEl = null;
+      let coinCtx = null;
+      let angle = 0;
+      let burstTimer = 0;
+
+      function init() {
+        const mount = document.getElementById("gold-coin-mount");
+        if (!mount) return;
+        canvasEl = document.createElement("canvas");
+        canvasEl.width = 88;
+        canvasEl.height = 88;
+        mount.innerHTML = "";
+        mount.appendChild(canvasEl);
+        coinCtx = canvasEl.getContext("2d");
+      }
+
+      function triggerBurst() {
+        burstTimer = 0.45;
+        const mount = document.getElementById("gold-coin-mount");
+        if (mount) mount.classList.add("burst");
+      }
+
+      function update(dt) {
+        if (!coinCtx) return;
+        const speed = burstTimer > 0 ? 7.5 : 2.6;
+        angle += dt * speed;
+        if (burstTimer > 0) {
+          burstTimer = Math.max(0, burstTimer - dt);
+          if (burstTimer === 0) {
+            const mount = document.getElementById("gold-coin-mount");
+            if (mount) mount.classList.remove("burst");
+          }
+        }
+
+        const w = canvasEl.width;
+        const h = canvasEl.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const rx = Math.max(5, Math.abs(Math.cos(angle)) * 28);
+        const ry = 28;
+
+        coinCtx.clearRect(0, 0, w, h);
+
+        // Halo dorado
+        const glow = coinCtx.createRadialGradient(cx, cy, 4, cx, cy, 38);
+        glow.addColorStop(0, burstTimer > 0 ? "rgba(253, 224, 71, 0.48)" : "rgba(229, 193, 88, 0.24)");
+        glow.addColorStop(1, "rgba(229, 193, 88, 0)");
+        coinCtx.fillStyle = glow;
+        coinCtx.beginPath();
+        coinCtx.arc(cx, cy, 38, 0, Math.PI * 2);
+        coinCtx.fill();
+
+        // Cuerpo de la moneda con rotación en eje Y
+        const grad = coinCtx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
+        grad.addColorStop(0, "#fef08a");
+        grad.addColorStop(0.5, "#e5c158");
+        grad.addColorStop(1, "#92400e");
+
+        coinCtx.fillStyle = grad;
+        coinCtx.strokeStyle = "#fffbeb";
+        coinCtx.lineWidth = 2;
+        coinCtx.beginPath();
+        coinCtx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        coinCtx.fill();
+        coinCtx.stroke();
+
+        // Emblema interior cuando la cara es visible
+        if (rx > 12) {
+          coinCtx.strokeStyle = "rgba(120, 53, 15, 0.72)";
+          coinCtx.lineWidth = 2;
+          coinCtx.beginPath();
+          coinCtx.ellipse(cx, cy, rx * 0.68, ry * 0.68, 0, 0, Math.PI * 2);
+          coinCtx.stroke();
+        }
+      }
+
+      return { init, triggerBurst, update };
+    })();
+
+    function createInitialState() {
+      return {
+        gold: 800,
+        reputation: 10,
+        night: 1,
+        nightElapsed: 0,
+        nightEarnings: 0,
+        deficitNights: 0,
+        speed: 1,
+        claimedMilestones: [],
+        rooms: {
+          gran_salon: { level: 1, assigned: [1] },
+          cava_real: { level: 1, assigned: [2] },
+          salon_trono: { level: 1, assigned: [] },
+          aposentos_luna: { level: 1, assigned: [] },
+          jardin_cristal: { level: 1, assigned: [] },
+          observatorio_astral: { level: 1, assigned: [] }
+        },
+        hired: {
+          1: { energy: 100, tired: false, rank: 1 },
+          2: { energy: 100, tired: false, rank: 1 }
+        },
+        logs: [
+          { night: 1, type: "info", text: "Castillo Lunar abierto. Selene y Mina ya recorren el corredor." }
+        ]
+      };
+    }
+
+    function getBunnyById(id) { return BUNNY_ROSTER.find(b => b.id === Number(id)); }
+    function getRoomDef(id) { return ROOM_DEFINITIONS.find(r => r.id === id); }
+
+    function getNightlyOfferBunny() {
+      const candidates = BUNNY_ROSTER.filter(b => b.costoContrato > 0);
+      if (!candidates.length) return null;
+      const idx = (Math.max(1, Number(state.night) || 1) - 1) % candidates.length;
+      return candidates[idx];
+    }
+
+    function getBunnyContractCost(bunny) {
+      if (!bunny) return 0;
+      const offer = getNightlyOfferBunny();
+      if (offer && offer.id === bunny.id && !state.hired[bunny.id]) {
+        return Math.round(bunny.costoContrato * 0.8);
+      }
+      return bunny.costoContrato;
+    }
+
+    function sanitizeState(raw) {
+      const base = createInitialState();
+      if (!raw || typeof raw !== "object") return base;
+
+      const safe = {
+        gold: Number.isFinite(Number(raw.gold)) ? Math.max(0, Number(raw.gold)) : base.gold,
+        reputation: Number.isFinite(Number(raw.reputation)) ? Math.max(0, Number(raw.reputation)) : base.reputation,
+        night: Number.isFinite(Number(raw.night)) ? Math.max(1, Math.floor(Number(raw.night))) : 1,
+        nightElapsed: Number.isFinite(Number(raw.nightElapsed)) ? Math.max(0, Math.min(NIGHT_DURATION_SECONDS, Number(raw.nightElapsed))) : 0,
+        nightEarnings: Number.isFinite(Number(raw.nightEarnings)) ? Math.max(0, Number(raw.nightEarnings)) : 0,
+        deficitNights: Number.isFinite(Number(raw.deficitNights)) ? Math.max(0, Math.floor(Number(raw.deficitNights))) : 0,
+        speed: [0, 1, 2].includes(Number(raw.speed)) ? Number(raw.speed) : 1,
+        claimedMilestones: Array.isArray(raw.claimedMilestones)
+          ? raw.claimedMilestones.filter(id => MILESTONE_DEFINITIONS.some(m => m.id === id))
+          : [],
+        rooms: {},
+        hired: {},
+        logs: Array.isArray(raw.logs) ? raw.logs.slice(0, 80) : base.logs
+      };
+
+      const rawHired = raw.hired && typeof raw.hired === "object" ? raw.hired : base.hired;
+      Object.keys(rawHired).forEach(idStr => {
+        const b = getBunnyById(idStr);
+        if (!b) return;
+        const entry = rawHired[idStr] || {};
+        const energy = Number.isFinite(Number(entry.energy))
+          ? Math.max(0, Math.min(b.energiaMax, Number(entry.energy)))
+          : b.energiaMax;
+        const rank = Number.isFinite(Number(entry.rank)) ? Math.max(1, Math.min(5, Math.floor(Number(entry.rank)))) : 1;
+        safe.hired[b.id] = { energy, tired: Boolean(entry.tired) || energy <= 0, rank };
+      });
+      if (Object.keys(safe.hired).length === 0) safe.hired = base.hired;
+
+      const seenAssigned = new Set();
+      ROOM_DEFINITIONS.forEach(def => {
+        const r = raw.rooms && raw.rooms[def.id] ? raw.rooms[def.id] : base.rooms[def.id];
+        const level = Number.isFinite(Number(r.level)) ? Math.max(1, Math.floor(Number(r.level))) : 1;
+        const assigned = [];
+        if (Array.isArray(r.assigned)) {
+          r.assigned.forEach(id => {
+            const num = Number(id);
+            if (safe.hired[num] && !seenAssigned.has(num)) {
+              seenAssigned.add(num);
+              assigned.push(num);
+            }
+          });
+        }
+        safe.rooms[def.id] = { level, assigned };
+      });
+
+      return safe;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return createInitialState();
+        return sanitizeState(JSON.parse(raw));
+      } catch {
+        return createInitialState();
+      }
+    }
+
+    let state = loadState();
+    let lastGoldSeen = state.gold;
+    let activeTab = "castillo";
+    let selectedZoneId = "gran_salon";
+    let selectedBunnyId = null;
+    let isNightSummaryOpen = false;
+    let pendingNightSummary = null;
+    let detailBunnyId = null;
+    let detailPoseAlt = false;
+
+    // Estado visual: Visitantes VIP y números flotantes en el canvas
+    let activeVip = null;
+    let vipSpawnTimer = 9;
+    let floatingTexts = [];
+    let floatGoldTimer = 0;
+
+    function spawnFloatingText(worldX, yOffset, text, color = "#fde68a", size = 13) {
+      floatingTexts.push({
+        x: worldX + (Math.random() - 0.5) * 24,
+        y: yOffset,
+        vy: -38,
+        text,
+        color,
+        size,
+        life: 1.5,
+        maxLife: 1.5
+      });
+      if (floatingTexts.length > 40) floatingTexts.shift();
+    }
+
+    function spawnVipVisitor() {
+      const workRooms = ROOM_DEFINITIONS.filter(r => r.tipo === "trabajo");
+      const roomDef = workRooms[Math.floor(Math.random() * workRooms.length)];
+      const rolesByRoom = {
+        gran_salon: ["Anfitriona", "Guardia"],
+        cava_real: ["Barista", "Anfitriona"],
+        salon_trono: ["Bailarina", "Anfitriona"],
+        observatorio_astral: ["Anfitriona", "Barista"]
+      };
+      const pool = rolesByRoom[roomDef.id] || ["Anfitriona"];
+      const requiredRole = pool[Math.floor(Math.random() * pool.length)];
+      const names = ["Duque nocturno", "Condesa Astral", "Mercader de Oro", "Oráculo Errante", "Dama Carmesí"];
+      const obsRoom = state.rooms.observatorio_astral;
+      const obsBonus = obsRoom ? 1 + obsRoom.assigned.length * 0.12 + (obsRoom.level - 1) * 0.08 : 1;
+      const collab21Active = Boolean(state.hired[21] && state.hired[22]);
+      const collab21Mult = collab21Active ? 1.15 : 1;
+      const rewardGold = Math.round((140 + state.night * 35 + state.rooms[roomDef.id].level * 40) * obsBonus * collab21Mult);
+      const rewardRep = Math.round((3 + Math.floor(state.rooms[roomDef.id].level / 2)) * obsBonus * collab21Mult);
+
+      activeVip = {
+        name: names[Math.floor(Math.random() * names.length)],
+        roomId: roomDef.id,
+        requiredRole,
+        rewardGold,
+        rewardRep,
+        collab21: collab21Active,
+        timer: 18 + (obsRoom ? obsRoom.assigned.length * 2 : 0),
+        maxTimer: 18 + (obsRoom ? obsRoom.assigned.length * 2 : 0),
+        x: roomDef.x + roomDef.width * 0.5
+      };
+
+      spawnFloatingText(activeVip.x, -85, `VIP · ${requiredRole}${collab21Active ? " · 21" : ""}`, "#e879f9", 14);
+      addLog(`Visitante VIP (${activeVip.name}) llegó a ${roomDef.nombre} buscando una ${requiredRole}${collab21Active ? " (Bono Mesa 21 +15%)" : ""}.`, "info");
+      showToast(`VIP en ${roomDef.nombre}: pide ${requiredRole}.`, "gold");
+    }
+
+    function updateVipAndFloats(simDt, realDt) {
+      if (activeVip) {
+        activeVip.timer -= simDt;
+        const room = state.rooms[activeVip.roomId];
+        const fulfilled = room.assigned.some(id => {
+          const b = getBunnyById(id);
+          const h = state.hired[id];
+          return b && h && !h.tired && h.energy > 0 && b.rol === activeVip.requiredRole;
+        });
+
+        if (fulfilled) {
+          state.gold += activeVip.rewardGold;
+          state.nightEarnings += activeVip.rewardGold;
+          state.reputation += activeVip.rewardRep;
+          soundEngine.vip();
+          spawnFloatingText(activeVip.x, -92, `+${formatNumber(activeVip.rewardGold)} Oro VIP`, "#fde047", 15);
+          spawnFloatingText(activeVip.x, -112, `+${activeVip.rewardRep} Rep`, "#e879f9", 12);
+          addLog(`¡VIP atendido en ${getRoomDef(activeVip.roomId).nombre}! +${formatNumber(activeVip.rewardGold)} Oro y +${activeVip.rewardRep} Rep.`, "gold");
+          showToast(`¡VIP satisfecho! +${formatNumber(activeVip.rewardGold)} Oro.`, "success");
+          activeVip = null;
+          vipSpawnTimer = 14 + Math.random() * 8;
+        } else if (activeVip.timer <= 0) {
+          addLog(`El visitante VIP se retiró de ${getRoomDef(activeVip.roomId).nombre} sin ser atendido.`, "warn");
+          activeVip = null;
+          vipSpawnTimer = 12 + Math.random() * 8;
+        }
+      } else {
+        vipSpawnTimer -= simDt;
+        if (vipSpawnTimer <= 0) spawnVipVisitor();
+      }
+
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.y += ft.vy * realDt;
+        ft.life -= realDt;
+        if (ft.life <= 0) floatingTexts.splice(i, 1);
+      }
+    }
+
+    const bunnyVisuals = new Map();
+    function ensureBunnyVisual(bunnyId) {
+      if (bunnyVisuals.has(bunnyId)) return bunnyVisuals.get(bunnyId);
+      const roomId = getBunnyRoom(bunnyId) || "gran_salon";
+      const def = getRoomDef(roomId);
+      const vis = {
+        x: def.x + 120 + Math.random() * (def.width - 240),
+        yDepth: 0.25 + Math.random() * 0.65,
+        targetX: def.x + 120 + Math.random() * (def.width - 240),
+        targetDepth: 0.25 + Math.random() * 0.65,
+        facing: 1,
+        walkPhase: Math.random() * Math.PI * 2,
+        earTwitchTimer: 1 + Math.random() * 3,
+        earTwitch: 0,
+        wanderTimer: 1 + Math.random() * 2.5,
+        mode: "idle"
+      };
+      bunnyVisuals.set(bunnyId, vis);
+      return vis;
+    }
+
+    function getRoomCapacity(roomId) {
+      const def = getRoomDef(roomId);
+      return def.capBase + Math.floor((state.rooms[roomId].level - 1) / 2);
+    }
+    function getRoomUpgradeCost(roomId) {
+      const def = getRoomDef(roomId);
+      return Math.round(def.costoBase * Math.pow(1.65, state.rooms[roomId].level - 1));
+    }
+    function getBunnyRoom(bunnyId) {
+      for (const rId of Object.keys(state.rooms)) {
+        if (state.rooms[rId].assigned.includes(Number(bunnyId))) return rId;
+      }
+      return null;
+    }
+
+    function calculateRoomOutput(roomId) {
+      const room = state.rooms[roomId];
+      const def = getRoomDef(roomId);
+      if (def.tipo === "descanso") {
+        const isGarden = roomId === "jardin_cristal";
+        const baseRec = isGarden ? 4.2 + (room.level - 1) * 1.8 : 5.5 + (room.level - 1) * 2.5;
+        const elixirBonus = isGarden ? room.assigned.length * 0.65 * (1 + (room.level - 1) * 0.15) : 0;
+        return {
+          goldPerSec: elixirBonus,
+          repPerSec: isGarden ? 0.05 * room.assigned.length : 0,
+          recoveryPerSec: baseRec,
+          synergyMult: 1
+        };
+      }
+      let goldPerSec = 0;
+      let repPerSec = 0;
+      const levelMult = 1 + (room.level - 1) * 0.35;
+      const rolesPresent = new Set();
+
+      room.assigned.forEach(bunnyId => {
+        const b = getBunnyById(bunnyId);
+        const h = state.hired[bunnyId];
+        if (!b || !h || h.tired || h.energy <= 0) return;
+        rolesPresent.add(b.rol);
+        let baseGold = 0;
+        let baseRep = 0.04;
+        if (roomId === "gran_salon") {
+          const mult = b.rol === "Anfitriona" ? 1.25 : 1;
+          baseGold = (b.encanto * 0.14 + b.servicio * 0.10) * mult;
+          baseRep = 0.06 * mult;
+        } else if (roomId === "cava_real") {
+          const mult = b.rol === "Barista" ? 1.3 : 1;
+          baseGold = (b.servicio * 0.24 + b.encanto * 0.06) * mult;
+          baseRep = 0.04 * mult;
+        } else if (roomId === "salon_trono") {
+          const mult = (b.rol === "Bailarina" || b.rol === "Anfitriona") ? 1.25 : 1;
+          baseGold = (b.encanto * 0.32 + b.servicio * 0.08) * mult;
+          baseRep = 0.09 * mult;
+        } else if (roomId === "observatorio_astral") {
+          const mult = (b.rol === "Anfitriona" || b.rol === "Barista") ? 1.25 : 1;
+          baseGold = (b.encanto * 0.12 + b.servicio * 0.12) * mult;
+          baseRep = 0.22 * mult;
+        }
+        goldPerSec += baseGold * levelMult;
+        repPerSec += baseRep * (1 + (room.level - 1) * 0.12);
+      });
+
+      const synergyMult = rolesPresent.size >= 2 ? 1 + (rolesPresent.size - 1) * 0.08 : 1;
+      return {
+        goldPerSec: goldPerSec * synergyMult,
+        repPerSec: repPerSec * synergyMult,
+        recoveryPerSec: 0,
+        synergyMult
+      };
+    }
+
+    function calculateTotalGoldPerSec() {
+      return ROOM_DEFINITIONS.reduce((acc, r) => acc + calculateRoomOutput(r.id).goldPerSec, 0);
+    }
+
+    function calculateTotalSalary() {
+      return Object.keys(state.hired).reduce((acc, id) => {
+        const b = getBunnyById(id);
+        return acc + (b ? b.salario : 0);
+      }, 0);
+    }
+
+    function formatNumber(n) { return Math.floor(n).toLocaleString("es-MX"); }
+
+    function addLog(text, type = "info") {
+      state.logs.unshift({ night: state.night, type, text });
+      if (state.logs.length > 80) state.logs.pop();
+      if (activeTab === "registro") renderLogs();
+    }
+
+    function showToast(message, tone = "gold") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const styles = {
+        gold: "border-amber-400/50 text-amber-100 bg-[#1a1329]/95",
+        success: "border-emerald-400/50 text-emerald-100 bg-[#0d1f1c]/95",
+        error: "border-rose-400/50 text-rose-100 bg-[#22101a]/95"
+      };
+      el.className = `pointer-events-auto rounded-xl border px-3.5 py-2.5 text-xs shadow-lg transition-all duration-300 ${styles[tone] || styles.gold}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(6px)";
+        setTimeout(() => el.remove(), 300);
+      }, 2600);
+    }
+
+    function saveState(manual = false) {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+        if (manual) showToast("Partida guardada.", "success");
+      } catch {
+        if (manual) showToast("No se pudo guardar.", "error");
+      }
+    }
+
+    function hireBunny(bunnyId) {
+      const b = getBunnyById(bunnyId);
+      if (!b || state.hired[bunnyId]) return;
+      const cost = getBunnyContractCost(b);
+      if (state.gold < cost) {
+        showToast(`Necesitas ${formatNumber(cost)} Oro para contratar a ${b.nombre}.`, "error");
+        return;
+      }
+      state.gold -= cost;
+      state.hired[bunnyId] = { energy: b.energiaMax, tired: false };
+      ensureBunnyVisual(bunnyId);
+      soundEngine.coin();
+      addLog(`Contrataste a ${b.nombre} (${b.rareza} · ${b.rol}) por ${formatNumber(cost)} Oro.`, "gold");
+      showToast(`${b.nombre} se unió al Castillo Lunar.`, "success");
+      saveState();
+      renderAll();
+    }
+
+    function assignBunnyToRoom(bunnyId, targetRoomId) {
+      bunnyId = Number(bunnyId);
+      if (!state.hired[bunnyId]) return;
+      const previousRoom = getBunnyRoom(bunnyId);
+
+      if (targetRoomId) {
+        const cap = getRoomCapacity(targetRoomId);
+        const currentList = state.rooms[targetRoomId].assigned;
+        if (!currentList.includes(bunnyId) && currentList.length >= cap) {
+          showToast(`${getRoomDef(targetRoomId).nombre} está llena.`, "error");
+          renderAll();
+          return;
+        }
+      }
+
+      Object.keys(state.rooms).forEach(rId => {
+        state.rooms[rId].assigned = state.rooms[rId].assigned.filter(id => id !== bunnyId);
+      });
+
+      if (targetRoomId) {
+        state.rooms[targetRoomId].assigned.push(bunnyId);
+        const def = getRoomDef(targetRoomId);
+        const vis = ensureBunnyVisual(bunnyId);
+        vis.targetX = def.x + 110 + Math.random() * (def.width - 220);
+        vis.targetDepth = 0.25 + Math.random() * 0.65;
+        selectedZoneId = targetRoomId;
+        if (previousRoom !== targetRoomId) panToZone(targetRoomId);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function sendTiredBunniesToRest() {
+      const restCap = getRoomCapacity("aposentos_luna");
+      const gardenCap = getRoomCapacity("jardin_cristal");
+      let moved = 0;
+      Object.keys(state.hired).forEach(idStr => {
+        const id = Number(idStr);
+        const h = state.hired[id];
+        const currentRoom = getBunnyRoom(id);
+        if (!h || !h.tired || currentRoom === "aposentos_luna" || currentRoom === "jardin_cristal") return;
+        let targetRoom = null;
+        if (state.rooms.aposentos_luna.assigned.length < restCap) targetRoom = "aposentos_luna";
+        else if (state.rooms.jardin_cristal.assigned.length < gardenCap) targetRoom = "jardin_cristal";
+        if (!targetRoom) return;
+        Object.keys(state.rooms).forEach(rId => {
+          state.rooms[rId].assigned = state.rooms[rId].assigned.filter(x => x !== id);
+        });
+        state.rooms[targetRoom].assigned.push(id);
+        const vis = ensureBunnyVisual(id);
+        const def = getRoomDef(targetRoom);
+        vis.targetX = def.x + 110 + Math.random() * (def.width - 220);
+        vis.targetDepth = 0.25 + Math.random() * 0.65;
+        moved += 1;
+      });
+      if (moved > 0) {
+        showToast(`${moved} integrante${moved > 1 ? "s" : ""} enviada${moved > 1 ? "s" : ""} a Aposentos de la Luna.`, "success");
+        saveState();
+        renderAll();
+      } else {
+        showToast("No hay integrantes agotadas por mover o los aposentos están llenos.", "gold");
+      }
+    }
+
+    function optimizeShift() {
+      // Limpiar asignaciones para redistribuir de forma óptima
+      ROOM_DEFINITIONS.forEach(def => { state.rooms[def.id].assigned = []; });
+
+      const allIds = Object.keys(state.hired).map(Number);
+      const restCap = getRoomCapacity("aposentos_luna");
+      const used = new Set();
+
+      // 1) Agotadas a Aposentos de la Luna
+      allIds
+        .filter(id => state.hired[id].tired || state.hired[id].energy <= 0)
+        .sort((a, b) => state.hired[a].energy - state.hired[b].energy)
+        .forEach(id => {
+          if (state.rooms.aposentos_luna.assigned.length >= restCap) return;
+          state.rooms.aposentos_luna.assigned.push(id);
+          used.add(id);
+        });
+
+      // 2) Activas ordenadas por rol afín y energía en salas de trabajo
+      const rolePrefs = {
+        gran_salon: b => (b.rol === "Anfitriona" ? 1.25 : 1) * (b.encanto * 0.14 + b.servicio * 0.10),
+        cava_real: b => (b.rol === "Barista" ? 1.3 : 1) * (b.servicio * 0.24 + b.encanto * 0.06),
+        salon_trono: b => ((b.rol === "Bailarina" || b.rol === "Anfitriona") ? 1.25 : 1) * (b.encanto * 0.32 + b.servicio * 0.08)
+      };
+
+      const workOrder = ["salon_trono", "cava_real", "gran_salon", "observatorio_astral"];
+      workOrder.forEach(roomId => {
+        const cap = getRoomCapacity(roomId);
+        const candidates = allIds
+          .filter(id => !used.has(id) && !state.hired[id].tired && state.hired[id].energy > 0)
+          .sort((a, b) => {
+            const ba = getBunnyById(a), bb = getBunnyById(b);
+            const scoreA = rolePrefs[roomId](ba) * (0.4 + 0.6 * (state.hired[a].energy / ba.energiaMax));
+            const scoreB = rolePrefs[roomId](bb) * (0.4 + 0.6 * (state.hired[b].energy / bb.energiaMax));
+            return scoreB - scoreA;
+          });
+        candidates.slice(0, cap).forEach(id => {
+          state.rooms[roomId].assigned.push(id);
+          used.add(id);
+        });
+      });
+
+      // 3) Actualizar posición visual de todas las reasignadas
+      ROOM_DEFINITIONS.forEach(def => {
+        state.rooms[def.id].assigned.forEach(id => {
+          const vis = ensureBunnyVisual(id);
+          vis.targetX = def.x + 110 + Math.random() * (def.width - 220);
+          vis.targetDepth = 0.25 + Math.random() * 0.65;
+        });
+      });
+
+      addLog("Turno optimizado automáticamente según energía y afinidad de rol.", "info");
+      showToast("Turno optimizado: salas cubiertas y agotadas en descanso.", "success");
+      saveState();
+      renderAll();
+    }
+
+    function upgradeRoom(roomId) {
+      const cost = getRoomUpgradeCost(roomId);
+      if (state.gold < cost) {
+        showToast(`Necesitas ${formatNumber(cost)} Oro para mejorar esta sala.`, "error");
+        return;
+      }
+      state.gold -= cost;
+      state.rooms[roomId].level += 1;
+      const def = getRoomDef(roomId);
+      soundEngine.upgrade();
+      spawnFloatingText(def.x + def.width * 0.5, -62, `¡Nivel ${state.rooms[roomId].level}!`, "#34d399", 15);
+      addLog(`${def.nombre} mejorada a Nivel ${state.rooms[roomId].level}.`, "gold");
+      showToast(`${def.nombre} subió a Nivel ${state.rooms[roomId].level}.`, "success");
+      saveState();
+      renderAll();
+    }
+
+    const canvas = document.getElementById("castle-canvas");
+    const ctx = canvas.getContext("2d");
+    const canvasWrap = document.getElementById("canvas-wrap");
+
+    let viewW = 960;
+    let viewH = 460;
+    let dpr = 1;
+    let cameraX = 0;
+    let targetCameraX = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartCam = 0;
+    let dragMoved = false;
+    let hitboxes = [];
+
+    function resizeCanvas() {
+      const rect = canvasWrap.getBoundingClientRect();
+      viewW = Math.max(320, Math.floor(rect.width));
+      viewH = Math.max(280, Math.floor(rect.height));
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.floor(viewW * dpr);
+      canvas.height = Math.floor(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      clampCamera();
+    }
+
+    function clampCamera() {
+      const maxCam = Math.max(0, WORLD_WIDTH - viewW);
+      cameraX = Math.max(0, Math.min(maxCam, cameraX));
+      targetCameraX = Math.max(0, Math.min(maxCam, targetCameraX));
+    }
+
+    function panToZone(roomId) {
+      const def = getRoomDef(roomId);
+      if (!def) return;
+      targetCameraX = def.x + def.width / 2 - viewW / 2;
+      clampCamera();
+    }
+
+    function updateBunnyVisuals(dt) {
+      Object.keys(state.hired).forEach(idStr => {
+        const id = Number(idStr);
+        const h = state.hired[id];
+        const vis = ensureBunnyVisual(id);
+        const roomId = getBunnyRoom(id);
+        const zoneId = roomId || "gran_salon";
+        const def = getRoomDef(zoneId);
+
+        if (vis.x < def.x + 65 || vis.x > def.x + def.width - 65) {
+          vis.x = def.x + 90 + Math.random() * Math.max(40, def.width - 180);
+          vis.targetX = def.x + 90 + Math.random() * Math.max(40, def.width - 180);
+        }
+
+        vis.earTwitchTimer -= dt;
+        if (vis.earTwitchTimer <= 0) {
+          vis.earTwitch = 1;
+          vis.earTwitchTimer = 2.2 + Math.random() * 4;
+        }
+        vis.earTwitch = Math.max(0, vis.earTwitch - dt * 4.5);
+
+        vis.wanderTimer -= dt;
+        if (vis.wanderTimer <= 0) {
+          vis.targetX = def.x + 85 + Math.random() * (def.width - 170);
+          vis.targetDepth = 0.2 + Math.random() * 0.72;
+          vis.wanderTimer = 2.4 + Math.random() * 3.8;
+        }
+
+        const dx = vis.targetX - vis.x;
+        const dy = vis.targetDepth - vis.yDepth;
+        const dist = Math.hypot(dx, dy * 120);
+
+        if (dist > 6) {
+          const speed = h.tired ? 42 : 76;
+          vis.x += Math.sign(dx) * Math.min(Math.abs(dx), speed * dt);
+          vis.yDepth += Math.sign(dy) * Math.min(Math.abs(dy), (speed * 0.0022) * dt);
+          vis.facing = dx >= 0 ? 1 : -1;
+          vis.walkPhase += dt * (h.tired ? 5 : 10.5);
+          vis.mode = "walk";
+        } else {
+          vis.mode = zoneId === "aposentos_luna" && h.energy < 95 ? "rest" : "idle";
+        }
+      });
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function drawBunnySprite(b, h, vis, screenX, floorY, isSelected) {
+      const scale = 0.86 + vis.yDepth * 0.26;
+      const bob = vis.mode === "walk" ? Math.abs(Math.sin(vis.walkPhase)) * -5 : Math.sin(performance.now() * 0.003 + b.id) * -1.2;
+      const sprite = spriteCache.get(b.id);
+
+      ctx.save();
+      ctx.translate(screenX, floorY);
+
+      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 20 * scale, 6 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (isSelected) {
+        ctx.strokeStyle = "#fde68a";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 26 * scale, 8 * scale, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.translate(0, bob);
+      ctx.scale(scale, scale);
+
+      if (sprite && sprite.loaded && !sprite.failed) {
+        const drawH = 104;
+        const ratio = sprite.img.naturalWidth / Math.max(1, sprite.img.naturalHeight);
+        const drawW = Math.max(44, Math.min(84, drawH * ratio));
+        ctx.save();
+        if (vis.facing < 0) ctx.scale(-1, 1);
+        ctx.drawImage(sprite.img, -drawW / 2, -drawH, drawW, drawH);
+        ctx.restore();
+      } else {
+        const earTilt = Math.sin(vis.earTwitch * Math.PI) * 0.28 * vis.facing;
+        const legSwing = vis.mode === "walk" ? Math.sin(vis.walkPhase) * 6 : 0;
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-5, -14);
+        ctx.lineTo(-5 + legSwing, -2);
+        ctx.moveTo(5, -14);
+        ctx.lineTo(5 - legSwing, -2);
+        ctx.stroke();
+
+        ctx.fillStyle = b.dressColor;
+        ctx.strokeStyle = b.accentColor;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-12, -13);
+        ctx.lineTo(12, -13);
+        ctx.lineTo(8, -32);
+        ctx.lineTo(-8, -32);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(0, -40);
+        ctx.rotate(earTilt);
+        ctx.fillStyle = b.earColor;
+        ctx.beginPath();
+        ctx.ellipse(-6, -14, 4.4, 15, -0.16, 0, Math.PI * 2);
+        ctx.ellipse(6, -14, 4.4, 15, 0.16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = "#fde6d8";
+        ctx.beginPath();
+        ctx.arc(0, -39, 10.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const label = b.nombre;
+      ctx.font = "600 11px Inter, sans-serif";
+      const boxW = ctx.measureText(label).width + 14;
+      const boxH = 18;
+      const boxY = -126;
+
+      ctx.fillStyle = "rgba(10, 7, 18, 0.86)";
+      ctx.strokeStyle = h.tired ? "rgba(244, 63, 94, 0.8)" : b.accentColor;
+      ctx.lineWidth = 1;
+      roundRect(ctx, -boxW / 2, boxY, boxW, boxH, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = h.tired ? "#fda4af" : "#f8fafc";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, 0, boxY + boxH / 2 + 0.5);
+
+      const pct = Math.max(0, Math.min(1, h.energy / b.energiaMax));
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.fillRect(-16, boxY + boxH + 3, 32, 3);
+      ctx.fillStyle = h.tired ? "#f43f5e" : "#22d3ee";
+      ctx.fillRect(-16, boxY + boxH + 3, 32 * pct, 3);
+
+      ctx.restore();
+    }
+
+    function renderCastleCanvas() {
+      cameraX += (targetCameraX - cameraX) * 0.18;
+      clampCamera();
+      hitboxes = [];
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, viewH);
+      skyGrad.addColorStop(0, "#07050f");
+      skyGrad.addColorStop(0.55, "#150c26");
+      skyGrad.addColorStop(1, "#0b0714");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, viewW, viewH);
+
+      const moonX = viewW * 0.78 - (cameraX * 0.08) % (viewW * 0.5);
+      ctx.fillStyle = "rgba(253, 230, 138, 0.14)";
+      ctx.beginPath();
+      ctx.arc(moonX, 76, 56, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#fef3c7";
+      ctx.beginPath();
+      ctx.arc(moonX, 76, 28, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(28, 17, 48, 0.65)";
+      const spireOffset = -(cameraX * 0.25) % 240;
+      for (let x = spireOffset - 240; x < viewW + 240; x += 240) {
+        ctx.fillRect(x + 40, 70, 38, viewH - 120);
+        ctx.beginPath();
+        ctx.moveTo(x + 32, 70);
+        ctx.lineTo(x + 59, 22);
+        ctx.lineTo(x + 86, 70);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      const floorTop = viewH * 0.58;
+      const floorBottom = viewH - 22;
+
+      ROOM_DEFINITIONS.forEach(def => {
+        const sx = def.x - cameraX;
+        if (sx + def.width < -60 || sx > viewW + 60) return;
+        const room = state.rooms[def.id];
+        const isSelected = selectedZoneId === def.id && selectedBunnyId === null;
+
+        ctx.fillStyle = "rgba(18, 12, 30, 0.72)";
+        ctx.fillRect(sx, 36, def.width, floorTop - 36);
+
+        // Ambientación temática del Observatorio Astral (cúpula y constelaciones)
+        if (def.id === "observatorio_astral") {
+          const domeGrad = ctx.createRadialGradient(sx + def.width * 0.5, 110, 20, sx + def.width * 0.5, 140, 260);
+          domeGrad.addColorStop(0, "rgba(129, 140, 248, 0.24)");
+          domeGrad.addColorStop(1, "rgba(15, 23, 42, 0)");
+          ctx.fillStyle = domeGrad;
+          ctx.fillRect(sx, 36, def.width, floorTop - 36);
+
+          ctx.fillStyle = "#e0e7ff";
+          const stars = [
+            [95, 92], [180, 128], [265, 86], [355, 134], [445, 98], [495, 148]
+          ];
+          stars.forEach(([ox, oy], idx) => {
+            const pulse = 0.55 + 0.45 * Math.sin(performance.now() * 0.003 + idx);
+            ctx.globalAlpha = pulse;
+            ctx.beginPath();
+            ctx.arc(sx + ox, oy, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = "rgba(129, 140, 248, 0.45)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          stars.forEach(([ox, oy], idx) => {
+            if (idx === 0) ctx.moveTo(sx + ox, oy);
+            else ctx.lineTo(sx + ox, oy);
+          });
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = isSelected ? "rgba(229, 193, 88, 0.55)" : "rgba(255, 255, 255, 0.08)";
+        ctx.lineWidth = isSelected ? 2.5 : 1.5;
+        for (let ax = sx + 75; ax < sx + def.width - 50; ax += 160) {
+          ctx.beginPath();
+          ctx.arc(ax, 145, 52, Math.PI, 0);
+          ctx.lineTo(ax + 52, floorTop);
+          ctx.moveTo(ax - 52, 145);
+          ctx.lineTo(ax - 52, floorTop);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = "rgba(229, 193, 88, 0.25)";
+        ctx.beginPath();
+        ctx.moveTo(sx, 28);
+        ctx.lineTo(sx, floorBottom);
+        ctx.stroke();
+
+        // Decoración temática del Jardín de Cristal (botánica bioluminiscente)
+        if (def.id === "jardin_cristal") {
+          const t = performance.now() * 0.002;
+          const domeGrad = ctx.createRadialGradient(sx + def.width * 0.5, 110, 20, sx + def.width * 0.5, 140, 280);
+          domeGrad.addColorStop(0, "rgba(45, 212, 191, 0.20)");
+          domeGrad.addColorStop(1, "rgba(13, 148, 136, 0.02)");
+          ctx.fillStyle = domeGrad;
+          ctx.fillRect(sx + 8, 36, def.width - 16, floorTop - 36);
+
+          // Arcos de invernadero y enredaderas colgantes
+          ctx.strokeStyle = "rgba(94, 234, 212, 0.34)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(sx + def.width * 0.5, 165, 240, Math.PI, 0);
+          ctx.stroke();
+
+          for (let vx = sx + 55; vx < sx + def.width - 40; vx += 78) {
+            const sway = Math.sin(t + vx * 0.03) * 6;
+            const len = 48 + ((vx * 17) % 38);
+            ctx.strokeStyle = "rgba(52, 211, 153, 0.55)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(vx, 38);
+            ctx.quadraticCurveTo(vx + sway, 38 + len * 0.5, vx - sway * 0.6, 38 + len);
+            ctx.stroke();
+
+            ctx.fillStyle = "rgba(153, 246, 228, 0.85)";
+            ctx.beginPath();
+            ctx.arc(vx - sway * 0.6, 38 + len, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Macetas y flores luminosas a lo largo del corredor
+          const potXs = [sx + 70, sx + 175, sx + 385, sx + 490];
+          potXs.forEach((px, idx) => {
+            const pulse = 0.72 + 0.28 * Math.sin(t * 1.6 + idx * 1.4);
+            ctx.fillStyle = "rgba(20, 83, 75, 0.88)";
+            roundRect(ctx, px - 16, floorTop - 22, 32, 22, 5);
+            ctx.fill();
+
+            ctx.strokeStyle = "rgba(52, 211, 153, 0.85)";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(px, floorTop - 22);
+            ctx.quadraticCurveTo(px - 12, floorTop - 48, px - 20 * pulse, floorTop - 64);
+            ctx.moveTo(px, floorTop - 22);
+            ctx.quadraticCurveTo(px + 12, floorTop - 52, px + 18 * pulse, floorTop - 68);
+            ctx.stroke();
+
+            ctx.fillStyle = idx % 2 === 0 ? "rgba(45, 212, 191, 0.9)" : "rgba(163, 230, 53, 0.85)";
+            ctx.beginPath();
+            ctx.arc(px - 20 * pulse, floorTop - 66, 5.5 * pulse, 0, Math.PI * 2);
+            ctx.arc(px + 18 * pulse, floorTop - 70, 5 * pulse, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Decoración temática del Observatorio Astral (constelaciones y telescopio)
+        if (def.id === "observatorio_astral") {
+          const t = performance.now() * 0.0012;
+          const domeGrad = ctx.createRadialGradient(sx + def.width * 0.5, 115, 16, sx + def.width * 0.5, 145, 270);
+          domeGrad.addColorStop(0, "rgba(56, 189, 248, 0.22)");
+          domeGrad.addColorStop(0.55, "rgba(129, 140, 248, 0.10)");
+          domeGrad.addColorStop(1, "rgba(7, 5, 15, 0)");
+          ctx.fillStyle = domeGrad;
+          ctx.fillRect(sx + 8, 36, def.width - 16, floorTop - 36);
+
+          // Anillos astrológicos
+          ctx.save();
+          ctx.translate(sx + def.width * 0.5, 132);
+          ctx.strokeStyle = "rgba(125, 211, 252, 0.34)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 74, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.rotate(t);
+          ctx.strokeStyle = "rgba(229, 193, 88, 0.45)";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 96, 26, 0.35, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // Constelación conectada en el muro
+          const stars = [
+            { x: sx + 85, y: 105 },
+            { x: sx + 150, y: 82 },
+            { x: sx + 205, y: 122 },
+            { x: sx + 385, y: 92 },
+            { x: sx + 455, y: 132 },
+            { x: sx + 505, y: 88 }
+          ];
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.42)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          stars.forEach((st, i) => {
+            if (i === 0) ctx.moveTo(st.x, st.y);
+            else ctx.lineTo(st.x, st.y);
+          });
+          ctx.stroke();
+          stars.forEach((st, i) => {
+            const twinkle = 2.4 + Math.sin(t * 3 + i) * 1.1;
+            ctx.fillStyle = i % 2 === 0 ? "#fde68a" : "#7dd3fc";
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, twinkle, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // Telescopio de bronce sobre pedestal
+          const tx = sx + def.width - 96;
+          const ty = floorTop - 10;
+          ctx.strokeStyle = "rgba(229, 193, 88, 0.75)";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(tx, ty - 44);
+          ctx.lineTo(tx - 20, ty);
+          ctx.moveTo(tx, ty - 44);
+          ctx.lineTo(tx + 20, ty);
+          ctx.moveTo(tx, ty - 44);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(tx, ty - 46);
+          ctx.rotate(-0.55 + Math.sin(t * 0.8) * 0.08);
+          ctx.fillStyle = "#38bdf8";
+          roundRect(ctx, -38, -7, 76, 14, 4);
+          ctx.fill();
+          ctx.fillStyle = "#fde68a";
+          ctx.fillRect(28, -9, 10, 18);
+          ctx.restore();
+        }
+
+        ctx.fillStyle = "rgba(9, 6, 16, 0.85)";
+        roundRect(ctx, sx + 14, 42, 245, 34, 8);
+        ctx.fill();
+        ctx.strokeStyle = def.accent;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "700 12px Cinzel, serif";
+        ctx.textAlign = "left";
+        ctx.fillText(`${def.nombre} · Nv.${room.level}`, sx + 26, 63);
+
+        hitboxes.push({ type: "zone", id: def.id, x: sx, y: 32, w: def.width, h: floorBottom - 32 });
+      });
+
+      const floorGrad = ctx.createLinearGradient(0, floorTop, 0, floorBottom);
+      floorGrad.addColorStop(0, "#1d142e");
+      floorGrad.addColorStop(1, "#0b0714");
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, floorTop, viewW, floorBottom - floorTop);
+
+      // Sendero de piedra y musgo bioluminiscente en el tramo del Jardín de Cristal
+      const gardenDef = getRoomDef("jardin_cristal");
+      if (gardenDef) {
+        const gsx = gardenDef.x - cameraX;
+        if (gsx + gardenDef.width > -40 && gsx < viewW + 40) {
+          const gFloor = ctx.createLinearGradient(0, floorTop, 0, floorBottom);
+          gFloor.addColorStop(0, "rgba(13, 74, 72, 0.65)");
+          gFloor.addColorStop(1, "rgba(6, 28, 34, 0.92)");
+          ctx.fillStyle = gFloor;
+          ctx.fillRect(gsx, floorTop, gardenDef.width, floorBottom - floorTop);
+
+          ctx.strokeStyle = "rgba(94, 234, 212, 0.25)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.ellipse(gsx + gardenDef.width * 0.5, (floorTop + floorBottom) * 0.54, gardenDef.width * 0.34, (floorBottom - floorTop) * 0.34, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      ctx.strokeStyle = "rgba(229, 193, 88, 0.22)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = floorTop + (i / 5) * (floorBottom - floorTop);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(viewW, y);
+        ctx.stroke();
+      }
+
+      const drawables = Object.keys(state.hired).map(idStr => {
+        const id = Number(idStr);
+        return { id, b: getBunnyById(id), h: state.hired[id], vis: ensureBunnyVisual(id) };
+      }).sort((a, b) => a.vis.yDepth - b.vis.yDepth);
+
+      drawables.forEach(({ id, b, h, vis }) => {
+        const sx = vis.x - cameraX;
+        if (sx < -90 || sx > viewW + 90) return;
+        const floorY = floorTop + vis.yDepth * (floorBottom - floorTop - 8);
+        drawBunnySprite(b, h, vis, sx, floorY, selectedBunnyId === id);
+        hitboxes.push({ type: "bunny", id, x: sx - 36, y: floorY - 118, w: 72, h: 126 });
+      });
+
+      // Visitante VIP en el corredor 2.5D
+      if (activeVip) {
+        const vx = activeVip.x - cameraX;
+        if (vx > -120 && vx < viewW + 120) {
+          const vy = floorTop + 18;
+          ctx.save();
+          ctx.translate(vx, vy);
+          ctx.fillStyle = "rgba(217, 70, 239, 0.2)";
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 1.5;
+          roundRect(ctx, -78, -56, 156, 44, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#fde047";
+          ctx.font = "700 11px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(`★ VIP · Pide ${activeVip.requiredRole}`, 0, -39);
+
+          ctx.fillStyle = "#f5d0fe";
+          ctx.font = "500 10px Inter, sans-serif";
+          ctx.fillText(`+${formatNumber(activeVip.rewardGold)} Oro · ${Math.ceil(activeVip.timer)}s`, 0, -24);
+
+          const pct = Math.max(0, activeVip.timer / activeVip.maxTimer);
+          ctx.fillStyle = "rgba(255,255,255,0.2)";
+          ctx.fillRect(-62, -16, 124, 3);
+          ctx.fillStyle = "#fde047";
+          ctx.fillRect(-62, -16, 124 * pct, 3);
+          ctx.restore();
+        }
+      }
+
+      // Números flotantes
+      floatingTexts.forEach(ft => {
+        const sx = ft.x - cameraX;
+        if (sx < -100 || sx > viewW + 100) return;
+        const alpha = Math.max(0, Math.min(1, ft.life / ft.maxLife));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = `700 ${ft.size}px Inter, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.75)";
+        ctx.lineWidth = 3;
+        const sy = floorTop + ft.y;
+        ctx.strokeText(ft.text, sx, sy);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, sx, sy);
+        ctx.restore();
+      });
+    }
+
+    canvas.addEventListener("pointerdown", e => {
+      const rect = canvas.getBoundingClientRect();
+      dragStartX = e.clientX - rect.left;
+      dragStartCam = targetCameraX;
+      isDragging = true;
+      dragMoved = false;
+      canvas.classList.add("dragging");
+    });
+
+    window.addEventListener("pointermove", e => {
+      if (!isDragging) return;
+      const rect = canvas.getBoundingClientRect();
+      const dx = (e.clientX - rect.left) - dragStartX;
+      if (Math.abs(dx) > 5) dragMoved = true;
+      targetCameraX = dragStartCam - dx;
+      clampCamera();
+    });
+
+    window.addEventListener("pointerup", e => {
+      if (!isDragging) return;
+      isDragging = false;
+      canvas.classList.remove("dragging");
+      if (dragMoved) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+
+      const bunnyHit = [...hitboxes].reverse().find(h => h.type === "bunny" && px >= h.x && px <= h.x + h.w && py >= h.y && py <= h.y + h.h);
+      if (bunnyHit) {
+        selectedBunnyId = bunnyHit.id;
+        renderInspector();
+        return;
+      }
+      const zoneHit = hitboxes.find(h => h.type === "zone" && px >= h.x && px <= h.x + h.w && py >= h.y && py <= h.y + h.h);
+      if (zoneHit) {
+        selectedBunnyId = null;
+        selectedZoneId = zoneHit.id;
+        renderInspector();
+        renderZonePills();
+      }
+    });
+
+    canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      targetCameraX += (e.deltaY || e.deltaX) * 0.9;
+      clampCamera();
+    }, { passive: false });
+
+    function renderTopStats() {
+      const hiredCount = Object.keys(state.hired).length;
+      document.getElementById("roster-goal-label").textContent =
+        `Integrantes: ${hiredCount} / ${TARGET_TOTAL_BUNNIES} (${BUNNY_ROSTER.length} disponibles en v1)`;
+      document.getElementById("grimoire-badge").textContent =
+        Math.max(0, BUNNY_ROSTER.length - hiredCount);
+      document.getElementById("stat-gold").textContent = formatNumber(state.gold);
+      document.getElementById("stat-rep").textContent = formatNumber(state.reputation);
+      document.getElementById("stat-gps").textContent = `+${calculateTotalGoldPerSec().toFixed(1)}`;
+      document.getElementById("stat-night").textContent = state.night;
+
+      if (Math.floor(state.gold) > Math.floor(lastGoldSeen)) {
+        goldCoinController.triggerBurst();
+      }
+      lastGoldSeen = state.gold;
+
+      const pct = Math.min(100, Math.round((state.nightElapsed / NIGHT_DURATION_SECONDS) * 100));
+      document.getElementById("night-progress-bar").style.width = `${pct}%`;
+      document.getElementById("night-timer-label").textContent = `${pct}%`;
+      document.getElementById("night-phase-label").textContent =
+        isNightSummaryOpen
+          ? "Resumen nocturno en revisión"
+          : state.speed === 0
+            ? "Ciclo nocturno en pausa"
+            : `Noche ${state.night} en curso (${state.speed}x)`;
+
+      const restBtn = document.getElementById("btn-rest-all-tired");
+      if (restBtn) {
+        const restFree = Math.max(0, getRoomCapacity("aposentos_luna") - state.rooms.aposentos_luna.assigned.length);
+        const gardenFree = Math.max(0, getRoomCapacity("jardin_cristal") - state.rooms.jardin_cristal.assigned.length);
+        const tiredPending = Object.keys(state.hired).filter(idStr => {
+          const id = Number(idStr);
+          const h = state.hired[id];
+          const room = getBunnyRoom(id);
+          return h && h.tired && room !== "aposentos_luna" && room !== "jardin_cristal";
+        }).length;
+        restBtn.textContent = tiredPending > 0
+          ? `Enviar agotadas a Aposentos (${tiredPending})`
+          : "Enviar agotadas a Aposentos";
+        const canSend = tiredPending > 0 && (restFree + gardenFree) > 0;
+        restBtn.disabled = !canSend;
+        restBtn.classList.toggle("opacity-45", !canSend);
+        restBtn.classList.toggle("cursor-not-allowed", !canSend);
+      }
+    }
+
+    function renderZonePills() {
+      const wrap = document.getElementById("zone-pills");
+      if (!wrap) return;
+      wrap.innerHTML = ROOM_DEFINITIONS.map(def => {
+        const active = selectedZoneId === def.id && selectedBunnyId === null;
+        return `<button data-zone="${def.id}" class="zone-pill-btn px-2.5 py-1 rounded-lg text-xs border transition ${active ? 'bg-amber-400/20 border-amber-300/60 text-amber-300' : 'bg-black/30 border-white/10 hover:border-white/25'}">${escapeHtml(def.nombre)}</button>`;
+      }).join("");
+      wrap.querySelectorAll(".zone-pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedBunnyId = null;
+          selectedZoneId = btn.dataset.zone;
+          panToZone(selectedZoneId);
+          renderInspector();
+          renderZonePills();
+        });
+      });
+    }
+
+    function buildRoomOptionsHtml(currentRoom, bunnyId) {
+      return ROOM_DEFINITIONS.map(def => {
+        const cap = getRoomCapacity(def.id);
+        const list = state.rooms[def.id].assigned;
+        const count = list.length;
+        const isFull = !list.includes(bunnyId) && count >= cap;
+        const fullLabel = isFull ? " · Llena" : "";
+        return `<option value="${def.id}" ${currentRoom === def.id ? "selected" : ""} ${isFull ? "disabled" : ""}>${escapeHtml(def.nombre)} (${count}/${cap}${fullLabel})</option>`;
+      }).join("");
+    }
+
+    function renderInspector() {
+      const content = document.getElementById("inspector-content");
+      const actions = document.getElementById("inspector-actions");
+
+      if (selectedBunnyId && state.hired[selectedBunnyId]) {
+        const b = getBunnyById(selectedBunnyId);
+        const h = state.hired[selectedBunnyId];
+        const currentRoom = getBunnyRoom(selectedBunnyId) || "";
+        const canRestNow = currentRoom !== "aposentos_luna" && currentRoom !== "jardin_cristal" && (
+          state.rooms.aposentos_luna.assigned.length < getRoomCapacity("aposentos_luna") ||
+          state.rooms.jardin_cristal.assigned.length < getRoomCapacity("jardin_cristal")
+        );
+        content.innerHTML = `
+          <div class="flex items-center gap-3">
+            ${getBunnyPortraitHtml(b, "w-12 h-12")}
+            <div>
+              <div class="text-xs uppercase tracking-wider text-amber-300/80">${escapeHtml(b.rareza)} · ${escapeHtml(b.rol)}</div>
+              <div class="text-base font-semibold">${escapeHtml(b.nombre)} <span class="text-xs font-normal opacity-75">— ${escapeHtml(b.titulo)}</span></div>
+              <div class="text-xs opacity-80">Energía: ${Math.round(h.energy)}/${b.energiaMax} ${h.tired ? '(Agotada)' : ''} · Encanto ${b.encanto} · Servicio ${b.servicio}</div>
+            </div>
+          </div>
+        `;
+        actions.innerHTML = `
+          <button id="inspector-detail-btn" class="px-3 py-2 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/50 text-fuchsia-200 text-xs hover:bg-fuchsia-500/30">Ficha</button>
+          ${canRestNow ? `<button id="inspector-rest-btn" class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs hover:bg-emerald-500/30">${h.tired ? 'Enviar a descanso' : 'Descansar'}</button>` : ''}
+          <select id="inspector-room-select" class="bg-black/70 border border-white/20 rounded-xl px-3 py-2 text-xs text-purple-100">
+            <option value="">Sin asignar</option>
+            ${buildRoomOptionsHtml(currentRoom, b.id)}
+          </select>
+          <button id="inspector-view-room" class="px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-xs">Ver sala</button>
+        `;
+        document.getElementById("inspector-detail-btn").addEventListener("click", () => openBunnyDetailModal(b.id));
+        const restBtn = document.getElementById("inspector-rest-btn");
+        if (restBtn) {
+          restBtn.addEventListener("click", () => {
+            const targetRest = state.rooms.aposentos_luna.assigned.length < getRoomCapacity("aposentos_luna")
+              ? "aposentos_luna"
+              : "jardin_cristal";
+            assignBunnyToRoom(b.id, targetRest);
+            showToast(`${b.nombre} enviada a ${getRoomDef(targetRest).nombre}.`, "success");
+          });
+        }
+        document.getElementById("inspector-room-select").addEventListener("change", e => {
+          assignBunnyToRoom(b.id, e.target.value);
+        });
+        document.getElementById("inspector-view-room").addEventListener("click", () => {
+          selectedBunnyId = null;
+          renderInspector();
+        });
+        return;
+      }
+
+      const def = getRoomDef(selectedZoneId) || ROOM_DEFINITIONS[0];
+      const room = state.rooms[def.id];
+      const cap = getRoomCapacity(def.id);
+      const out = calculateRoomOutput(def.id);
+      const cost = getRoomUpgradeCost(def.id);
+      const synergyText = def.tipo === "trabajo"
+        ? (out.synergyMult > 1 ? ` · Sinergia activa x${out.synergyMult.toFixed(2)}` : " · Sinergia: 2+ roles distintos")
+        : "";
+
+      content.innerHTML = `
+        <div class="text-xs uppercase tracking-wider text-amber-300/80">Zona seleccionada · Nivel ${room.level}</div>
+        <div class="text-base font-semibold">${escapeHtml(def.nombre)} <span class="text-xs font-normal opacity-75">(${room.assigned.length}/${cap} asignadas)</span></div>
+        <div class="text-xs opacity-80">${def.tipo === "descanso" ? `Recuperación: +${out.recoveryPerSec.toFixed(1)} EN/s` : `Producción: +${out.goldPerSec.toFixed(1)} Oro/s${synergyText}`}</div>
+      `;
+      actions.innerHTML = `
+        <button id="inspector-upgrade-btn" class="px-3.5 py-2 rounded-xl text-xs font-semibold border ${state.gold >= cost ? 'bg-amber-400/20 border-amber-300/60 text-amber-300 hover:bg-amber-400/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">
+          Mejorar (${formatNumber(cost)} Oro)
+        </button>
+      `;
+      document.getElementById("inspector-upgrade-btn").addEventListener("click", () => upgradeRoom(def.id));
+    }
+
+    function getBunnySpriteUrl(bunnyId, isAlt = false) {
+      const bunny = getBunnyById(bunnyId);
+      const baseUrl = (bunny && bunny.imagen) ? bunny.imagen : `./imagenes/bunny${Number(bunnyId)}.png`;
+      if (!isAlt) return baseUrl;
+      return baseUrl.replace(/(\.[a-zA-Z0-9]+)$/, "_alt$1");
+    }
+
+    function getBunnyFullBodyHtml(bunny, heightClass = "h-64 sm:h-72", isAlt = false) {
+      const url = escapeHtml(getBunnySpriteUrl(bunny.id, isAlt));
+      const safeName = escapeHtml(bunny.nombre);
+      const auraMap = {
+        SSR: "from-amber-400/25 via-fuchsia-500/20 to-transparent border-amber-300/40",
+        SR: "from-fuchsia-500/20 via-purple-500/15 to-transparent border-fuchsia-400/35",
+        R: "from-cyan-400/15 via-indigo-500/10 to-transparent border-cyan-300/30"
+      };
+      const aura = auraMap[bunny.rareza] || auraMap.R;
+      const poseTag = isAlt ? " (Alt)" : "";
+      const fallbackSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 320">
+          <rect width="220" height="320" fill="${isAlt ? '#1a0d29' : '#120c20'}"/>
+          <ellipse cx="110" cy="292" rx="64" ry="12" fill="${bunny.accentColor}" opacity="${isAlt ? '0.4' : '0.25'}"/>
+          <ellipse cx="${isAlt ? '86' : '90'}" cy="88" rx="14" ry="52" transform="rotate(${isAlt ? '-18' : '-12'} 90 88)" fill="${bunny.earColor}"/>
+          <ellipse cx="${isAlt ? '134' : '130'}" cy="88" rx="14" ry="52" transform="rotate(${isAlt ? '18' : '12'} 130 88)" fill="${bunny.earColor}"/>
+          <circle cx="110" cy="138" r="36" fill="#fde6d8"/>
+          <path d="M64 282 L82 178 L138 178 L156 282 Z" fill="${bunny.dressColor}" stroke="${bunny.accentColor}" stroke-width="3"/>
+          <text x="110" y="308" text-anchor="middle" fill="#fde68a" font-size="16" font-family="sans-serif">${bunny.nombre}${poseTag}</text>
+        </svg>`
+      )}`;
+
+      return `
+        <div class="relative w-full ${heightClass} rounded-xl bg-gradient-to-t ${aura} border overflow-hidden flex items-end justify-center px-3 pt-3">
+          <div class="absolute inset-x-6 bottom-2 h-5 rounded-full bg-black/55 blur-md pointer-events-none"></div>
+          <img
+            src="${url}"
+            alt="${safeName}${poseTag} — cuerpo completo"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='${escapeHtml(fallbackSvg)}';"
+            class="relative z-10 max-h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)] transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        </div>
+      `;
+    }
+
+    function openBunnyDetailModal(bunnyId) {
+      const b = getBunnyById(bunnyId);
+      if (!b) return;
+      detailBunnyId = b.id;
+      detailPoseAlt = false;
+      renderBunnyDetailModal();
+      const modal = document.getElementById("bunny-detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeBunnyDetailModal() {
+      const modal = document.getElementById("bunny-detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      detailBunnyId = null;
+    }
+
+    function renderBunnyDetailModal() {
+      const b = getBunnyById(detailBunnyId);
+      if (!b) return;
+      const h = state.hired[b.id];
+      const currentRoom = getBunnyRoom(b.id) || "";
+      document.getElementById("bunny-detail-title").textContent = b.nombre;
+      document.getElementById("bunny-detail-subtitle").textContent = `${b.titulo} · ${b.rareza} · ${b.rol}`;
+
+      const body = document.getElementById("bunny-detail-body");
+      body.innerHTML = `
+        <div class="space-y-3">
+          ${getBunnyFullBodyHtml(b, "h-80 sm:h-96", detailPoseAlt)}
+          <button id="btn-toggle-bunny-pose" class="w-full py-2 rounded-xl text-xs font-semibold border border-amber-300/40 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20 transition">
+            Pose actual: ${detailPoseAlt ? "Alternativa" : "Base"} · Cambiar
+          </button>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold rarity-${escapeHtml(b.rareza)}">${escapeHtml(b.rareza)}</span>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-black/40 border border-white/15">${escapeHtml(b.rol)}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-black/35 border border-white/10 rounded-xl p-3">Encanto<br><strong class="text-base text-amber-300">${b.encanto}</strong></div>
+            <div class="bg-black/35 border border-white/10 rounded-xl p-3">Servicio<br><strong class="text-base text-cyan-300">${b.servicio}</strong></div>
+            <div class="bg-black/35 border border-white/10 rounded-xl p-3">Energía Máx<br><strong class="text-base">${b.energiaMax}</strong></div>
+            <div class="bg-black/35 border border-white/10 rounded-xl p-3">Salario<br><strong class="text-base text-rose-300">${b.salario} Oro</strong></div>
+          </div>
+          ${h
+            ? `
+              <div class="bg-black/35 border border-amber-300/25 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+                <div>
+                  <div class="opacity-75">Rango actual</div>
+                  <div class="font-bold text-amber-300">${"★".repeat(getBunnyRank(b.id))} (Nv. ${getBunnyRank(b.id)}/5)</div>
+                </div>
+                ${getBunnyRank(b.id) < 5
+                  ? `<button id="detail-promote-btn" class="px-3 py-1.5 rounded-lg font-semibold border transition ${canPromoteBunny(b.id) ? 'bg-amber-400/20 border-amber-300/60 text-amber-200 hover:bg-amber-400/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">Ascender (${getBunnyPromoteCost(b.id).gold} Oro · ${getBunnyPromoteCost(b.id).rep} Rep)</button>`
+                  : `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-semibold">Rango Máximo</span>`
+                }
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs">
+                  <span class="${h.tired ? 'text-rose-400 font-semibold' : 'opacity-80'}">${h.tired ? 'Agotada' : 'Energía actual'}</span>
+                  <span class="tabular-nums">${Math.round(h.energy)} / ${b.energiaMax}</span>
+                </div>
+                <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden">
+                  <div class="h-full ${h.tired ? 'bg-rose-500' : 'bg-cyan-400'}" style="width:${Math.round((h.energy / b.energiaMax) * 100)}%"></div>
+                </div>
+              </div>
+              <select id="detail-room-select" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-purple-100">
+                <option value="">Sin asignar</option>
+                ${buildRoomOptionsHtml(currentRoom, b.id)}
+              </select>
+            `
+            : `<button id="detail-hire-btn" class="w-full py-2.5 rounded-xl text-xs font-semibold border transition ${state.gold >= getBunnyContractCost(b) ? 'bg-fuchsia-500/20 border-fuchsia-400/60 text-fuchsia-200 hover:bg-fuchsia-500/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">Contratar — ${formatNumber(getBunnyContractCost(b))} Oro</button>`
+          }
+        </div>
+      `;
+
+      document.getElementById("btn-toggle-bunny-pose").addEventListener("click", () => {
+        detailPoseAlt = !detailPoseAlt;
+        renderBunnyDetailModal();
+      });
+
+      const roomSel = document.getElementById("detail-room-select");
+      if (roomSel) {
+        roomSel.addEventListener("change", () => {
+          assignBunnyToRoom(b.id, roomSel.value);
+          renderBunnyDetailModal();
+        });
+      }
+
+      const hireBtn = document.getElementById("detail-hire-btn");
+      if (hireBtn) {
+        hireBtn.addEventListener("click", () => {
+          hireBunny(b.id);
+          renderBunnyDetailModal();
+        });
+      }
+
+      const promoteBtn = document.getElementById("detail-promote-btn");
+      if (promoteBtn) {
+        promoteBtn.addEventListener("click", () => {
+          promoteBunny(b.id);
+          renderBunnyDetailModal();
+        });
+      }
+    }
+
+    function getBunnyRank(bunnyId) {
+      const h = state.hired[Number(bunnyId)];
+      if (!h) return 1;
+      return Math.max(1, Math.min(5, Number(h.rank) || 1));
+    }
+
+    function getBunnyPromoteCost(bunnyId) {
+      const rank = getBunnyRank(bunnyId);
+      return {
+        gold: Math.round(350 * Math.pow(1.6, rank - 1)),
+        rep: 6 + (rank - 1) * 6
+      };
+    }
+
+    function canPromoteBunny(bunnyId) {
+      const rank = getBunnyRank(bunnyId);
+      if (rank >= 5) return false;
+      const cost = getBunnyPromoteCost(bunnyId);
+      return state.gold >= cost.gold && state.reputation >= cost.rep;
+    }
+
+    function getEffectiveBunnyStats(bunnyId) {
+      const b = getBunnyById(bunnyId);
+      if (!b) return { encanto: 0, servicio: 0, rank: 1 };
+      const rank = getBunnyRank(bunnyId);
+      const mult = 1 + (rank - 1) * 0.14;
+      return {
+        encanto: Math.round(b.encanto * mult),
+        servicio: Math.round(b.servicio * mult),
+        rank
+      };
+    }
+
+    function promoteBunny(bunnyId) {
+      const b = getBunnyById(bunnyId);
+      const h = state.hired[Number(bunnyId)];
+      if (!b || !h) return;
+      const rank = getBunnyRank(bunnyId);
+      if (rank >= 5) {
+        showToast(`${b.nombre} ya alcanzó el rango máximo.`, "gold");
+        return;
+      }
+      const cost = getBunnyPromoteCost(bunnyId);
+      if (state.gold < cost.gold || state.reputation < cost.rep) {
+        showToast(`Necesitas ${cost.gold} Oro y ${cost.rep} Reputación para ascender a ${b.nombre}.`, "error");
+        return;
+      }
+      state.gold -= cost.gold;
+      state.reputation -= cost.rep;
+      h.rank = rank + 1;
+      soundEngine.upgrade();
+      const vis = ensureBunnyVisual(b.id);
+      spawnFloatingText(vis.x, -76, `★ Rango ${h.rank}!`, "#fde047", 14);
+      addLog(`${b.nombre} ascendió a Rango ${h.rank} (${"★".repeat(h.rank)}).`, "gold");
+      showToast(`¡${b.nombre} ascendió a Rango ${h.rank}!`, "success");
+      saveState();
+      renderAll();
+    }
+
+    function renderRoster() {
+      const grid = document.getElementById("roster-grid");
+      document.getElementById("salary-summary").textContent = `Nómina por noche: ${formatNumber(calculateTotalSalary())} Oro`;
+
+      const statusFilter = document.getElementById("roster-filter-status")?.value || "ALL";
+      const sortMode = document.getElementById("roster-sort")?.value || "energy_desc";
+
+      let ids = Object.keys(state.hired).map(Number).filter(id => {
+        const h = state.hired[id];
+        const room = getBunnyRoom(id);
+        if (statusFilter === "ACTIVE") return Boolean(room && room !== "aposentos_luna" && !h.tired);
+        if (statusFilter === "TIRED") return h.tired;
+        if (statusFilter === "RESTING") return room === "aposentos_luna";
+        if (statusFilter === "UNASSIGNED") return !room;
+        return true;
+      });
+
+      ids.sort((a, b) => {
+        const ba = getBunnyById(a), bb = getBunnyById(b);
+        const ha = state.hired[a], hb = state.hired[b];
+        if (sortMode === "energy_asc") return (ha.energy / ba.energiaMax) - (hb.energy / bb.energiaMax);
+        if (sortMode === "charm_desc") return bb.encanto - ba.encanto;
+        if (sortMode === "service_desc") return bb.servicio - ba.servicio;
+        if (sortMode === "salary_desc") return bb.salario - ba.salario;
+        return (hb.energy / bb.energiaMax) - (ha.energy / ba.energiaMax);
+      });
+
+      if (!ids.length) {
+        grid.innerHTML = `<div class="col-span-full text-center text-xs opacity-65 py-10">No hay integrantes que coincidan con este filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = ids.map(id => {
+        const b = getBunnyById(id);
+        const h = state.hired[id];
+        const eff = getEffectiveBunnyStats(id);
+        const currentRoom = getBunnyRoom(id) || "";
+        const pct = Math.round((h.energy / b.energiaMax) * 100);
+        return `
+          <article class="group glass-panel rounded-2xl p-4 space-y-3">
+            <button type="button" data-detail-id="${b.id}" class="bunny-detail-trigger w-full block text-left cursor-pointer" aria-label="Ver ficha de ${escapeHtml(b.nombre)}">
+              ${getBunnyFullBodyHtml(b, "h-72 sm:h-80")}
+            </button>
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold">${escapeHtml(b.nombre)} <span class="text-amber-300 text-xs">${"★".repeat(eff.rank)}</span></h3>
+                <p class="text-[11px] opacity-75">${escapeHtml(b.rol)} · Enc ${eff.encanto} · Ser ${eff.servicio}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold rarity-${escapeHtml(b.rareza)}">${escapeHtml(b.rareza)}</span>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px]">
+                <span class="${h.tired ? 'text-rose-400 font-semibold' : 'opacity-75'}">${h.tired ? 'Agotada' : 'Energía'}</span>
+                <span class="tabular-nums">${Math.round(h.energy)} / ${b.energiaMax}</span>
+              </div>
+              <div class="w-full h-2 bg-black/50 rounded-full overflow-hidden">
+                <div class="h-full ${h.tired ? 'bg-rose-500' : 'bg-cyan-400'}" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <select data-bunny-id="${b.id}" class="roster-room-select w-full bg-black/60 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-purple-100">
+              <option value="">Sin asignar</option>
+              ${buildRoomOptionsHtml(currentRoom, b.id)}
+            </select>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".bunny-detail-trigger").forEach(btn => {
+        btn.addEventListener("click", () => openBunnyDetailModal(Number(btn.dataset.detailId)));
+      });
+      grid.querySelectorAll(".roster-room-select").forEach(sel => {
+        sel.addEventListener("change", () => {
+          assignBunnyToRoom(Number(sel.dataset.bunnyId), sel.value);
+        });
+      });
+    }
+
+    function renderUpgrades() {
+      const grid = document.getElementById("upgrades-grid");
+      grid.innerHTML = ROOM_DEFINITIONS.map(def => {
+        const room = state.rooms[def.id];
+        const cap = getRoomCapacity(def.id);
+        const out = calculateRoomOutput(def.id);
+        const cost = getRoomUpgradeCost(def.id);
+        const canAfford = state.gold >= cost;
+        const synergyBadge = def.tipo === "trabajo" && out.synergyMult > 1
+          ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">Sinergia x${out.synergyMult.toFixed(2)}</span>`
+          : "";
+        return `
+          <article class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-serif-luxury text-lg text-amber-300">${escapeHtml(def.nombre)}</h3>
+                <div class="flex items-center gap-1.5">
+                  ${synergyBadge}
+                  <span class="text-xs px-2.5 py-1 rounded-lg bg-black/40 border border-white/15">Nv. ${room.level}</span>
+                </div>
+              </div>
+              <p class="text-xs opacity-75">${escapeHtml(def.subtitulo)}</p>
+              <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                <div class="bg-black/35 border border-white/10 rounded-xl p-2.5">Capacidad: <strong>${room.assigned.length}/${cap}</strong></div>
+                <div class="bg-black/35 border border-white/10 rounded-xl p-2.5">${def.tipo === "descanso" ? `Recuperación: <strong>+${out.recoveryPerSec.toFixed(1)}/s</strong>` : `Flujo: <strong>+${out.goldPerSec.toFixed(1)}/s</strong>`}</div>
+              </div>
+            </div>
+            <button data-upgrade-room="${def.id}" class="upgrade-room-btn w-full py-2.5 rounded-xl text-xs font-semibold border transition ${canAfford ? 'bg-amber-400/15 border-amber-300/50 text-amber-300 hover:bg-amber-400/25' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">
+              Mejorar — ${formatNumber(cost)} Oro
+            </button>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".upgrade-room-btn").forEach(btn => {
+        btn.addEventListener("click", () => upgradeRoom(btn.dataset.upgradeRoom));
+      });
+      renderMilestones();
+    }
+
+    function claimMilestone(milestoneId) {
+      const def = MILESTONE_DEFINITIONS.find(m => m.id === milestoneId);
+      if (!def) return;
+      if (!Array.isArray(state.claimedMilestones)) state.claimedMilestones = [];
+      if (state.claimedMilestones.includes(def.id)) return;
+      if (!def.check(state)) {
+        showToast("Aún no cumples los requisitos de este hito.", "error");
+        return;
+      }
+      state.claimedMilestones.push(def.id);
+      state.gold += def.rewardGold;
+      state.reputation += def.rewardRep;
+      soundEngine.vip();
+      addLog(`Hito reclamado: ${def.titulo} (+${formatNumber(def.rewardGold)} Oro, +${def.rewardRep} Rep).`, "gold");
+      showToast(`¡Hito "${def.titulo}" reclamado!`, "success");
+      saveState();
+      renderAll();
+    }
+
+    function renderMilestones() {
+      const grid = document.getElementById("milestones-grid");
+      if (!grid) return;
+      const claimed = new Set(state.claimedMilestones || []);
+
+      grid.innerHTML = MILESTONE_DEFINITIONS.map(m => {
+        const isClaimed = claimed.has(m.id);
+        const unlocked = m.check(state);
+        return `
+          <div class="bg-black/35 border ${isClaimed ? 'border-emerald-400/35' : unlocked ? 'border-amber-300/50' : 'border-white/10'} rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div class="space-y-0.5 min-w-0">
+              <div class="text-sm font-semibold text-amber-200 truncate">${escapeHtml(m.titulo)}</div>
+              <div class="text-xs opacity-75">${escapeHtml(m.desc)}</div>
+              <div class="text-[11px] text-cyan-300">+${formatNumber(m.rewardGold)} Oro · +${m.rewardRep} Rep</div>
+            </div>
+            ${isClaimed
+              ? `<span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 shrink-0">Reclamado</span>`
+              : `<button data-milestone-id="${m.id}" class="claim-milestone-btn px-3 py-1.5 rounded-xl text-xs font-semibold border shrink-0 transition ${unlocked ? 'bg-amber-400/20 border-amber-300/60 text-amber-200 hover:bg-amber-400/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">Reclamar</button>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".claim-milestone-btn").forEach(btn => {
+        btn.addEventListener("click", () => claimMilestone(btn.dataset.milestoneId));
+      });
+    }
+
+    function renderRecruitment() {
+      const searchQuery = (document.getElementById("filter-search").value || "").trim().toLowerCase();
+      const rarityFilter = document.getElementById("filter-rarity").value;
+      const statusFilter = document.getElementById("filter-status").value;
+      const grid = document.getElementById("recruitment-grid");
+
+      const offer = getNightlyOfferBunny();
+      const offerBanner = document.getElementById("grimoire-offer-banner");
+      const collab21Active = Boolean(state.hired[21] && state.hired[22]);
+      if (offerBanner) {
+        const collabText = collab21Active
+          ? " · ♥ Bono Mesa 21 activo (+15% VIP)"
+          : " · Collab 21: contrata a Shiro y Akane para +15% VIP";
+        if (offer && !state.hired[offer.id]) {
+          offerBanner.textContent = `★ Oferta de la Noche ${state.night}: ${offer.nombre} (${offer.rareza}) con 20% dto. — ${formatNumber(getBunnyContractCost(offer))} Oro (antes ${formatNumber(offer.costoContrato)})${collabText}`;
+        } else {
+          offerBanner.textContent = `★ Oferta de la Noche ${state.night}: ya reclamada o sin descuento activo.${collabText}`;
+        }
+      }
+
+      const list = BUNNY_ROSTER.filter(b => {
+        if (searchQuery) {
+          const hay = `${b.nombre} ${b.rol} ${b.titulo}`.toLowerCase();
+          if (!hay.includes(searchQuery)) return false;
+        }
+        if (rarityFilter !== "ALL" && b.rareza !== rarityFilter) return false;
+        const hired = Boolean(state.hired[b.id]);
+        if (statusFilter === "AVAILABLE" && hired) return false;
+        if (statusFilter === "HIRED" && !hired) return false;
+        return true;
+      });
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center text-xs opacity-65 py-10">No se encontraron integrantes con ese filtro.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(b => {
+        const hired = Boolean(state.hired[b.id]);
+        const cost = getBunnyContractCost(b);
+        const isOffer = !hired && offer && offer.id === b.id;
+        const canAfford = state.gold >= cost;
+        return `
+          <article class="group glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <button type="button" data-detail-id="${b.id}" class="bunny-detail-trigger w-full block text-left cursor-pointer" aria-label="Ver ficha de ${escapeHtml(b.nombre)}">
+                ${getBunnyFullBodyHtml(b)}
+              </button>
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="font-semibold text-base truncate">${escapeHtml(b.nombre)} ${isOffer ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-300/50 text-[10px] text-amber-200">-20%</span>' : ''}</h3>
+                  <p class="text-[11px] opacity-75 truncate">${escapeHtml(b.titulo)}</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold rarity-${escapeHtml(b.rareza)} shrink-0">${escapeHtml(b.rareza)}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                <div class="bg-black/40 border border-white/10 rounded-lg py-1.5">Rol<br><strong>${escapeHtml(b.rol)}</strong></div>
+                <div class="bg-black/40 border border-white/10 rounded-lg py-1.5">Encanto<br><strong class="text-amber-300">${b.encanto}</strong></div>
+                <div class="bg-black/40 border border-white/10 rounded-lg py-1.5">Servicio<br><strong class="text-cyan-300">${b.servicio}</strong></div>
+              </div>
+              <div class="text-[11px] opacity-75 flex justify-between">
+                <span>Energía: ${b.energiaMax}</span>
+                <span>Salario: ${b.salario} Oro</span>
+              </div>
+            </div>
+            ${hired
+              ? `<div class="w-full py-2 rounded-xl text-center text-xs font-semibold bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">Contratada</div>`
+              : `<button data-hire-id="${b.id}" class="hire-bunny-btn w-full py-2.5 rounded-xl text-xs font-semibold border transition ${canAfford ? 'bg-fuchsia-500/20 border-fuchsia-400/60 text-fuchsia-200 hover:bg-fuchsia-500/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">Contratar — ${formatNumber(cost)} Oro</button>`
+            }
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".bunny-detail-trigger").forEach(btn => {
+        btn.addEventListener("click", () => openBunnyDetailModal(Number(btn.dataset.detailId)));
+      });
+      grid.querySelectorAll(".hire-bunny-btn").forEach(btn => {
+        btn.addEventListener("click", () => hireBunny(Number(btn.dataset.hireId)));
+      });
+    }
+
+    function renderLogs() {
+      const container = document.getElementById("log-container");
+      if (!state.logs.length) {
+        container.innerHTML = `<div class="text-xs opacity-60 italic text-center py-6">Sin registros.</div>`;
+        return;
+      }
+      container.innerHTML = state.logs.map(e => `
+        <div class="flex items-start gap-3 bg-black/35 border border-white/10 rounded-xl px-3 py-2 text-xs">
+          <span class="px-2 py-0.5 rounded-md border border-amber-400/30 bg-amber-400/10 text-amber-300 text-[10px] font-semibold shrink-0">Noche ${Number(e.night) || 1}</span>
+          <span>${escapeHtml(e.text)}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderTopStats();
+      renderZonePills();
+      renderInspector();
+      if (activeTab === "plantilla") renderRoster();
+      if (activeTab === "mejoras") renderUpgrades();
+      if (activeTab === "registro") renderLogs();
+      if (!document.getElementById("grimoire-drawer").classList.contains("hidden")) renderRecruitment();
+    }
+
+    let lastTimestamp = performance.now();
+    let autoSaveTimer = 0;
+
+    function openNightSummaryModal(summary) {
+      const modal = document.getElementById("night-summary-modal");
+      document.getElementById("summary-night-badge").textContent = `Noche ${summary.night}`;
+      const netSign = summary.net >= 0 ? "+" : "";
+      const netColor = summary.net >= 0 ? "text-emerald-300" : "text-rose-300";
+      document.getElementById("night-summary-body").innerHTML = `
+        <div class="flex justify-between bg-black/35 rounded-xl px-3 py-2 border border-white/10">
+          <span>Ganancias de la noche</span>
+          <strong class="text-amber-300">+${formatNumber(summary.earned)} Oro</strong>
+        </div>
+        <div class="flex justify-between bg-black/35 rounded-xl px-3 py-2 border border-white/10">
+          <span>Salarios pagados</span>
+          <strong class="text-rose-300">-${formatNumber(summary.salary)} Oro</strong>
+        </div>
+        <div class="flex justify-between bg-black/35 rounded-xl px-3 py-2 border border-white/10">
+          <span>Balance neto</span>
+          <strong class="${netColor}">${netSign}${formatNumber(summary.net)} Oro</strong>
+        </div>
+        <div class="flex justify-between bg-black/35 rounded-xl px-3 py-2 border border-white/10">
+          <span>Integrantes agotadas</span>
+          <strong>${summary.tiredCount}</strong>
+        </div>
+        ${summary.penaltyText ? `<p class="text-xs text-rose-300 bg-rose-500/10 border border-rose-400/30 rounded-xl px-3 py-2">${escapeHtml(summary.penaltyText)}</p>` : ""}
+      `;
+      isNightSummaryOpen = true;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      renderTopStats();
+    }
+
+    function closeNightSummaryModal() {
+      const modal = document.getElementById("night-summary-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      isNightSummaryOpen = false;
+      if (pendingNightSummary) {
+        const nextSummary = pendingNightSummary;
+        pendingNightSummary = null;
+        openNightSummaryModal(nextSummary);
+      } else {
+        renderTopStats();
+      }
+    }
+
+    function endNightCycle() {
+      const salary = calculateTotalSalary();
+      const earned = Math.round(state.nightEarnings);
+      const finishedNight = state.night;
+      const hadDeficit = state.gold < salary;
+      let penaltyText = "";
+
+      state.gold = Math.max(0, state.gold - salary);
+
+      if (hadDeficit) {
+        state.deficitNights += 1;
+        const repLoss = Math.min(state.reputation, 3 + state.deficitNights);
+        state.reputation = Math.max(0, state.reputation - repLoss);
+        penaltyText = `Déficit de nómina (${state.deficitNights}a noche): perdiste ${repLoss} de Reputación.`;
+        addLog(penaltyText, "warn");
+      } else {
+        state.deficitNights = 0;
+      }
+
+      const tiredCount = Object.keys(state.hired).filter(id => state.hired[id].tired).length;
+      addLog(`Fin de Noche ${finishedNight}. Ganancia: +${formatNumber(earned)} Oro. Salarios: -${formatNumber(salary)} Oro.`, "salary");
+      soundEngine.nightBell();
+
+      state.night += 1;
+      state.nightElapsed = 0;
+      state.nightEarnings = 0;
+      saveState();
+      showToast(`Noche ${state.night} iniciada.`, "gold");
+      renderAll();
+
+      const summary = {
+        night: finishedNight,
+        earned,
+        salary,
+        net: earned - salary,
+        tiredCount,
+        penaltyText
+      };
+
+      if (isNightSummaryOpen) {
+        pendingNightSummary = summary;
+      } else {
+        openNightSummaryModal(summary);
+      }
+    }
+
+    function frame(now) {
+      const rawDt = Math.max(0, (now - lastTimestamp) / 1000);
+      lastTimestamp = now;
+      const dt = Math.min(0.05, rawDt);
+
+      goldCoinController.update(dt);
+      updateBunnyVisuals(dt);
+
+      if (state.speed > 0 && !isNightSummaryOpen) {
+        const simDt = dt * state.speed;
+        state.nightElapsed += simDt;
+        floatGoldTimer += simDt;
+
+        ROOM_DEFINITIONS.forEach(def => {
+          const room = state.rooms[def.id];
+          const out = calculateRoomOutput(def.id);
+          if (def.tipo === "trabajo") {
+            const g = out.goldPerSec * simDt;
+            state.gold += g;
+            state.nightEarnings += g;
+            state.reputation += out.repPerSec * simDt;
+
+            if (floatGoldTimer >= 2.2 && out.goldPerSec > 0.1) {
+              spawnFloatingText(def.x + def.width * 0.5, -45, `+${(out.goldPerSec * 2.2).toFixed(0)} Oro`, "#fde68a", 12);
+            }
+
+            room.assigned.forEach(id => {
+              const h = state.hired[id];
+              if (!h || h.tired) return;
+              h.energy = Math.max(0, h.energy - 2.0 * simDt);
+              if (h.energy === 0) {
+                h.tired = true;
+                addLog(`${getBunnyById(id).nombre} está agotada en ${def.nombre}.`, "warn");
+              }
+            });
+          } else {
+            if (out.goldPerSec > 0) {
+              const g = out.goldPerSec * simDt;
+              state.gold += g;
+              state.nightEarnings += g;
+              state.reputation += out.repPerSec * simDt;
+            }
+            const rec = out.recoveryPerSec;
+            room.assigned.forEach(id => {
+              const b = getBunnyById(id);
+              const h = state.hired[id];
+              if (!b || !h) return;
+              h.energy = Math.min(b.energiaMax, h.energy + rec * simDt);
+              if (h.tired && h.energy >= b.energiaMax * 0.4) h.tired = false;
+            });
+          }
+        });
+
+        if (floatGoldTimer >= 2.2) floatGoldTimer = 0;
+
+        Object.keys(state.hired).forEach(idStr => {
+          const id = Number(idStr);
+          if (!getBunnyRoom(id)) {
+            const b = getBunnyById(id);
+            const h = state.hired[id];
+            h.energy = Math.min(b.energiaMax, h.energy + 1.2 * simDt);
+            if (h.tired && h.energy >= b.energiaMax * 0.4) h.tired = false;
+          }
+        });
+
+        updateVipAndFloats(simDt, dt);
+
+        if (state.nightElapsed >= NIGHT_DURATION_SECONDS) endNightCycle();
+
+        autoSaveTimer += rawDt;
+        if (autoSaveTimer >= 12) {
+          autoSaveTimer = 0;
+          saveState(false);
+        }
+        renderTopStats();
+      }
+
+      if (activeTab === "castillo") renderCastleCanvas();
+      requestAnimationFrame(frame);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById(`tab-${activeTab}`).classList.remove("hidden");
+        if (activeTab === "castillo") resizeCanvas();
+        renderAll();
+      });
+    });
+
+    function syncSpeedButtons() {
+      document.querySelectorAll(".speed-btn").forEach(btn => {
+        const isActive = Number(btn.dataset.speed) === state.speed;
+        btn.className = isActive
+          ? "speed-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-400/20 text-amber-300 border border-amber-300/40"
+          : "speed-btn px-3 py-1.5 text-xs font-medium rounded-lg opacity-80 hover:opacity-100";
+      });
+    }
+
+    document.querySelectorAll(".speed-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.speed = Number(btn.dataset.speed);
+        syncSpeedButtons();
+        saveState();
+        renderTopStats();
+      });
+    });
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const next = document.documentElement.classList.contains("light") ? "dark" : "light";
+      applyTheme(next);
+    });
+
+    document.getElementById("btn-audio").addEventListener("click", () => {
+      soundEngine.toggle();
+    });
+
+    const grimoireDrawer = document.getElementById("grimoire-drawer");
+    document.getElementById("btn-open-grimoire").addEventListener("click", () => {
+      soundEngine.click();
+      renderRecruitment();
+      grimoireDrawer.classList.remove("hidden");
+      grimoireDrawer.classList.add("flex");
+    });
+
+    document.getElementById("btn-close-grimoire").addEventListener("click", () => {
+      grimoireDrawer.classList.add("hidden");
+      grimoireDrawer.classList.remove("flex");
+    });
+    grimoireDrawer.addEventListener("click", e => {
+      if (e.target === grimoireDrawer) {
+        grimoireDrawer.classList.add("hidden");
+        grimoireDrawer.classList.remove("flex");
+      }
+    });
+
+    const bunnyDetailModal = document.getElementById("bunny-detail-modal");
+    document.getElementById("btn-close-bunny-detail").addEventListener("click", closeBunnyDetailModal);
+    bunnyDetailModal.addEventListener("click", e => {
+      if (e.target === bunnyDetailModal) closeBunnyDetailModal();
+    });
+
+    const nightSummaryModal = document.getElementById("night-summary-modal");
+    document.getElementById("btn-close-summary").addEventListener("click", closeNightSummaryModal);
+    nightSummaryModal.addEventListener("click", e => {
+      if (e.target === nightSummaryModal) closeNightSummaryModal();
+    });
+
+    document.getElementById("btn-optimize-shift").addEventListener("click", optimizeShift);
+    document.getElementById("btn-rest-all-tired").addEventListener("click", sendTiredBunniesToRest);
+    document.getElementById("roster-filter-status").addEventListener("change", renderRoster);
+    document.getElementById("roster-sort").addEventListener("change", renderRoster);
+    document.getElementById("pan-left").addEventListener("click", () => { targetCameraX -= 360; clampCamera(); });
+    document.getElementById("pan-right").addEventListener("click", () => { targetCameraX += 360; clampCamera(); });
+    document.getElementById("filter-search").addEventListener("input", renderRecruitment);
+    document.getElementById("filter-rarity").addEventListener("change", renderRecruitment);
+    document.getElementById("filter-status").addEventListener("change", renderRecruitment);
+    document.getElementById("btn-save").addEventListener("click", () => saveState(true));
+    document.getElementById("btn-clear-log").addEventListener("click", () => { state.logs = []; saveState(); renderLogs(); });
+
+    const resetModal = document.getElementById("reset-modal");
+    document.getElementById("btn-reset").addEventListener("click", () => { resetModal.classList.remove("hidden"); resetModal.classList.add("flex"); });
+    document.getElementById("btn-cancel-reset").addEventListener("click", () => { resetModal.classList.add("hidden"); resetModal.classList.remove("flex"); });
+    document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+      localStorage.removeItem(SAVE_KEY);
+      state = createInitialState();
+      lastGoldSeen = state.gold;
+      activeVip = null;
+      vipSpawnTimer = 9;
+      floatingTexts = [];
+      floatGoldTimer = 0;
+      bunnyVisuals.clear();
+      selectedBunnyId = null;
+      selectedZoneId = "gran_salon";
+      isNightSummaryOpen = false;
+      pendingNightSummary = null;
+      nightSummaryModal.classList.add("hidden");
+      nightSummaryModal.classList.remove("flex");
+      syncSpeedButtons();
+      resetModal.classList.add("hidden");
+      resetModal.classList.remove("flex");
+      showToast("Progreso reiniciado.", "gold");
+      renderAll();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      if (!bunnyDetailModal.classList.contains("hidden")) {
+        closeBunnyDetailModal();
+        return;
+      }
+      if (!grimoireDrawer.classList.contains("hidden")) {
+        grimoireDrawer.classList.add("hidden");
+        grimoireDrawer.classList.remove("flex");
+      }
+      if (!nightSummaryModal.classList.contains("hidden")) {
+        closeNightSummaryModal();
+      }
+      if (!resetModal.classList.contains("hidden")) {
+        resetModal.classList.add("hidden");
+        resetModal.classList.remove("flex");
+      }
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("load", () => {
+      initTheme();
+      soundEngine.init();
+      goldCoinController.init();
+      syncSpeedButtons();
+      preloadBunnySprites();
+      Object.keys(state.hired).forEach(id => ensureBunnyVisual(Number(id)));
+      resizeCanvas();
+      renderAll();
+      lastTimestamp = performance.now();
+      requestAnimationFrame(frame);
+    });
+  </script>
+</body>
+</html>
