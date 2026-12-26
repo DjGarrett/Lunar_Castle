@@ -231,7 +231,7 @@
               Castillo Lunar
             </h1>
             <p id="roster-goal-label" class="text-xs sm:text-sm opacity-80">
-              Integrantes: 2 / 100 (22 disponibles en v1)
+              Integrantes: 2 / 100 (24 disponibles en v1)
             </p>
           </div>
         </div>
@@ -318,7 +318,7 @@
         </svg>
         <span>Grimorio</span>
         <span id="grimoire-badge" class="px-1.5 py-0.5 rounded bg-amber-300/20 border border-amber-300/40 text-[10px] font-sans text-amber-200">
-          18
+          22
         </span>
       </button>
     </nav>
@@ -434,7 +434,7 @@
         <div>
           <h2 id="grimoire-title" class="font-serif-luxury text-lg sm:text-xl text-amber-200">Grimorio de Reclutamiento</h2>
           <p id="grimoire-offer-banner" class="text-xs text-amber-300/90">Oferta nocturna cargando...</p>
-          <p class="text-xs text-purple-200/75">Catálogo escalable de chicas conejo (22 en v1, meta 100 integrantes).</p>
+          <p class="text-xs text-purple-200/75">Catálogo escalable de chicas conejo (24 en v1, meta 100 integrantes).</p>
         </div>
         <div class="flex items-center gap-2">
           <input
@@ -525,7 +525,7 @@
     const NIGHT_DURATION_SECONDS = 45;
     const WORLD_WIDTH = 3360;
 
-    // Catálogo de integrantes (id 17: Cinnabar — Rosa del Reloj, SSR, Bailarina)
+    // Catálogo de integrantes (id 23: Rubí, id 24: Glaucia)
     const BUNNY_ROSTER = [
       { id: 1, nombre: "Selene", titulo: "Anfitriona de la Luna", rareza: "R", rol: "Anfitriona", encanto: 28, servicio: 24, energiaMax: 100, costoContrato: 0, salario: 45, imagen: "./imagenes/bunny1.png", earColor: "#e2e8f0", dressColor: "#1e3a8a", accentColor: "#38bdf8" },
       { id: 2, nombre: "Mina", titulo: "Aprendiz de la Cava", rareza: "R", rol: "Barista", encanto: 20, servicio: 32, energiaMax: 100, costoContrato: 0, salario: 40, imagen: "./imagenes/bunny2.png", earColor: "#cffafe", dressColor: "#164e63", accentColor: "#22d3ee" },
@@ -548,7 +548,9 @@
       { id: 19, nombre: "Heliodora", titulo: "Destello de Champagne", rareza: "SSR", rol: "Barista", encanto: 72, servicio: 76, energiaMax: 128, costoContrato: 2550, salario: 180, imagen: "./imagenes/bunny19.png", earColor: "#fef08a", dressColor: "#291d14", accentColor: "#facc15" },
       { id: 20, nombre: "Zafira", titulo: "Centinela de Medianoche", rareza: "SSR", rol: "Guardia", encanto: 52, servicio: 84, energiaMax: 150, costoContrato: 2400, salario: 172, imagen: "./imagenes/bunny20.png", earColor: "#ddd6fe", dressColor: "#171129", accentColor: "#8b5cf6" },
       { id: 21, nombre: "Shiro", titulo: "As de Picas · Collab 21", rareza: "SSR", rol: "Anfitriona", encanto: 84, servicio: 68, energiaMax: 126, costoContrato: 2650, salario: 188, imagen: "./imagenes/shiro.png", earColor: "#f8fafc", dressColor: "#111827", accentColor: "#f43f5e" },
-      { id: 22, nombre: "Akane", titulo: "Dama del 21 · Collab 21", rareza: "SSR", rol: "Bailarina", encanto: 88, servicio: 66, energiaMax: 124, costoContrato: 2700, salario: 192, imagen: "./imagenes/akane.png", earColor: "#450a0a", dressColor: "#1f0912", accentColor: "#ef4444" }
+      { id: 22, nombre: "Akane", titulo: "Dama del 21 · Collab 21", rareza: "SSR", rol: "Bailarina", encanto: 88, servicio: 66, energiaMax: 124, costoContrato: 2700, salario: 192, imagen: "./imagenes/akane.png", earColor: "#450a0a", dressColor: "#1f0912", accentColor: "#ef4444" },
+      { id: 23, nombre: "Rubí", titulo: "Chispa de Terciopelo", rareza: "SR", rol: "Bailarina", encanto: 66, servicio: 42, energiaMax: 110, costoContrato: 1380, salario: 124, imagen: "./imagenes/bunny23.png", earColor: "#fbcfe8", dressColor: "#18181b", accentColor: "#f472b6" },
+      { id: 24, nombre: "Glaucia", titulo: "Aura de Zafiro", rareza: "SSR", rol: "Anfitriona", encanto: 85, servicio: 67, energiaMax: 126, costoContrato: 2680, salario: 190, imagen: "./imagenes/bunny24.png", earColor: "#e0e7ff", dressColor: "#1d4ed8", accentColor: "#facc15" }
     ];
 
     const ROOM_DEFINITIONS = [
