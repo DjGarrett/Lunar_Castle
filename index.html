@@ -384,13 +384,16 @@
             <button data-speed="1" class="speed-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-amber-400/20 text-amber-300 border border-amber-300/40">1x</button>
             <button data-speed="2" class="speed-btn px-3 py-1.5 text-xs font-medium rounded-lg opacity-80 hover:opacity-100">2x</button>
           </div>
+          <button id="btn-auto" class="px-3 py-2 text-xs font-medium rounded-xl bg-amber-400/15 border border-amber-300/40 text-amber-200">Auto: Sí</button>
+          <details id="settings-menu" class="relative">
+            <summary class="list-none cursor-pointer px-3 py-2 text-xs font-medium rounded-xl bg-white/10 border border-white/15">⚙ Ajustes</summary>
+            <div class="absolute left-0 sm:left-auto sm:right-0 mt-2 z-50 w-44 flex flex-col gap-1.5 p-2 rounded-xl border shadow-2xl" style="background:var(--bg-panel);border-color:var(--border-soft)">
           <button id="btn-theme" class="px-3 py-2 text-xs font-medium rounded-xl bg-purple-500/15 border border-purple-400/40 hover:bg-purple-500/25 transition">
             Tema: Oscuro
           </button>
           <button id="btn-audio" class="px-3 py-2 text-xs font-medium rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/25 transition">
             Audio: Sí
           </button>
-          <button id="btn-auto" class="px-3 py-2 text-xs font-medium rounded-xl bg-amber-400/15 border border-amber-300/40 text-amber-200">Auto: Sí</button>
           <button id="btn-summary" class="px-3 py-2 text-xs font-medium rounded-xl bg-white/10 border border-white/15">Resumen: No</button>
           <button id="btn-guide" class="px-3 py-2 text-xs font-medium rounded-xl bg-white/10 border border-white/15">Guía</button>
           <button id="btn-export" class="px-3 py-2 text-xs font-medium rounded-xl bg-white/10 border border-white/15">Exportar</button>
@@ -402,6 +405,8 @@
           <button id="btn-reset" class="px-3 py-2 text-xs font-medium rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-300 hover:bg-rose-500/25 transition">
             Reiniciar
           </button>
+            </div>
+          </details>
         </div>
       </div>
     </header>
@@ -484,6 +489,7 @@
             <button id="btn-optimize-shift" class="px-3 py-2 text-xs font-medium rounded-xl bg-amber-400/15 border border-amber-300/45 text-amber-200 hover:bg-amber-400/25 transition">
               Optimizar turno
             </button>
+            <button id="btn-talk-all" class="px-3 py-2 text-xs font-medium rounded-xl bg-pink-500/15 border border-pink-400/45 text-pink-200 hover:bg-pink-500/25 transition">Charlar con todas</button>
             <button id="btn-rest-all-tired" class="px-3 py-2 text-xs font-medium rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/25 transition">
               Enviar agotadas a descansar
             </button>
@@ -523,6 +529,10 @@
       <div class="glass-panel rounded-2xl p-4">
         <h2 class="font-serif-luxury text-lg text-amber-300">Mejoras de Instalaciones</h2>
         <p class="text-xs opacity-75">Amplía la capacidad, producción y recuperación de las alas del castillo.</p>
+      </div>
+      <div class="glass-panel gold-border rounded-2xl p-4 space-y-3">
+        <h3 class="font-serif-luxury text-base text-amber-300">Tesoro de la Luna</h3>
+        <div id="treasury" class="space-y-3 text-xs"></div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="upgrades-grid"></div>
       <div class="glass-panel rounded-2xl p-4 space-y-3">
@@ -719,24 +729,24 @@
       { id: 18, nombre: "Rosalia", titulo: "Musa de Azúcar", rareza: "SR", rol: "Anfitriona", encanto: 64, servicio: 44, energiaMax: 108, costoContrato: 1300, salario: 118, imagen: "./imagenes/bunny18.png", earColor: "#fce7f3", dressColor: "#831843", accentColor: "#f472b6" },
       { id: 19, nombre: "Heliodora", titulo: "Destello de Champagne", rareza: "SSR", rol: "Barista", encanto: 72, servicio: 76, energiaMax: 128, costoContrato: 2550, salario: 180, imagen: "./imagenes/bunny19.png", earColor: "#fef08a", dressColor: "#291d14", accentColor: "#facc15" },
       { id: 20, nombre: "Zafira", titulo: "Centinela de Medianoche", rareza: "SSR", rol: "Guardia", encanto: 52, servicio: 84, energiaMax: 150, costoContrato: 2400, salario: 172, imagen: "./imagenes/bunny20.png", earColor: "#ddd6fe", dressColor: "#171129", accentColor: "#8b5cf6" },
-      { id: 21, nombre: "Shiro", titulo: "As de Picas · Collab 21", rareza: "SSR", rol: "Anfitriona", encanto: 84, servicio: 68, energiaMax: 126, costoContrato: 70000, salario: 188, imagen: "./imagenes/shiro.png", earColor: "#f8fafc", dressColor: "#111827", accentColor: "#f43f5e" },
-      { id: 22, nombre: "Akane", titulo: "Dama del 21 · Collab 21", rareza: "SSR", rol: "Bailarina", encanto: 88, servicio: 66, energiaMax: 124, costoContrato: 74000, salario: 192, imagen: "./imagenes/akane.png", earColor: "#450a0a", dressColor: "#1f0912", accentColor: "#ef4444" },
+      { id: 21, nombre: "Shiro", titulo: "As de Picas · Collab 21", rareza: "SSR", rol: "Anfitriona", encanto: 84, servicio: 68, energiaMax: 126, costoContrato: 11000, salario: 188, imagen: "./imagenes/shiro.png", earColor: "#f8fafc", dressColor: "#111827", accentColor: "#f43f5e" },
+      { id: 22, nombre: "Akane", titulo: "Dama del 21 · Collab 21", rareza: "SSR", rol: "Bailarina", encanto: 88, servicio: 66, energiaMax: 124, costoContrato: 24000, salario: 192, imagen: "./imagenes/akane.png", earColor: "#450a0a", dressColor: "#1f0912", accentColor: "#ef4444" },
       { id: 23, nombre: "Rubí", titulo: "Chispa de Terciopelo", rareza: "SR", rol: "Bailarina", encanto: 66, servicio: 42, energiaMax: 110, costoContrato: 1380, salario: 124, imagen: "./imagenes/bunny23.png", earColor: "#fbcfe8", dressColor: "#18181b", accentColor: "#f472b6" },
       { id: 24, nombre: "Glaucia", titulo: "Aura de Zafiro", rareza: "SSR", rol: "Anfitriona", encanto: 85, servicio: 67, energiaMax: 126, costoContrato: 2680, salario: 190, imagen: "./imagenes/bunny24.png", earColor: "#e0e7ff", dressColor: "#1d4ed8", accentColor: "#facc15" },
-      { id: 25, nombre: "Ivory", titulo: "Campanilla de Nácar", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 118, servicio: 92, energiaMax: 142, costoContrato: 84000, salario: 420, imagen: "./imagenes/bunny25.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#a855f7" },
-      { id: 26, nombre: "Blanche", titulo: "Dama de Plata", rareza: "SR", rol: "Guardia", tier: "elite", encanto: 82, servicio: 92, energiaMax: 154, costoContrato: 69000, salario: 310, imagen: "./imagenes/bunny26.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
-      { id: 27, nombre: "Celestia", titulo: "Vals de Lavanda", rareza: "SSR", rol: "Bailarina", tier: "elite", encanto: 122, servicio: 86, energiaMax: 140, costoContrato: 82000, salario: 410, imagen: "./imagenes/bunny27.png", earColor: "#1e1b4b", dressColor: "#0f172a", accentColor: "#818cf8" },
-      { id: 28, nombre: "Lapis", titulo: "Estrella de Cobalto", rareza: "SR", rol: "Barista", tier: "elite", encanto: 80, servicio: 90, energiaMax: 136, costoContrato: 68000, salario: 300, imagen: "./imagenes/bunny28.png", earColor: "#1e3a8a", dressColor: "#09090b", accentColor: "#3b82f6" },
-      { id: 29, nombre: "Camelia", titulo: "Camarera de Cristal", rareza: "SR", rol: "Barista", tier: "elite", encanto: 88, servicio: 88, energiaMax: 134, costoContrato: 70000, salario: 320, imagen: "./imagenes/bunny29.png", earColor: "#18181b", dressColor: "#f8fafc", accentColor: "#ef4444" },
-      { id: 30, nombre: "Raven", titulo: "Sombra Acrobática", rareza: "R", rol: "Bailarina", tier: "elite", encanto: 72, servicio: 58, energiaMax: 128, costoContrato: 65000, salario: 210, imagen: "./imagenes/bunny30.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#ec4899" },
-      { id: 31, nombre: "Peonia", titulo: "Elfa de Pétalos", rareza: "SR", rol: "Anfitriona", tier: "elite", encanto: 96, servicio: 72, energiaMax: 134, costoContrato: 71000, salario: 330, imagen: "./imagenes/bunny31.png", earColor: "#18181b", dressColor: "#18181b", accentColor: "#f472b6" },
-      { id: 32, nombre: "Aurelia", titulo: "Luz de Champán", rareza: "SR", rol: "Anfitriona", tier: "elite", encanto: 92, servicio: 74, energiaMax: 132, costoContrato: 69500, salario: 315, imagen: "./imagenes/bunny32.png", earColor: "#f8fafc", dressColor: "#f1f5f9", accentColor: "#4ade80" },
-      { id: 33, nombre: "Scarlet", titulo: "Colmillo Escarlata", rareza: "SR", rol: "Guardia", tier: "elite", encanto: 86, servicio: 98, energiaMax: 162, costoContrato: 72000, salario: 340, imagen: "./imagenes/bunny33.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#dc2626" },
-      { id: 34, nombre: "Elizabeth", titulo: "Dama de Avellana", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 68, servicio: 62, energiaMax: 126, costoContrato: 120000, salario: 200, imagen: "./imagenes/elizabeth.png", earColor: "#f8fafc", dressColor: "#3b2219", accentColor: "#d97706" },
-      { id: 35, nombre: "Esmeralda", titulo: "Musa del Invernadero", rareza: "SSR", rol: "Barista", tier: "elite", encanto: 108, servicio: 112, energiaMax: 144, costoContrato: 80000, salario: 400, imagen: "./imagenes/bunny34.png", earColor: "#f8fafc", dressColor: "#064e3b", accentColor: "#10b981" },
-      { id: 36, nombre: "Ondina", titulo: "Elfa del Zafiro Real", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 124, servicio: 98, energiaMax: 148, costoContrato: 87000, salario: 440, imagen: "./imagenes/bunny35.png", earColor: "#f8fafc", dressColor: "#0f172a", accentColor: "#38bdf8" },
-      { id: 37, nombre: "Vanya", titulo: "Vampira de Escarcha", rareza: "SR", rol: "Bailarina", tier: "elite", encanto: 94, servicio: 78, energiaMax: 138, costoContrato: 70500, salario: 325, imagen: "./imagenes/bunny36.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
-      { id: 38, nombre: "Luneth", titulo: "Soberana del Claro Lunar", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 200, servicio: 104, energiaMax: 300, costoContrato: 900000, salario: 460, imagen: "./imagenes/luneth.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#c084fc" }
+      { id: 25, nombre: "Ivory", titulo: "Campanilla de Nácar", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 118, servicio: 92, energiaMax: 142, costoContrato: 39000, salario: 420, imagen: "./imagenes/bunny25.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#a855f7" },
+      { id: 26, nombre: "Blanche", titulo: "Dama de Plata", rareza: "SR", rol: "Guardia", tier: "elite", encanto: 82, servicio: 92, energiaMax: 154, costoContrato: 8000, salario: 310, imagen: "./imagenes/bunny26.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
+      { id: 27, nombre: "Celestia", titulo: "Vals de Lavanda", rareza: "SSR", rol: "Bailarina", tier: "elite", encanto: 122, servicio: 86, energiaMax: 140, costoContrato: 33000, salario: 410, imagen: "./imagenes/bunny27.png", earColor: "#1e1b4b", dressColor: "#0f172a", accentColor: "#818cf8" },
+      { id: 28, nombre: "Lapis", titulo: "Estrella de Cobalto", rareza: "SR", rol: "Barista", tier: "elite", encanto: 80, servicio: 90, energiaMax: 136, costoContrato: 6500, salario: 300, imagen: "./imagenes/bunny28.png", earColor: "#1e3a8a", dressColor: "#09090b", accentColor: "#3b82f6" },
+      { id: 29, nombre: "Camelia", titulo: "Camarera de Cristal", rareza: "SR", rol: "Barista", tier: "elite", encanto: 88, servicio: 88, energiaMax: 134, costoContrato: 9500, salario: 320, imagen: "./imagenes/bunny29.png", earColor: "#18181b", dressColor: "#f8fafc", accentColor: "#ef4444" },
+      { id: 30, nombre: "Raven", titulo: "Sombra Acrobática", rareza: "R", rol: "Bailarina", tier: "elite", encanto: 72, servicio: 58, energiaMax: 128, costoContrato: 5000, salario: 210, imagen: "./imagenes/bunny30.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#ec4899" },
+      { id: 31, nombre: "Peonia", titulo: "Elfa de Pétalos", rareza: "SR", rol: "Anfitriona", tier: "elite", encanto: 96, servicio: 72, energiaMax: 134, costoContrato: 18000, salario: 330, imagen: "./imagenes/bunny31.png", earColor: "#18181b", dressColor: "#18181b", accentColor: "#f472b6" },
+      { id: 32, nombre: "Aurelia", titulo: "Luz de Champán", rareza: "SR", rol: "Anfitriona", tier: "elite", encanto: 92, servicio: 74, energiaMax: 132, costoContrato: 15500, salario: 315, imagen: "./imagenes/bunny32.png", earColor: "#f8fafc", dressColor: "#f1f5f9", accentColor: "#4ade80" },
+      { id: 33, nombre: "Scarlet", titulo: "Colmillo Escarlata", rareza: "SR", rol: "Guardia", tier: "elite", encanto: 86, servicio: 98, energiaMax: 162, costoContrato: 21000, salario: 340, imagen: "./imagenes/bunny33.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#dc2626" },
+      { id: 34, nombre: "Elizabeth", titulo: "Dama de Avellana", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 68, servicio: 62, energiaMax: 126, costoContrato: 55000, salario: 200, imagen: "./imagenes/elizabeth.png", earColor: "#f8fafc", dressColor: "#3b2219", accentColor: "#d97706" },
+      { id: 35, nombre: "Esmeralda", titulo: "Musa del Invernadero", rareza: "SSR", rol: "Barista", tier: "elite", encanto: 108, servicio: 112, energiaMax: 144, costoContrato: 28000, salario: 400, imagen: "./imagenes/bunny34.png", earColor: "#f8fafc", dressColor: "#064e3b", accentColor: "#10b981" },
+      { id: 36, nombre: "Ondina", titulo: "Elfa del Zafiro Real", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 124, servicio: 98, energiaMax: 148, costoContrato: 46000, salario: 440, imagen: "./imagenes/bunny35.png", earColor: "#f8fafc", dressColor: "#0f172a", accentColor: "#38bdf8" },
+      { id: 37, nombre: "Vanya", titulo: "Vampira de Escarcha", rareza: "SR", rol: "Bailarina", tier: "elite", encanto: 94, servicio: 78, energiaMax: 138, costoContrato: 13000, salario: 325, imagen: "./imagenes/bunny36.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
+      { id: 38, nombre: "Luneth", titulo: "Soberana del Claro Lunar", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 200, servicio: 104, energiaMax: 300, costoContrato: 180000, salario: 460, imagen: "./imagenes/luneth.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#c084fc" }
     ];
 
     function isEliteBunny(b) {
@@ -1332,6 +1342,9 @@
         nightlyOfferNight: 0,
         nightlyOfferId: 0,
         claimedMilestones: [],
+        decor: {},
+        obra: 0,
+        galaNight: 0,
         rooms: {
           ...Object.fromEntries(ROOM_DEFINITIONS.map(r => [r.id, { level: 1, assigned: [], unlocked: !r.abrir }])),
           gran_salon: { level: 1, assigned: [1], unlocked: true },
@@ -1495,6 +1508,9 @@
         lastSeen: Math.max(0, Number(raw.lastSeen) || 0),
         nightlyOfferNight: Number.isFinite(Number(raw.nightlyOfferNight)) ? Math.max(0, Math.floor(Number(raw.nightlyOfferNight))) : 0,
         nightlyOfferId: Number.isFinite(Number(raw.nightlyOfferId)) ? Math.max(0, Math.floor(Number(raw.nightlyOfferId))) : 0,
+        decor: Object.fromEntries(ROOM_DEFINITIONS.map(r => [r.id, Math.min(3, Math.max(0, Math.floor(Number(raw.decor?.[r.id]) || 0)))])),
+        obra: Math.min(3, Math.max(0, Math.floor(Number(raw.obra) || 0))),
+        galaNight: Math.max(0, Math.floor(Number(raw.galaNight) || 0)),
         claimedMilestones: Array.isArray(raw.claimedMilestones)
           ? raw.claimedMilestones.filter(id => MILESTONE_DEFINITIONS.some(m => m.id === id))
           : [],
@@ -1937,7 +1953,43 @@
       return [3, 5].filter((lv, i) => getAffinityLevel(h.affinity) >= lv && !state.seenScenes.includes(`${id}-${i}`)).length;
     }
 
+    // Secciones que aparecen conforme avanza la partida
+    let shownUnlocks = null;
+    function applyUnlocks() {
+      const hired = Object.keys(state.hired).length;
+      const all = state.eclipses > 0;
+      const tab = name => document.querySelector(`[data-tab="${name}"]`);
+      const items = [
+        ["Mejoras", tab("mejoras"), state.stats.nights >= 1],
+        ["Registro", tab("registro"), state.stats.nights >= 2],
+        ["Expediciones", tab("expediciones"), hired >= 4 || state.stats.expeditions > 0 || state.expeditions.length > 0],
+        ["Equipos", document.getElementById("teams-list").parentElement, hired >= 5],
+        ["Nuevo Eclipse", document.getElementById("btn-eclipse").parentElement, hired >= 8]
+      ].map(([name, el, on]) => [name, el, all || on]);
+      items.forEach(([name, el, on]) => {
+        el.classList.toggle("hidden", !on);
+        if (on && shownUnlocks && !shownUnlocks.has(name)) showToast(`Se desbloqueó: ${name}.`, "success");
+      });
+      shownUnlocks = new Set(items.filter(x => x[2]).map(x => x[0]));
+      if (tab(activeTab)?.classList.contains("hidden")) tab("castillo").click();
+    }
+
+    function talkToAll() {
+      const ids = Object.keys(state.hired).map(Number).filter(id => Number(state.hired[id].lastTalkNight) !== Number(state.night));
+      if (!ids.length) { showToast("Ya charlaste con todas esta noche.", "gold"); return; }
+      ids.forEach(id => {
+        state.hired[id].lastTalkNight = state.night;
+        addAffinity(id, AFFINITY_ACTIONS.talk.affinityGain, AFFINITY_ACTIONS.talk.label);
+      });
+      soundEngine.heart();
+      addLog(`Charlaste con ${ids.length} integrantes.`, "info");
+      showToast(`Charlaste con ${ids.length} integrantes.`, "success");
+      saveState();
+      renderAll();
+    }
+
     function updateDots() {
+      applyUnlocks();
       const dots = {
         expediciones: state.expeditions.some(x => Date.now() >= x.end),
         mejoras: MILESTONE_DEFINITIONS.some(m => !state.claimedMilestones.includes(m.id) && m.check(state)),
@@ -2281,6 +2333,83 @@
 
     // Fondos opcionales: imagenes/salas/<id de la sala>.png (recomendado 1120 x 480)
     const roomArt = new Map();
+    const DECOR = [
+      { nombre: "Candelabro", icon: "🕯️", cost: 500000, rep: 500, pos: 0.12 },
+      { nombre: "Estatua", icon: "🗿", cost: 3000000, rep: 2000, pos: 0.88 },
+      { nombre: "Fuente", icon: "⛲", cost: 12000000, rep: 6000, pos: 0.72 }
+    ];
+    const OBRA = [
+      { nombre: "Cimientos de plata", icon: "🌘", cost: 10000000, rep: 5000 },
+      { nombre: "Cúpula menguante", icon: "🌗", cost: 50000000, rep: 15000 },
+      { nombre: "Luna llena", icon: "🌕", cost: 200000000, rep: 40000 }
+    ];
+    const GALA_REP = 2000;
+    const galaCost = () => Math.max(500000, Math.round(state.gold * 0.1));
+
+    // 1234567 -> "1.2 M" (trunca para no mostrar más oro del que hay)
+    function shortNumber(n) {
+      if (n < 1e6) return formatNumber(n);
+      const [div, suf] = n >= 1e9 ? [1e9, "mil M"] : [1e6, "M"];
+      return `${(Math.floor(n / div * 10) / 10).toFixed(1)} ${suf}`;
+    }
+
+    function spendTreasure(cost, rep, text) {
+      if (state.gold < cost) {
+        showToast(`Necesitas ${shortNumber(cost)} de Oro.`, "error");
+        return false;
+      }
+      state.gold -= cost;
+      state.reputation += rep;
+      state.stats.rep += rep;
+      soundEngine.upgrade();
+      addLog(`${text} (-${shortNumber(cost)} Oro, +${formatNumber(rep)} Rep).`, "gold");
+      showToast(`${text}: +${formatNumber(rep)} Reputación.`, "success");
+      return true;
+    }
+
+    function buyTreasure(kind, roomId) {
+      if (kind === "decor") {
+        const lv = state.decor[roomId] || 0, d = DECOR[lv];
+        if (d && isUnlocked(roomId) && spendTreasure(d.cost, d.rep, `${d.nombre} en ${getRoomDef(roomId).nombre}`)) state.decor[roomId] = lv + 1;
+      } else if (kind === "obra") {
+        const o = OBRA[state.obra];
+        if (o && spendTreasure(o.cost, o.rep, o.nombre)) state.obra += 1;
+      } else if (state.galaNight !== state.night) {
+        if (spendTreasure(galaCost(), GALA_REP, "Gran Gala celebrada")) state.galaNight = state.night;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderTreasury() {
+      const btn = (kind, label, id = "") => `<button data-buy="${kind}" data-room="${id}" class="px-3 py-2 rounded-xl border border-amber-300/45 bg-amber-400/15 font-semibold">${label}</button>`;
+      const o = OBRA[state.obra];
+      const rooms = ROOM_DEFINITIONS.filter(r => isUnlocked(r.id)).map(r => {
+        const d = DECOR[state.decor[r.id] || 0];
+        const owned = DECOR.slice(0, state.decor[r.id] || 0).map(x => x.icon).join("");
+        return `<div class="flex items-center justify-between gap-2"><span>${r.nombre} ${owned}</span>${d ? btn("decor", `${d.icon} ${d.nombre} · ${shortNumber(d.cost)}`, r.id) : "<span>Completa</span>"}</div>`;
+      }).join("");
+      document.getElementById("treasury").innerHTML = `
+        <div class="flex flex-wrap items-center gap-2"><strong>Obra de la Luna (${state.obra}/3)</strong>${o ? btn("obra", `${o.icon} ${o.nombre} · ${shortNumber(o.cost)}`) : "<span>🌕 Terminada</span>"}</div>
+        <div class="flex flex-wrap items-center gap-2"><strong>Gran Gala</strong>${state.galaNight === state.night ? "<span>Celebrada esta noche</span>" : btn("gala", `10% de tu oro (mínimo 500,000) · +${formatNumber(GALA_REP)} Rep`)}</div>
+        <strong class="block">Decoraciones</strong><div class="grid gap-2 sm:grid-cols-2">${rooms}</div>`;
+    }
+
+    function drawTreasures(def, sx, floorTop) {
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fff";
+      ctx.font = "34px sans-serif";
+      DECOR.slice(0, state.decor[def.id] || 0).forEach(d => ctx.fillText(d.icon, sx + def.width * d.pos, floorTop - 6));
+      if (def.id === "gran_salon" && state.obra > 0) {
+        ctx.font = `${40 + state.obra * 12}px sans-serif`;
+        ctx.shadowColor = "#e9d5ff";
+        ctx.shadowBlur = 24;
+        ctx.fillText(OBRA[state.obra - 1].icon, sx + def.width * 0.5, 150);
+      }
+      ctx.restore();
+    }
+
     function drawRoomArt(def, sx, floorTop) {
       let art = roomArt.get(def.id);
       if (!art) {
@@ -2672,6 +2801,7 @@
         }
 
         if (!drawRoomArt(def, sx, floorTop)) drawNewRoomDecor(def, sx, floorTop);
+        drawTreasures(def, sx, floorTop);
         if (!room.unlocked) {
           ctx.fillStyle = "rgba(4, 3, 8, 0.82)";
           ctx.fillRect(sx, 36, def.width, floorTop - 36);
@@ -2855,7 +2985,9 @@
       if (grimoireSubtitle) {
         grimoireSubtitle.textContent = `Catálogo escalable de chicas conejo (${BUNNY_ROSTER.length} disponibles, meta ${TARGET_TOTAL_BUNNIES} integrantes).`;
       }
-      document.getElementById("stat-gold").textContent = formatNumber(state.gold);
+      const goldEl = document.getElementById("stat-gold");
+      goldEl.textContent = shortNumber(state.gold);
+      goldEl.title = formatNumber(state.gold);
       document.getElementById("stat-rep").textContent = formatNumber(state.reputation);
       document.getElementById("stat-gps").textContent = `+${calculateTotalGoldPerSec().toFixed(1)}`;
       document.getElementById("stat-night").textContent = state.night;
@@ -3682,6 +3814,7 @@
     function renderAll() {
       if (catchingUp) return;
       updateDots();
+      renderTreasury();
       renderTopStats();
       renderZonePills();
       renderFloorMap();
@@ -3969,8 +4102,8 @@
     const GUIDE_STEPS = [
       ["Tus salas", "Asigna integrantes a las salas para ganar Oro y Reputación. Combinar roles distintos da sinergia, y cada noche se paga la nómina."],
       ["Descanso", "Trabajar gasta energía. Con «Auto: Sí», las agotadas van a descansar y regresan solas."],
-      ["Equipos", "En Plantilla verás qué integrantes dan bono al trabajar en la misma sala. Fíjalas para que no las separe «Optimizar turno»."],
-      ["Expediciones", "Envía 2 o 3 integrantes por 1, 4 u 8 horas. Avanzan aunque cierres el juego."],
+      ["Equipos", "Al reunir 5 integrantes, en Plantilla verás qué integrantes dan bono al trabajar en la misma sala. Fíjalas para que no las separe «Optimizar turno»."],
+      ["Expediciones", "Con 4 integrantes se abren. Envía 2 o 3 por 1, 4 u 8 horas. Avanzan aunque cierres el juego."],
       ["Para volver", "El castillo sigue en segundo plano o cerrado, con menor rendimiento. Un punto rojo en una pestaña indica algo pendiente."]
     ];
     let guideIndex = 0;
@@ -4085,7 +4218,7 @@
       if (!confirm("Se reiniciarán oro, salas, integrantes y noches. Ganas +25% de Oro permanente. ¿Continuar?")) return;
       const prev = state;
       state = createInitialState();
-      Object.assign(state, { eclipses: prev.eclipses + 1, speed: prev.speed, autoRotate: prev.autoRotate, showSummary: prev.showSummary, stats: prev.stats, rankSeen: prev.rankSeen, seenScenes: prev.seenScenes, guideSeen: prev.guideSeen });
+      Object.assign(state, { eclipses: prev.eclipses + 1, speed: prev.speed, autoRotate: prev.autoRotate, showSummary: prev.showSummary, stats: prev.stats, rankSeen: prev.rankSeen, seenScenes: prev.seenScenes, decor: prev.decor, obra: prev.obra, guideSeen: prev.guideSeen });
       resetRuntime();
       showToast(`Eclipse ${state.eclipses}: bono de Oro +${Math.round((eclipseMult() - 1) * 100)}%.`, "success");
     });
@@ -4215,6 +4348,16 @@
     });
 
     document.getElementById("btn-optimize-shift").addEventListener("click", optimizeShift);
+    document.getElementById("treasury").addEventListener("click", e => {
+      const b = e.target.closest("[data-buy]");
+      if (b) buyTreasure(b.dataset.buy, b.dataset.room);
+    });
+    document.getElementById("btn-talk-all").addEventListener("click", talkToAll);
+    const settingsMenu = document.getElementById("settings-menu");
+    document.addEventListener("click", e => {
+      if (!settingsMenu.contains(e.target) || e.target.closest("#btn-guide, #btn-reset")) settingsMenu.open = false;
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") settingsMenu.open = false; });
     document.getElementById("btn-rest-all-tired").addEventListener("click", sendTiredBunniesToRest);
     document.getElementById("roster-filter-status").addEventListener("change", renderRoster);
     document.getElementById("roster-sort").addEventListener("change", renderRoster);
