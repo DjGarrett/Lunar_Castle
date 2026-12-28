@@ -525,7 +525,7 @@
     const NIGHT_DURATION_SECONDS = 45;
     const WORLD_WIDTH = 3360;
 
-    // Catálogo de integrantes (id 23: Rubí, id 24: Glaucia)
+   // Catálogo de integrantes (38 personajes)
     const BUNNY_ROSTER = [
       { id: 1, nombre: "Selene", titulo: "Anfitriona de la Luna", rareza: "R", rol: "Anfitriona", encanto: 28, servicio: 24, energiaMax: 100, costoContrato: 0, salario: 45, imagen: "./imagenes/bunny1.png", earColor: "#e2e8f0", dressColor: "#1e3a8a", accentColor: "#38bdf8" },
       { id: 2, nombre: "Mina", titulo: "Aprendiz de la Cava", rareza: "R", rol: "Barista", encanto: 20, servicio: 32, energiaMax: 100, costoContrato: 0, salario: 40, imagen: "./imagenes/bunny2.png", earColor: "#cffafe", dressColor: "#164e63", accentColor: "#22d3ee" },
@@ -550,7 +550,21 @@
       { id: 21, nombre: "Shiro", titulo: "As de Picas · Collab 21", rareza: "SSR", rol: "Anfitriona", encanto: 84, servicio: 68, energiaMax: 126, costoContrato: 2650, salario: 188, imagen: "./imagenes/shiro.png", earColor: "#f8fafc", dressColor: "#111827", accentColor: "#f43f5e" },
       { id: 22, nombre: "Akane", titulo: "Dama del 21 · Collab 21", rareza: "SSR", rol: "Bailarina", encanto: 88, servicio: 66, energiaMax: 124, costoContrato: 2700, salario: 192, imagen: "./imagenes/akane.png", earColor: "#450a0a", dressColor: "#1f0912", accentColor: "#ef4444" },
       { id: 23, nombre: "Rubí", titulo: "Chispa de Terciopelo", rareza: "SR", rol: "Bailarina", encanto: 66, servicio: 42, energiaMax: 110, costoContrato: 1380, salario: 124, imagen: "./imagenes/bunny23.png", earColor: "#fbcfe8", dressColor: "#18181b", accentColor: "#f472b6" },
-      { id: 24, nombre: "Glaucia", titulo: "Aura de Zafiro", rareza: "SSR", rol: "Anfitriona", encanto: 85, servicio: 67, energiaMax: 126, costoContrato: 2680, salario: 190, imagen: "./imagenes/bunny24.png", earColor: "#e0e7ff", dressColor: "#1d4ed8", accentColor: "#facc15" }
+      { id: 24, nombre: "Glaucia", titulo: "Aura de Zafiro", rareza: "SSR", rol: "Anfitriona", encanto: 85, servicio: 67, energiaMax: 126, costoContrato: 2680, salario: 190, imagen: "./imagenes/bunny24.png", earColor: "#e0e7ff", dressColor: "#1d4ed8", accentColor: "#facc15" },
+      { id: 25, nombre: "Ivory", titulo: "Campanilla de Nácar", rareza: "SSR", rol: "Anfitriona", encanto: 86, servicio: 64, energiaMax: 124, costoContrato: 84000, salario: 188, imagen: "./imagenes/bunny25.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#a855f7" },
+      { id: 26, nombre: "Blanche", titulo: "Dama de Plata", rareza: "SR", rol: "Guardia", encanto: 56, servicio: 62, energiaMax: 132, costoContrato: 69000, salario: 126, imagen: "./imagenes/bunny26.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
+      { id: 27, nombre: "Celestia", titulo: "Vals de Lavanda", rareza: "SSR", rol: "Bailarina", encanto: 87, servicio: 60, energiaMax: 122, costoContrato: 82000, salario: 185, imagen: "./imagenes/bunny27.png", earColor: "#1e1b4b", dressColor: "#0f172a", accentColor: "#818cf8" },
+      { id: 28, nombre: "Lapis", titulo: "Estrella de Cobalto", rareza: "SR", rol: "Barista", encanto: 54, servicio: 58, energiaMax: 116, costoContrato: 68000, salario: 122, imagen: "./imagenes/bunny28.png", earColor: "#1e3a8a", dressColor: "#09090b", accentColor: "#3b82f6" },
+      { id: 29, nombre: "Camelia", titulo: "Camarera de Cristal", rareza: "SR", rol: "Barista", encanto: 62, servicio: 56, energiaMax: 112, costoContrato: 70000, salario: 128, imagen: "./imagenes/bunny29.png", earColor: "#18181b", dressColor: "#f8fafc", accentColor: "#ef4444" },
+      { id: 30, nombre: "Raven", titulo: "Sombra Acrobática", rareza: "R", rol: "Bailarina", encanto: 44, servicio: 34, energiaMax: 108, costoContrato: 65000, salario: 74, imagen: "./imagenes/bunny30.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#ec4899" },
+      { id: 31, nombre: "Peonia", titulo: "Elfa de Pétalos", rareza: "SR", rol: "Anfitriona", encanto: 68, servicio: 44, energiaMax: 114, costoContrato: 71000, salario: 130, imagen: "./imagenes/bunny31.png", earColor: "#18181b", dressColor: "#18181b", accentColor: "#f472b6" },
+      { id: 32, nombre: "Aurelia", titulo: "Luz de Champán", rareza: "SR", rol: "Anfitriona", encanto: 66, servicio: 46, energiaMax: 112, costoContrato: 69500, salario: 125, imagen: "./imagenes/bunny32.png", earColor: "#f8fafc", dressColor: "#f1f5f9", accentColor: "#4ade80" },
+      { id: 33, nombre: "Scarlet", titulo: "Colmillo Escarlata", rareza: "SR", rol: "Guardia", encanto: 58, servicio: 66, energiaMax: 138, costoContrato: 72000, salario: 132, imagen: "./imagenes/bunny33.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#dc2626" },
+      { id: 34, nombre: "Elizabeth", titulo: "Dama de Avellana", rareza: "SSR", rol: "Anfitriona", encanto: 42, servicio: 36, energiaMax: 106, costoContrato: 81000, salario: 70, imagen: "./imagenes/elizabeth.png", earColor: "#f8fafc", dressColor: "#3b2219", accentColor: "#d97706" },
+      { id: 35, nombre: "Esmeralda", titulo: "Musa del Invernadero", rareza: "SSR", rol: "Barista", encanto: 76, servicio: 74, energiaMax: 126, costoContrato: 80000, salario: 184, imagen: "./imagenes/bunny34.png", earColor: "#f8fafc", dressColor: "#064e3b", accentColor: "#10b981" },
+      { id: 36, nombre: "Ondina", titulo: "Elfa del Zafiro Real", rareza: "SSR", rol: "Anfitriona", encanto: 88, servicio: 68, energiaMax: 128, costoContrato: 87000, salario: 194, imagen: "./imagenes/bunny35.png", earColor: "#f8fafc", dressColor: "#0f172a", accentColor: "#38bdf8" },
+      { id: 37, nombre: "Vanya", titulo: "Vampira de Escarcha", rareza: "SR", rol: "Bailarina", encanto: 64, servicio: 52, energiaMax: 118, costoContrato: 70500, salario: 128, imagen: "./imagenes/bunny36.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
+      { id: 38, nombre: "Luneth", titulo: "Soberana del Claro Lunar", rareza: "SSR", rol: "Anfitriona", encanto: 90, servicio: 70, energiaMax: 300, costoContrato: 900000, salario: 198, imagen: "./imagenes/luneth.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#c084fc" }
     ];
 
     const ROOM_DEFINITIONS = [
@@ -642,17 +656,23 @@
     function getBunnyPortraitHtml(b, sizeClass = "w-12 h-12") {
       const safeName = escapeHtml(b.nombre);
       const safeImg = escapeHtml(b.imagen);
+      const fallbackSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+          <rect width="80" height="80" rx="12" fill="#140d24"/>
+          <ellipse cx="30" cy="24" rx="6" ry="18" transform="rotate(-12 30 24)" fill="${b.earColor}"/>
+          <ellipse cx="50" cy="24" rx="6" ry="18" transform="rotate(12 50 24)" fill="${b.earColor}"/>
+          <circle cx="40" cy="40" r="15" fill="#fde6d8"/>
+          <path d="M22 76 L29 53 L51 53 L58 76 Z" fill="${b.dressColor}" stroke="${b.accentColor}" stroke-width="2"/>
+        </svg>`
+      )}`;
       return `
         <div class="${sizeClass} rounded-xl overflow-hidden border border-amber-300/35 bg-black/50 shrink-0 relative flex items-center justify-center">
           <img
             src="${safeImg}"
             alt="${safeName}"
             class="w-full h-full object-cover object-top"
-            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+            onerror="this.onerror=null;this.src='${escapeHtml(fallbackSvg)}';"
           />
-          <div class="hidden w-full h-full items-center justify-center text-xs font-bold text-amber-200 bg-gradient-to-br from-fuchsia-900/60 to-slate-900">
-            ${escapeHtml(b.nombre.slice(0, 2).toUpperCase())}
-          </div>
         </div>
       `;
     }
@@ -1681,6 +1701,100 @@
         ctx.lineTo(sx, floorBottom);
         ctx.stroke();
 
+        // Decoración temática: Gran Salón (lámparas doradas y alfombra real)
+        if (def.id === "gran_salon") {
+          const t = performance.now() * 0.002;
+          const cx = sx + def.width * 0.5;
+          ctx.fillStyle = "rgba(185, 28, 28, 0.22)";
+          ctx.fillRect(cx - 120, floorTop, 240, floorBottom - floorTop);
+          ctx.strokeStyle = "rgba(229, 193, 88, 0.4)";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(cx - 118, floorTop + 2, 236, floorBottom - floorTop - 4);
+
+          [cx - 140, cx + 140].forEach((lx, i) => {
+            const sway = Math.sin(t + i) * 3;
+            ctx.strokeStyle = "rgba(229, 193, 88, 0.65)";
+            ctx.beginPath();
+            ctx.moveTo(lx, 36);
+            ctx.lineTo(lx + sway, 88);
+            ctx.stroke();
+            const glow = ctx.createRadialGradient(lx + sway, 94, 4, lx + sway, 94, 42);
+            glow.addColorStop(0, "rgba(253, 230, 138, 0.55)");
+            glow.addColorStop(1, "rgba(253, 230, 138, 0)");
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(lx + sway, 94, 42, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Decoración temática: Cava Real (barra y estantes iluminados)
+        if (def.id === "cava_real") {
+          const barX = sx + 70;
+          const barW = def.width - 140;
+          ctx.fillStyle = "rgba(59, 7, 100, 0.42)";
+          roundRect(ctx, barX, floorTop - 88, barW, 56, 8);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(217, 70, 239, 0.4)";
+          ctx.stroke();
+
+          const colors = ["#e879f9", "#22d3ee", "#fde047", "#fb7185"];
+          for (let i = 0; i < 8; i++) {
+            ctx.fillStyle = colors[i % colors.length];
+            roundRect(ctx, barX + 24 + i * 48, floorTop - 54, 12, 20, 3);
+            ctx.fill();
+          }
+          ctx.fillStyle = "rgba(38, 16, 48, 0.9)";
+          roundRect(ctx, barX - 10, floorTop - 24, barW + 20, 26, 6);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(229, 193, 88, 0.45)";
+          ctx.stroke();
+        }
+
+        // Decoración temática: Salón del Trono (estrado, trono y pendones)
+        if (def.id === "salon_trono") {
+          const cx = sx + def.width * 0.5;
+          ctx.fillStyle = "rgba(76, 29, 149, 0.35)";
+          roundRect(ctx, cx - 180, floorTop - 98, 34, 82, 4);
+          ctx.fill();
+          roundRect(ctx, cx + 146, floorTop - 98, 34, 82, 4);
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(30, 14, 48, 0.92)";
+          roundRect(ctx, cx - 44, floorTop - 86, 88, 86, 12);
+          ctx.fill();
+          ctx.strokeStyle = "#e5c158";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(229, 193, 88, 0.25)";
+          ctx.beginPath();
+          ctx.moveTo(cx - 24, floorTop - 86);
+          ctx.lineTo(cx, floorTop - 114);
+          ctx.lineTo(cx + 24, floorTop - 86);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Decoración temática: Aposentos de la Luna (camas con dosel)
+        if (def.id === "aposentos_luna") {
+          [sx + 100, sx + 320].forEach(bx => {
+            ctx.fillStyle = "rgba(6, 78, 59, 0.45)";
+            roundRect(ctx, bx, floorTop - 42, 136, 42, 8);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(52, 211, 153, 0.5)";
+            ctx.stroke();
+
+            ctx.fillStyle = "rgba(209, 250, 229, 0.72)";
+            roundRect(ctx, bx + 12, floorTop - 36, 36, 16, 6);
+            ctx.fill();
+
+            ctx.fillStyle = "rgba(16, 185, 129, 0.28)";
+            roundRect(ctx, bx + 54, floorTop - 34, 72, 26, 5);
+            ctx.fill();
+          });
+        }
+
         // Decoración temática del Jardín de Cristal (botánica bioluminiscente)
         if (def.id === "jardin_cristal") {
           const t = performance.now() * 0.002;
@@ -2630,6 +2744,7 @@
 
     let lastTimestamp = performance.now();
     let autoSaveTimer = 0;
+    let topStatsTimer = 0;
 
     function openNightSummaryModal(summary) {
       const modal = document.getElementById("night-summary-modal");
@@ -2654,6 +2769,7 @@
           <strong>${summary.tiredCount}</strong>
         </div>
         ${summary.penaltyText ? `<p class="text-xs text-rose-300 bg-rose-500/10 border border-rose-400/30 rounded-xl px-3 py-2">${escapeHtml(summary.penaltyText)}</p>` : ""}
+        ${summary.eventText ? `<p class="text-xs text-amber-200 bg-amber-500/10 border border-amber-300/35 rounded-xl px-3 py-2">★ ${escapeHtml(summary.eventText)}</p>` : ""}
       `;
       isNightSummaryOpen = true;
       modal.classList.remove("hidden");
@@ -2673,6 +2789,31 @@
       } else {
         renderTopStats();
       }
+    }
+
+    function rollNightEvent(finishedNight) {
+      if (finishedNight < 2 || Math.random() > 0.45) return null;
+      const events = [
+        {
+          label: "Noche de Gala Lunar",
+          gold: 180 + finishedNight * 35,
+          rep: 4,
+          text: "La nobleza dejó propinas extraordinarias."
+        },
+        {
+          label: "Cata de Elixires",
+          gold: 140 + finishedNight * 25,
+          rep: 2,
+          text: "La Cava Real atrajo visitantes curiosos."
+        },
+        {
+          label: "Serenata de Medianoche",
+          gold: 90 + finishedNight * 20,
+          rep: 6,
+          text: "El espectáculo elevó la fama del castillo."
+        }
+      ];
+      return events[Math.floor(Math.random() * events.length)];
     }
 
     function endNightCycle() {
@@ -2705,13 +2846,21 @@
       showToast(`Noche ${state.night} iniciada.`, "gold");
       renderAll();
 
+      const nightEvent = rollNightEvent(finishedNight);
+      if (nightEvent) {
+        state.gold += nightEvent.gold;
+        state.reputation += nightEvent.rep;
+        addLog(`Evento (${nightEvent.label}): +${formatNumber(nightEvent.gold)} Oro, +${nightEvent.rep} Rep. ${nightEvent.text}`, "gold");
+      }
+
       const summary = {
         night: finishedNight,
         earned,
         salary,
         net: earned - salary,
         tiredCount,
-        penaltyText
+        penaltyText,
+        eventText: nightEvent ? `${nightEvent.label}: +${formatNumber(nightEvent.gold)} Oro, +${nightEvent.rep} Rep` : ""
       };
 
       if (isNightSummaryOpen) {
@@ -2805,7 +2954,11 @@
           autoSaveTimer = 0;
           saveState(false);
         }
-        renderTopStats();
+        topStatsTimer += rawDt;
+        if (topStatsTimer >= 0.2) {
+          topStatsTimer = 0;
+          renderTopStats();
+        }
       }
 
       if (activeTab === "castillo") renderCastleCanvas();
