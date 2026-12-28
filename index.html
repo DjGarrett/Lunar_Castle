@@ -231,7 +231,7 @@
               Castillo Lunar
             </h1>
             <p id="roster-goal-label" class="text-xs sm:text-sm opacity-80">
-              Integrantes: 2 / 100 (24 disponibles en v1)
+              Integrantes: 2 / 100 (38 disponibles)
             </p>
           </div>
         </div>
@@ -434,7 +434,7 @@
         <div>
           <h2 id="grimoire-title" class="font-serif-luxury text-lg sm:text-xl text-amber-200">Grimorio de Reclutamiento</h2>
           <p id="grimoire-offer-banner" class="text-xs text-amber-300/90">Oferta nocturna cargando...</p>
-          <p class="text-xs text-purple-200/75">Catálogo escalable de chicas conejo (24 en v1, meta 100 integrantes).</p>
+          <p id="grimoire-catalog-subtitle" class="text-xs text-purple-200/75">Catálogo escalable de chicas conejo.</p>
         </div>
         <div class="flex items-center gap-2">
           <input
@@ -525,7 +525,7 @@
     const NIGHT_DURATION_SECONDS = 45;
     const WORLD_WIDTH = 3360;
 
-   // Catálogo de integrantes (38 personajes)
+    // Catálogo de integrantes (38 personajes)
     const BUNNY_ROSTER = [
       { id: 1, nombre: "Selene", titulo: "Anfitriona de la Luna", rareza: "R", rol: "Anfitriona", encanto: 28, servicio: 24, energiaMax: 100, costoContrato: 0, salario: 45, imagen: "./imagenes/bunny1.png", earColor: "#e2e8f0", dressColor: "#1e3a8a", accentColor: "#38bdf8" },
       { id: 2, nombre: "Mina", titulo: "Aprendiz de la Cava", rareza: "R", rol: "Barista", encanto: 20, servicio: 32, energiaMax: 100, costoContrato: 0, salario: 40, imagen: "./imagenes/bunny2.png", earColor: "#cffafe", dressColor: "#164e63", accentColor: "#22d3ee" },
@@ -551,21 +551,49 @@
       { id: 22, nombre: "Akane", titulo: "Dama del 21 · Collab 21", rareza: "SSR", rol: "Bailarina", encanto: 88, servicio: 66, energiaMax: 124, costoContrato: 2700, salario: 192, imagen: "./imagenes/akane.png", earColor: "#450a0a", dressColor: "#1f0912", accentColor: "#ef4444" },
       { id: 23, nombre: "Rubí", titulo: "Chispa de Terciopelo", rareza: "SR", rol: "Bailarina", encanto: 66, servicio: 42, energiaMax: 110, costoContrato: 1380, salario: 124, imagen: "./imagenes/bunny23.png", earColor: "#fbcfe8", dressColor: "#18181b", accentColor: "#f472b6" },
       { id: 24, nombre: "Glaucia", titulo: "Aura de Zafiro", rareza: "SSR", rol: "Anfitriona", encanto: 85, servicio: 67, energiaMax: 126, costoContrato: 2680, salario: 190, imagen: "./imagenes/bunny24.png", earColor: "#e0e7ff", dressColor: "#1d4ed8", accentColor: "#facc15" },
-      { id: 25, nombre: "Ivory", titulo: "Campanilla de Nácar", rareza: "SSR", rol: "Anfitriona", encanto: 86, servicio: 64, energiaMax: 124, costoContrato: 84000, salario: 188, imagen: "./imagenes/bunny25.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#a855f7" },
-      { id: 26, nombre: "Blanche", titulo: "Dama de Plata", rareza: "SR", rol: "Guardia", encanto: 56, servicio: 62, energiaMax: 132, costoContrato: 69000, salario: 126, imagen: "./imagenes/bunny26.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
-      { id: 27, nombre: "Celestia", titulo: "Vals de Lavanda", rareza: "SSR", rol: "Bailarina", encanto: 87, servicio: 60, energiaMax: 122, costoContrato: 82000, salario: 185, imagen: "./imagenes/bunny27.png", earColor: "#1e1b4b", dressColor: "#0f172a", accentColor: "#818cf8" },
-      { id: 28, nombre: "Lapis", titulo: "Estrella de Cobalto", rareza: "SR", rol: "Barista", encanto: 54, servicio: 58, energiaMax: 116, costoContrato: 68000, salario: 122, imagen: "./imagenes/bunny28.png", earColor: "#1e3a8a", dressColor: "#09090b", accentColor: "#3b82f6" },
-      { id: 29, nombre: "Camelia", titulo: "Camarera de Cristal", rareza: "SR", rol: "Barista", encanto: 62, servicio: 56, energiaMax: 112, costoContrato: 70000, salario: 128, imagen: "./imagenes/bunny29.png", earColor: "#18181b", dressColor: "#f8fafc", accentColor: "#ef4444" },
-      { id: 30, nombre: "Raven", titulo: "Sombra Acrobática", rareza: "R", rol: "Bailarina", encanto: 44, servicio: 34, energiaMax: 108, costoContrato: 65000, salario: 74, imagen: "./imagenes/bunny30.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#ec4899" },
-      { id: 31, nombre: "Peonia", titulo: "Elfa de Pétalos", rareza: "SR", rol: "Anfitriona", encanto: 68, servicio: 44, energiaMax: 114, costoContrato: 71000, salario: 130, imagen: "./imagenes/bunny31.png", earColor: "#18181b", dressColor: "#18181b", accentColor: "#f472b6" },
-      { id: 32, nombre: "Aurelia", titulo: "Luz de Champán", rareza: "SR", rol: "Anfitriona", encanto: 66, servicio: 46, energiaMax: 112, costoContrato: 69500, salario: 125, imagen: "./imagenes/bunny32.png", earColor: "#f8fafc", dressColor: "#f1f5f9", accentColor: "#4ade80" },
-      { id: 33, nombre: "Scarlet", titulo: "Colmillo Escarlata", rareza: "SR", rol: "Guardia", encanto: 58, servicio: 66, energiaMax: 138, costoContrato: 72000, salario: 132, imagen: "./imagenes/bunny33.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#dc2626" },
-      { id: 34, nombre: "Elizabeth", titulo: "Dama de Avellana", rareza: "SSR", rol: "Anfitriona", encanto: 42, servicio: 36, energiaMax: 106, costoContrato: 81000, salario: 70, imagen: "./imagenes/elizabeth.png", earColor: "#f8fafc", dressColor: "#3b2219", accentColor: "#d97706" },
-      { id: 35, nombre: "Esmeralda", titulo: "Musa del Invernadero", rareza: "SSR", rol: "Barista", encanto: 76, servicio: 74, energiaMax: 126, costoContrato: 80000, salario: 184, imagen: "./imagenes/bunny34.png", earColor: "#f8fafc", dressColor: "#064e3b", accentColor: "#10b981" },
-      { id: 36, nombre: "Ondina", titulo: "Elfa del Zafiro Real", rareza: "SSR", rol: "Anfitriona", encanto: 88, servicio: 68, energiaMax: 128, costoContrato: 87000, salario: 194, imagen: "./imagenes/bunny35.png", earColor: "#f8fafc", dressColor: "#0f172a", accentColor: "#38bdf8" },
-      { id: 37, nombre: "Vanya", titulo: "Vampira de Escarcha", rareza: "SR", rol: "Bailarina", encanto: 64, servicio: 52, energiaMax: 118, costoContrato: 70500, salario: 128, imagen: "./imagenes/bunny36.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
-      { id: 38, nombre: "Luneth", titulo: "Soberana del Claro Lunar", rareza: "SSR", rol: "Anfitriona", encanto: 90, servicio: 70, energiaMax: 300, costoContrato: 900000, salario: 198, imagen: "./imagenes/luneth.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#c084fc" }
+      { id: 25, nombre: "Ivory", titulo: "Campanilla de Nácar", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 118, servicio: 92, energiaMax: 142, costoContrato: 84000, salario: 420, imagen: "./imagenes/bunny25.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#a855f7" },
+      { id: 26, nombre: "Blanche", titulo: "Dama de Plata", rareza: "SR", rol: "Guardia", tier: "elite", encanto: 82, servicio: 92, energiaMax: 154, costoContrato: 69000, salario: 310, imagen: "./imagenes/bunny26.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
+      { id: 27, nombre: "Celestia", titulo: "Vals de Lavanda", rareza: "SSR", rol: "Bailarina", tier: "elite", encanto: 122, servicio: 86, energiaMax: 140, costoContrato: 82000, salario: 410, imagen: "./imagenes/bunny27.png", earColor: "#1e1b4b", dressColor: "#0f172a", accentColor: "#818cf8" },
+      { id: 28, nombre: "Lapis", titulo: "Estrella de Cobalto", rareza: "SR", rol: "Barista", tier: "elite", encanto: 80, servicio: 90, energiaMax: 136, costoContrato: 68000, salario: 300, imagen: "./imagenes/bunny28.png", earColor: "#1e3a8a", dressColor: "#09090b", accentColor: "#3b82f6" },
+      { id: 29, nombre: "Camelia", titulo: "Camarera de Cristal", rareza: "SR", rol: "Barista", tier: "elite", encanto: 88, servicio: 88, energiaMax: 134, costoContrato: 70000, salario: 320, imagen: "./imagenes/bunny29.png", earColor: "#18181b", dressColor: "#f8fafc", accentColor: "#ef4444" },
+      { id: 30, nombre: "Raven", titulo: "Sombra Acrobática", rareza: "R", rol: "Bailarina", tier: "elite", encanto: 72, servicio: 58, energiaMax: 128, costoContrato: 65000, salario: 210, imagen: "./imagenes/bunny30.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#ec4899" },
+      { id: 31, nombre: "Peonia", titulo: "Elfa de Pétalos", rareza: "SR", rol: "Anfitriona", tier: "elite", encanto: 96, servicio: 72, energiaMax: 134, costoContrato: 71000, salario: 330, imagen: "./imagenes/bunny31.png", earColor: "#18181b", dressColor: "#18181b", accentColor: "#f472b6" },
+      { id: 32, nombre: "Aurelia", titulo: "Luz de Champán", rareza: "SR", rol: "Anfitriona", tier: "elite", encanto: 92, servicio: 74, energiaMax: 132, costoContrato: 69500, salario: 315, imagen: "./imagenes/bunny32.png", earColor: "#f8fafc", dressColor: "#f1f5f9", accentColor: "#4ade80" },
+      { id: 33, nombre: "Scarlet", titulo: "Colmillo Escarlata", rareza: "SR", rol: "Guardia", tier: "elite", encanto: 86, servicio: 98, energiaMax: 162, costoContrato: 72000, salario: 340, imagen: "./imagenes/bunny33.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#dc2626" },
+      { id: 34, nombre: "Elizabeth", titulo: "Dama de Avellana", rareza: "R", rol: "Anfitriona", tier: "elite", encanto: 68, servicio: 62, energiaMax: 126, costoContrato: 64000, salario: 200, imagen: "./imagenes/elizabeth.png", earColor: "#f8fafc", dressColor: "#3b2219", accentColor: "#d97706" },
+      { id: 35, nombre: "Esmeralda", titulo: "Musa del Invernadero", rareza: "SSR", rol: "Barista", tier: "elite", encanto: 108, servicio: 112, energiaMax: 144, costoContrato: 80000, salario: 400, imagen: "./imagenes/bunny34.png", earColor: "#f8fafc", dressColor: "#064e3b", accentColor: "#10b981" },
+      { id: 36, nombre: "Ondina", titulo: "Elfa del Zafiro Real", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 124, servicio: 98, energiaMax: 148, costoContrato: 87000, salario: 440, imagen: "./imagenes/bunny35.png", earColor: "#f8fafc", dressColor: "#0f172a", accentColor: "#38bdf8" },
+      { id: 37, nombre: "Vanya", titulo: "Vampira de Escarcha", rareza: "SR", rol: "Bailarina", tier: "elite", encanto: 94, servicio: 78, energiaMax: 138, costoContrato: 70500, salario: 325, imagen: "./imagenes/bunny36.jpg", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
+      { id: 38, nombre: "Luneth", titulo: "Soberana del Claro Lunar", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 130, servicio: 104, energiaMax: 152, costoContrato: 90000, salario: 460, imagen: "./imagenes/luneth.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#c084fc" }
     ];
+
+    function isEliteBunny(b) {
+      return Boolean(b && (b.tier === "elite" || b.costoContrato >= 50000));
+    }
+
+    function countEliteInState(s) {
+      return Object.keys((s && s.hired) || {}).filter(id => isEliteBunny(getBunnyById(id))).length;
+    }
+
+    function getEliteHiredCount() {
+      return countEliteInState(state);
+    }
+
+    function getElitePrestigeMultiplier() {
+      return 1 + Math.min(getEliteHiredCount(), 14) * 0.03;
+    }
+
+    function getBestRoomEstimate(b, statsOverride = null) {
+      const enc = statsOverride ? statsOverride.encanto : b.encanto;
+      const ser = statsOverride ? statsOverride.servicio : b.servicio;
+      const opts = [
+        { roomName: "Gran Salón", gps: (enc * 0.14 + ser * 0.10) * (b.rol === "Anfitriona" ? 1.25 : b.rol === "Guardia" ? 1.2 : 1) },
+        { roomName: "Cava Real", gps: (ser * 0.24 + enc * 0.06) * (b.rol === "Barista" ? 1.3 : 1) },
+        { roomName: "Salón del Trono", gps: (enc * 0.32 + ser * 0.08) * ((b.rol === "Bailarina" || b.rol === "Anfitriona") ? 1.25 : b.rol === "Guardia" ? 1.15 : 1) },
+        { roomName: "Observatorio Astral", gps: (enc * 0.12 + ser * 0.12) * ((b.rol === "Anfitriona" || b.rol === "Barista") ? 1.25 : 1) }
+      ];
+      return opts.reduce((best, cur) => (cur.gps > best.gps ? cur : best), opts[0]);
+    }
 
     const ROOM_DEFINITIONS = [
       { id: "gran_salon", nombre: "Gran Salón", subtitulo: "Recepción y flujo principal", tipo: "trabajo", x: 0, width: 560, costoBase: 250, capBase: 2, accent: "#22d3ee" },
@@ -577,38 +605,16 @@
     ];
 
     const MILESTONE_DEFINITIONS = [
-      {
-        id: "night_3",
-        titulo: "Tres Lunas",
-        desc: "Alcanza la Noche 3.",
-        rewardGold: 450,
-        rewardRep: 8,
-        check: s => s.night >= 3
-      },
-      {
-        id: "roster_5",
-        titulo: "Corte en Expansión",
-        desc: "Recluta al menos 5 integrantes.",
-        rewardGold: 700,
-        rewardRep: 12,
-        check: s => Object.keys(s.hired).length >= 5
-      },
-      {
-        id: "rooms_lv8",
-        titulo: "Arquitectura Lunar",
-        desc: "Suma Nivel 8 o más entre todas las salas.",
-        rewardGold: 950,
-        rewardRep: 15,
-        check: s => ROOM_DEFINITIONS.reduce((acc, r) => acc + (s.rooms[r.id]?.level || 1), 0) >= 8
-      },
-      {
-        id: "rank_3",
-        titulo: "Ascenso de Élite",
-        desc: "Lleva a una integrante a Rango 3 (★★★) o superior.",
-        rewardGold: 1200,
-        rewardRep: 20,
-        check: s => Object.keys(s.hired).some(id => (Number(s.hired[id]?.rank) || 1) >= 3)
-      }
+      { id: "night_3", titulo: "Tres Lunas", desc: "Alcanza la Noche 3.", rewardGold: 450, rewardRep: 8, check: s => s.night >= 3, progress: s => [Math.min(s.night, 3), 3] },
+      { id: "roster_5", titulo: "Corte en Expansión", desc: "Recluta al menos 5 integrantes.", rewardGold: 700, rewardRep: 12, check: s => Object.keys(s.hired).length >= 5, progress: s => [Math.min(Object.keys(s.hired).length, 5), 5] },
+      { id: "rooms_lv8", titulo: "Arquitectura Lunar", desc: "Suma Nivel 8 o más entre todas las salas.", rewardGold: 950, rewardRep: 15, check: s => ROOM_DEFINITIONS.reduce((acc, r) => acc + (s.rooms[r.id]?.level || 1), 0) >= 8, progress: s => [Math.min(ROOM_DEFINITIONS.reduce((acc, r) => acc + (s.rooms[r.id]?.level || 1), 0), 8), 8] },
+      { id: "rank_3", titulo: "Ascenso de Élite", desc: "Lleva a una integrante a Rango 3 (★★★) o superior.", rewardGold: 1200, rewardRep: 20, check: s => Object.keys(s.hired).some(id => (Number(s.hired[id]?.rank) || 1) >= 3), progress: s => [Math.min(Math.max(1, ...Object.keys(s.hired).map(id => Number(s.hired[id]?.rank) || 1)), 3), 3] },
+      { id: "roster_12", titulo: "Corte Real", desc: "Recluta al menos 12 integrantes.", rewardGold: 4500, rewardRep: 25, check: s => Object.keys(s.hired).length >= 12, progress: s => [Math.min(Object.keys(s.hired).length, 12), 12] },
+      { id: "night_15", titulo: "Quince Lunas", desc: "Alcanza la Noche 15.", rewardGold: 10000, rewardRep: 30, check: s => s.night >= 15, progress: s => [Math.min(s.night, 15), 15] },
+      { id: "rooms_lv20", titulo: "Palacio Dorado", desc: "Suma Nivel 20 o más entre todas las salas.", rewardGold: 12000, rewardRep: 35, check: s => ROOM_DEFINITIONS.reduce((acc, r) => acc + (s.rooms[r.id]?.level || 1), 0) >= 20, progress: s => [Math.min(ROOM_DEFINITIONS.reduce((acc, r) => acc + (s.rooms[r.id]?.level || 1), 0), 20), 20] },
+      { id: "roster_24", titulo: "Colección Base Completa", desc: "Recluta 24 integrantes.", rewardGold: 18000, rewardRep: 45, check: s => Object.keys(s.hired).length >= 24, progress: s => [Math.min(Object.keys(s.hired).length, 24), 24] },
+      { id: "elite_1", titulo: "Primera Leyenda", desc: "Contrata 1 integrante Élite Lunar (id 25–38).", rewardGold: 20000, rewardRep: 50, check: s => countEliteInState(s) >= 1, progress: s => [Math.min(countEliteInState(s), 1), 1] },
+      { id: "elite_5", titulo: "Quinteto Celestial", desc: "Contrata 5 integrantes Élite Lunar.", rewardGold: 45000, rewardRep: 90, check: s => countEliteInState(s) >= 5, progress: s => [Math.min(countEliteInState(s), 5), 5] }
     ];
 
     const AFFINITY_LEVEL_LABELS = [
@@ -620,9 +626,9 @@
     ];
 
     const AFFINITY_ACTIONS = {
-      talk: { id: "talk", label: "Charlar", goldCost: 0, affinityGain: 8, energyGain: 0 },
-      flowers: { id: "flowers", label: "Flores", goldCost: 180, affinityGain: 16, energyGain: 12 },
-      elixir: { id: "elixir", label: "Elixir", goldCost: 400, affinityGain: 22, energyGain: 30 }
+      talk: { id: "talk", label: "Charlar", goldCost: 0, affinityGain: 8, energyGain: 0, energyPct: 0 },
+      flowers: { id: "flowers", label: "Flores", goldCost: 180, affinityGain: 16, energyGain: 15, energyPct: 0.15 },
+      elixir: { id: "elixir", label: "Elixir", goldCost: 400, affinityGain: 22, energyGain: 35, energyPct: 0.35 }
     };
 
     const spriteCache = new Map();
@@ -844,6 +850,8 @@
         nightEarnings: 0,
         deficitNights: 0,
         speed: 1,
+        nightlyOfferNight: 0,
+        nightlyOfferId: 0,
         claimedMilestones: [],
         rooms: {
           gran_salon: { level: 1, assigned: [1] },
@@ -946,8 +954,11 @@
 
       if (action.goldCost > 0) state.gold -= action.goldCost;
       if (actionKey === "talk") h.lastTalkNight = state.night;
-      if (action.energyGain > 0) {
-        h.energy = Math.min(b.energiaMax, h.energy + action.energyGain);
+      const energyRestore = action.energyPct
+        ? Math.max(action.energyGain, Math.round(b.energiaMax * action.energyPct))
+        : action.energyGain;
+      if (energyRestore > 0) {
+        h.energy = Math.min(b.energiaMax, h.energy + energyRestore);
         if (h.tired && h.energy >= b.energiaMax * 0.4) h.tired = false;
       }
 
@@ -960,10 +971,18 @@
     }
 
     function getNightlyOfferBunny() {
-      const candidates = BUNNY_ROSTER.filter(b => b.costoContrato > 0);
-      if (!candidates.length) return null;
-      const idx = (Math.max(1, Number(state.night) || 1) - 1) % candidates.length;
-      return candidates[idx];
+      const currentNight = Math.max(1, Number(state.night) || 1);
+      if (state.nightlyOfferNight === currentNight && state.nightlyOfferId) {
+        const locked = getBunnyById(state.nightlyOfferId);
+        if (locked && locked.costoContrato > 0) return locked;
+      }
+      const unhiredPaid = BUNNY_ROSTER.filter(b => b.costoContrato > 0 && !state.hired[b.id]);
+      const pool = unhiredPaid.length > 0 ? unhiredPaid : BUNNY_ROSTER.filter(b => b.costoContrato > 0);
+      if (!pool.length) return null;
+      const picked = pool[(currentNight - 1) % pool.length];
+      state.nightlyOfferNight = currentNight;
+      state.nightlyOfferId = picked.id;
+      return picked;
     }
 
     function getBunnyContractCost(bunny) {
@@ -987,6 +1006,8 @@
         nightEarnings: Number.isFinite(Number(raw.nightEarnings)) ? Math.max(0, Number(raw.nightEarnings)) : 0,
         deficitNights: Number.isFinite(Number(raw.deficitNights)) ? Math.max(0, Math.floor(Number(raw.deficitNights))) : 0,
         speed: [0, 1, 2].includes(Number(raw.speed)) ? Number(raw.speed) : 1,
+        nightlyOfferNight: Number.isFinite(Number(raw.nightlyOfferNight)) ? Math.max(0, Math.floor(Number(raw.nightlyOfferNight))) : 0,
+        nightlyOfferId: Number.isFinite(Number(raw.nightlyOfferId)) ? Math.max(0, Math.floor(Number(raw.nightlyOfferId))) : 0,
         claimedMilestones: Array.isArray(raw.claimedMilestones)
           ? raw.claimedMilestones.filter(id => MILESTONE_DEFINITIONS.some(m => m.id === id))
           : [],
@@ -1087,7 +1108,8 @@
       const obsBonus = obsRoom ? 1 + obsRoom.assigned.length * 0.12 + (obsRoom.level - 1) * 0.08 : 1;
       const collab21Active = Boolean(state.hired[21] && state.hired[22]);
       const collab21Mult = collab21Active ? 1.15 : 1;
-      const rewardGold = Math.round((140 + state.night * 35 + state.rooms[roomDef.id].level * 40) * obsBonus * collab21Mult);
+      const castleGps = calculateTotalGoldPerSec();
+      const rewardGold = Math.round((140 + state.night * 45 + state.rooms[roomDef.id].level * 55 + castleGps * 12) * obsBonus * collab21Mult);
       const rewardRep = Math.round((3 + Math.floor(state.rooms[roomDef.id].level / 2)) * obsBonus * collab21Mult);
 
       activeVip = {
@@ -1186,19 +1208,23 @@
     function calculateRoomOutput(roomId) {
       const room = state.rooms[roomId];
       const def = getRoomDef(roomId);
+      const eliteMult = getElitePrestigeMultiplier();
       if (def.tipo === "descanso") {
         const isGarden = roomId === "jardin_cristal";
         const baseRec = isGarden ? 4.2 + (room.level - 1) * 1.8 : 5.5 + (room.level - 1) * 2.5;
         const elixirBonus = isGarden ? room.assigned.length * 0.65 * (1 + (room.level - 1) * 0.15) : 0;
         return {
-          goldPerSec: elixirBonus,
+          goldPerSec: elixirBonus * eliteMult,
           repPerSec: isGarden ? 0.05 * room.assigned.length : 0,
           recoveryPerSec: baseRec,
-          synergyMult: 1
+          synergyMult: 1,
+          eliteMult,
+          hasGuard: false
         };
       }
       let goldPerSec = 0;
       let repPerSec = 0;
+      let hasGuard = false;
       const levelMult = 1 + (room.level - 1) * 0.35;
       const rolesPresent = new Set();
 
@@ -1208,10 +1234,11 @@
         if (!b || !h || h.tired || h.energy <= 0) return;
         const eff = getEffectiveBunnyStats(bunnyId);
         rolesPresent.add(b.rol);
+        if (b.rol === "Guardia") hasGuard = true;
         let baseGold = 0;
         let baseRep = 0.04;
         if (roomId === "gran_salon") {
-          const mult = b.rol === "Anfitriona" ? 1.25 : 1;
+          const mult = b.rol === "Anfitriona" ? 1.25 : (b.rol === "Guardia" ? 1.2 : 1);
           baseGold = (eff.encanto * 0.14 + eff.servicio * 0.10) * mult;
           baseRep = 0.06 * mult;
         } else if (roomId === "cava_real") {
@@ -1219,7 +1246,7 @@
           baseGold = (eff.servicio * 0.24 + eff.encanto * 0.06) * mult;
           baseRep = 0.04 * mult;
         } else if (roomId === "salon_trono") {
-          const mult = (b.rol === "Bailarina" || b.rol === "Anfitriona") ? 1.25 : 1;
+          const mult = (b.rol === "Bailarina" || b.rol === "Anfitriona") ? 1.25 : (b.rol === "Guardia" ? 1.15 : 1);
           baseGold = (eff.encanto * 0.32 + eff.servicio * 0.08) * mult;
           baseRep = 0.09 * mult;
         } else if (roomId === "observatorio_astral") {
@@ -1233,10 +1260,12 @@
 
       const synergyMult = rolesPresent.size >= 2 ? 1 + (rolesPresent.size - 1) * 0.08 : 1;
       return {
-        goldPerSec: goldPerSec * synergyMult,
+        goldPerSec: goldPerSec * synergyMult * eliteMult,
         repPerSec: repPerSec * synergyMult,
         recoveryPerSec: 0,
-        synergyMult
+        synergyMult,
+        eliteMult,
+        hasGuard
       };
     }
 
@@ -1373,21 +1402,27 @@
 
       const allIds = Object.keys(state.hired).map(Number);
       const restCap = getRoomCapacity("aposentos_luna");
+      const gardenCap = getRoomCapacity("jardin_cristal");
       const used = new Set();
 
       allIds
         .filter(id => state.hired[id].tired || state.hired[id].energy <= 0)
         .sort((a, b) => state.hired[a].energy - state.hired[b].energy)
         .forEach(id => {
-          if (state.rooms.aposentos_luna.assigned.length >= restCap) return;
-          state.rooms.aposentos_luna.assigned.push(id);
-          used.add(id);
+          if (state.rooms.aposentos_luna.assigned.length < restCap) {
+            state.rooms.aposentos_luna.assigned.push(id);
+            used.add(id);
+          } else if (state.rooms.jardin_cristal.assigned.length < gardenCap) {
+            state.rooms.jardin_cristal.assigned.push(id);
+            used.add(id);
+          }
         });
 
       const rolePrefs = {
-        gran_salon: b => (b.rol === "Anfitriona" ? 1.25 : 1) * (b.encanto * 0.14 + b.servicio * 0.10),
-        cava_real: b => (b.rol === "Barista" ? 1.3 : 1) * (b.servicio * 0.24 + b.encanto * 0.06),
-        salon_trono: b => ((b.rol === "Bailarina" || b.rol === "Anfitriona") ? 1.25 : 1) * (b.encanto * 0.32 + b.servicio * 0.08)
+        gran_salon: (b, eff) => (b.rol === "Anfitriona" ? 1.25 : (b.rol === "Guardia" ? 1.2 : 1)) * (eff.encanto * 0.14 + eff.servicio * 0.10),
+        cava_real: (b, eff) => (b.rol === "Barista" ? 1.3 : 1) * (eff.servicio * 0.24 + eff.encanto * 0.06),
+        salon_trono: (b, eff) => ((b.rol === "Bailarina" || b.rol === "Anfitriona") ? 1.25 : (b.rol === "Guardia" ? 1.15 : 1)) * (eff.encanto * 0.32 + eff.servicio * 0.08),
+        observatorio_astral: (b, eff) => ((b.rol === "Anfitriona" || b.rol === "Barista") ? 1.25 : 1) * (eff.encanto * 0.12 + eff.servicio * 0.12)
       };
 
       const workOrder = ["salon_trono", "cava_real", "gran_salon", "observatorio_astral"];
@@ -1397,8 +1432,9 @@
           .filter(id => !used.has(id) && !state.hired[id].tired && state.hired[id].energy > 0)
           .sort((a, b) => {
             const ba = getBunnyById(a), bb = getBunnyById(b);
-            const scoreA = rolePrefs[roomId](ba) * (0.4 + 0.6 * (state.hired[a].energy / ba.energiaMax));
-            const scoreB = rolePrefs[roomId](bb) * (0.4 + 0.6 * (state.hired[b].energy / bb.energiaMax));
+            const effA = getEffectiveBunnyStats(a), effB = getEffectiveBunnyStats(b);
+            const scoreA = rolePrefs[roomId](ba, effA) * (0.4 + 0.6 * (state.hired[a].energy / ba.energiaMax));
+            const scoreB = rolePrefs[roomId](bb, effB) * (0.4 + 0.6 * (state.hired[b].energy / bb.energiaMax));
             return scoreB - scoreA;
           });
         candidates.slice(0, cap).forEach(id => {
@@ -1517,7 +1553,7 @@
           vis.walkPhase += dt * (h.tired ? 5 : 10.5);
           vis.mode = "walk";
         } else {
-          vis.mode = zoneId === "aposentos_luna" && h.energy < 95 ? "rest" : "idle";
+          vis.mode = (zoneId === "aposentos_luna" || zoneId === "jardin_cristal") && h.energy < 95 ? "rest" : "idle";
         }
       });
     }
@@ -2095,9 +2131,13 @@
     function renderTopStats() {
       const hiredCount = Object.keys(state.hired).length;
       document.getElementById("roster-goal-label").textContent =
-        `Integrantes: ${hiredCount} / ${TARGET_TOTAL_BUNNIES} (${BUNNY_ROSTER.length} disponibles en v1)`;
+        `Integrantes: ${hiredCount} / ${TARGET_TOTAL_BUNNIES} (${BUNNY_ROSTER.length} disponibles)`;
       document.getElementById("grimoire-badge").textContent =
         Math.max(0, BUNNY_ROSTER.length - hiredCount);
+      const grimoireSubtitle = document.getElementById("grimoire-catalog-subtitle");
+      if (grimoireSubtitle) {
+        grimoireSubtitle.textContent = `Catálogo escalable de chicas conejo (${BUNNY_ROSTER.length} disponibles, meta ${TARGET_TOTAL_BUNNIES} integrantes).`;
+      }
       document.getElementById("stat-gold").textContent = formatNumber(state.gold);
       document.getElementById("stat-rep").textContent = formatNumber(state.reputation);
       document.getElementById("stat-gps").textContent = `+${calculateTotalGoldPerSec().toFixed(1)}`;
@@ -2225,9 +2265,12 @@
       const cap = getRoomCapacity(def.id);
       const out = calculateRoomOutput(def.id);
       const cost = getRoomUpgradeCost(def.id);
+      const guardText = def.tipo === "trabajo" && out.hasGuard ? " · Guardia (-20% EN)" : "";
+      const elitePct = Math.round(((out.eliteMult || 1) - 1) * 100);
+      const eliteText = elitePct > 0 ? ` · Élite +${elitePct}%` : "";
       const synergyText = def.tipo === "trabajo"
-        ? (out.synergyMult > 1 ? ` · Sinergia activa x${out.synergyMult.toFixed(2)}` : " · Sinergia: 2+ roles distintos")
-        : "";
+        ? `${out.synergyMult > 1 ? ` · Sinergia x${out.synergyMult.toFixed(2)}` : " · Sinergia: 2+ roles distintos"}${guardText}${eliteText}`
+        : eliteText;
 
       content.innerHTML = `
         <div class="text-xs uppercase tracking-wider text-amber-300/80">Zona seleccionada · Nivel ${room.level}</div>
@@ -2321,16 +2364,31 @@
           </button>
         </div>
         <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="px-2.5 py-1 rounded-lg text-xs font-bold rarity-${escapeHtml(b.rareza)}">${escapeHtml(b.rareza)}</span>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold rarity-${escapeHtml(b.rareza)}">${escapeHtml(b.rareza)}</span>
+              ${isEliteBunny(b) ? '<span class="px-2 py-1 rounded-lg text-[10px] font-semibold bg-cyan-500/20 border border-cyan-300/50 text-cyan-200">Élite Lunar</span>' : ''}
+            </div>
             <span class="text-xs px-2.5 py-1 rounded-lg bg-black/40 border border-white/15">${escapeHtml(b.rol)}</span>
           </div>
-          <div class="grid grid-cols-2 gap-2 text-xs">
-            <div class="bg-black/35 border border-white/10 rounded-xl p-3">Encanto<br><strong class="text-base text-amber-300">${b.encanto}</strong></div>
-            <div class="bg-black/35 border border-white/10 rounded-xl p-3">Servicio<br><strong class="text-base text-cyan-300">${b.servicio}</strong></div>
-            <div class="bg-black/35 border border-white/10 rounded-xl p-3">Energía Máx<br><strong class="text-base">${b.energiaMax}</strong></div>
-            <div class="bg-black/35 border border-white/10 rounded-xl p-3">Salario<br><strong class="text-base text-rose-300">${b.salario} Oro</strong></div>
-          </div>
+          ${(() => {
+            const effStats = h ? getEffectiveBunnyStats(b.id) : { encanto: b.encanto, servicio: b.servicio };
+            const best = getBestRoomEstimate(b, effStats);
+            const encExtra = h && effStats.encanto !== b.encanto ? ` <span class="text-[10px] font-normal opacity-60">(base ${b.encanto})</span>` : "";
+            const serExtra = h && effStats.servicio !== b.servicio ? ` <span class="text-[10px] font-normal opacity-60">(base ${b.servicio})</span>` : "";
+            return `
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="bg-black/35 border border-white/10 rounded-xl p-3">Encanto<br><strong class="text-base text-amber-300">${effStats.encanto}${encExtra}</strong></div>
+                <div class="bg-black/35 border border-white/10 rounded-xl p-3">Servicio<br><strong class="text-base text-cyan-300">${effStats.servicio}${serExtra}</strong></div>
+                <div class="bg-black/35 border border-white/10 rounded-xl p-3">Energía Máx<br><strong class="text-base">${b.energiaMax}</strong></div>
+                <div class="bg-black/35 border border-white/10 rounded-xl p-3">Salario<br><strong class="text-base text-rose-300">${formatNumber(b.salario)} Oro</strong></div>
+              </div>
+              <div class="bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-3 py-2 text-[11px] flex items-center justify-between text-emerald-200">
+                <span>Mejor sala: <strong>${escapeHtml(best.roomName)}</strong></span>
+                <span class="tabular-nums">+${best.gps.toFixed(1)} Oro/s base</span>
+              </div>
+            `;
+          })()}
           ${h
             ? `
               <div class="bg-black/35 border border-pink-400/30 rounded-xl p-3 space-y-2.5">
@@ -2339,11 +2397,11 @@
                   <button data-aff-action="talk" class="aff-action-btn py-2 px-2 rounded-lg text-[11px] font-semibold border transition ${!talkedTonight ? 'bg-pink-500/20 border-pink-400/50 text-pink-200 hover:bg-pink-500/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">
                     ${talkedTonight ? 'Charlado' : 'Charlar (+8♥)'}
                   </button>
-                  <button data-aff-action="flowers" class="aff-action-btn py-2 px-2 rounded-lg text-[11px] font-semibold border transition ${state.gold >= AFFINITY_ACTIONS.flowers.goldCost ? 'bg-fuchsia-500/20 border-fuchsia-400/50 text-fuchsia-200 hover:bg-fuchsia-500/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">
-                    Flores (180)
+                  <button data-aff-action="flowers" class="aff-action-btn py-2 px-1.5 rounded-lg text-[10px] font-semibold border transition ${state.gold >= AFFINITY_ACTIONS.flowers.goldCost ? 'bg-fuchsia-500/20 border-fuchsia-400/50 text-fuchsia-200 hover:bg-fuchsia-500/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">
+                    Flores (+${Math.max(AFFINITY_ACTIONS.flowers.energyGain, Math.round(b.energiaMax * AFFINITY_ACTIONS.flowers.energyPct))} EN · ${AFFINITY_ACTIONS.flowers.goldCost})
                   </button>
-                  <button data-aff-action="elixir" class="aff-action-btn py-2 px-2 rounded-lg text-[11px] font-semibold border transition ${state.gold >= AFFINITY_ACTIONS.elixir.goldCost ? 'bg-amber-400/20 border-amber-300/55 text-amber-200 hover:bg-amber-400/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">
-                    Elixir (400)
+                  <button data-aff-action="elixir" class="aff-action-btn py-2 px-1.5 rounded-lg text-[10px] font-semibold border transition ${state.gold >= AFFINITY_ACTIONS.elixir.goldCost ? 'bg-amber-400/20 border-amber-300/55 text-amber-200 hover:bg-amber-400/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">
+                    Elixir (+${Math.max(AFFINITY_ACTIONS.elixir.energyGain, Math.round(b.energiaMax * AFFINITY_ACTIONS.elixir.energyPct))} EN · ${AFFINITY_ACTIONS.elixir.goldCost})
                   </button>
                 </div>
               </div>
@@ -2353,7 +2411,7 @@
                   <div class="font-bold text-amber-300">${"★".repeat(getBunnyRank(b.id))} (Nv. ${getBunnyRank(b.id)}/5)</div>
                 </div>
                 ${getBunnyRank(b.id) < 5
-                  ? `<button id="detail-promote-btn" class="px-3 py-1.5 rounded-lg font-semibold border transition ${canPromoteBunny(b.id) ? 'bg-amber-400/20 border-amber-300/60 text-amber-200 hover:bg-amber-400/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">Ascender (${getBunnyPromoteCost(b.id).gold} Oro · ${getBunnyPromoteCost(b.id).rep} Rep)</button>`
+                  ? `<button id="detail-promote-btn" class="px-3 py-1.5 rounded-lg font-semibold border transition ${canPromoteBunny(b.id) ? 'bg-amber-400/20 border-amber-300/60 text-amber-200 hover:bg-amber-400/30' : 'bg-white/5 border-white/10 opacity-45 cursor-not-allowed'}">Ascender (${formatNumber(getBunnyPromoteCost(b.id).gold)} Oro · ${getBunnyPromoteCost(b.id).rep} Rep)</button>`
                   : `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-semibold">Rango Máximo</span>`
                 }
               </div>
@@ -2420,10 +2478,13 @@
     }
 
     function getBunnyPromoteCost(bunnyId) {
+      const b = getBunnyById(bunnyId);
       const rank = getBunnyRank(bunnyId);
+      const rarityMult = b?.rareza === "SSR" ? 1.8 : b?.rareza === "SR" ? 1.35 : 1;
+      const tierMult = isEliteBunny(b) ? 2.5 : 1;
       return {
-        gold: Math.round(350 * Math.pow(1.6, rank - 1)),
-        rep: 6 + (rank - 1) * 6
+        gold: Math.round(350 * Math.pow(1.6, rank - 1) * rarityMult * tierMult),
+        rep: Math.round((6 + (rank - 1) * 6) * (isEliteBunny(b) ? 1.5 : 1))
       };
     }
 
@@ -2439,7 +2500,7 @@
       if (!b) return { encanto: 0, servicio: 0, rank: 1 };
       const rank = getBunnyRank(bunnyId);
       const affLv = getAffinityLevel(getBunnyAffinity(bunnyId));
-      const mult = 1 + (rank - 1) * 0.14 + (affLv - 1) * 0.04;
+      const mult = 1 + (rank - 1) * 0.14 + (affLv - 1) * 0.05;
       return {
         encanto: Math.round(b.encanto * mult),
         servicio: Math.round(b.servicio * mult),
@@ -2475,7 +2536,11 @@
 
     function renderRoster() {
       const grid = document.getElementById("roster-grid");
-      document.getElementById("salary-summary").textContent = `Nómina por noche: ${formatNumber(calculateTotalSalary())} Oro`;
+      const salaryTotal = calculateTotalSalary();
+      const grossEst = Math.round(calculateTotalGoldPerSec() * NIGHT_DURATION_SECONDS);
+      const netEst = grossEst - salaryTotal;
+      document.getElementById("salary-summary").textContent =
+        `Nómina: ${formatNumber(salaryTotal)} · Bruto máx./noche: ${formatNumber(grossEst)} · Balance est.: ${netEst >= 0 ? "+" : ""}${formatNumber(netEst)}`;
 
       const statusFilter = document.getElementById("roster-filter-status")?.value || "ALL";
       const sortMode = document.getElementById("roster-sort")?.value || "energy_desc";
@@ -2483,9 +2548,10 @@
       let ids = Object.keys(state.hired).map(Number).filter(id => {
         const h = state.hired[id];
         const room = getBunnyRoom(id);
-        if (statusFilter === "ACTIVE") return Boolean(room && room !== "aposentos_luna" && !h.tired);
+        const isRestingRoom = room === "aposentos_luna" || room === "jardin_cristal";
+        if (statusFilter === "ACTIVE") return Boolean(room && !isRestingRoom && !h.tired);
         if (statusFilter === "TIRED") return h.tired;
-        if (statusFilter === "RESTING") return room === "aposentos_luna";
+        if (statusFilter === "RESTING") return isRestingRoom;
         if (statusFilter === "UNASSIGNED") return !room;
         return true;
       });
@@ -2560,15 +2626,24 @@
         const out = calculateRoomOutput(def.id);
         const cost = getRoomUpgradeCost(def.id);
         const canAfford = state.gold >= cost;
-        const synergyBadge = def.tipo === "trabajo" && out.synergyMult > 1
-          ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">Sinergia x${out.synergyMult.toFixed(2)}</span>`
-          : "";
+        const elitePct = Math.round(((out.eliteMult || 1) - 1) * 100);
+        const synergyBadge = [
+          def.tipo === "trabajo" && out.synergyMult > 1
+            ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 text-emerald-300">Sinergia x${out.synergyMult.toFixed(2)}</span>`
+            : "",
+          def.tipo === "trabajo" && out.hasGuard
+            ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/40 text-sky-200">Guardia -20% EN</span>`
+            : "",
+          elitePct > 0
+            ? `<span class="text-[10px] px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-300/40 text-cyan-200">Élite +${elitePct}%</span>`
+            : ""
+        ].filter(Boolean).join("");
         return `
           <article class="glass-panel rounded-2xl p-5 flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <h3 class="font-serif-luxury text-lg text-amber-300">${escapeHtml(def.nombre)}</h3>
-                <div class="flex items-center gap-1.5">
+                <div class="flex flex-wrap items-center justify-end gap-1.5">
                   ${synergyBadge}
                   <span class="text-xs px-2.5 py-1 rounded-lg bg-black/40 border border-white/15">Nv. ${room.level}</span>
                 </div>
@@ -2623,7 +2698,7 @@
           <div class="bg-black/35 border ${isClaimed ? 'border-emerald-400/35' : unlocked ? 'border-amber-300/50' : 'border-white/10'} rounded-xl p-3.5 flex items-center justify-between gap-3">
             <div class="space-y-0.5 min-w-0">
               <div class="text-sm font-semibold text-amber-200 truncate">${escapeHtml(m.titulo)}</div>
-              <div class="text-xs opacity-75">${escapeHtml(m.desc)}</div>
+              <div class="text-xs opacity-75">${escapeHtml(m.desc)}${m.progress ? ` <span class="text-amber-300/90 tabular-nums">(${m.progress(state)[0]}/${m.progress(state)[1]})</span>` : ""}</div>
               <div class="text-[11px] text-cyan-300">+${formatNumber(m.rewardGold)} Oro · +${m.rewardRep} Rep</div>
             </div>
             ${isClaimed
@@ -2648,14 +2723,17 @@
       const offer = getNightlyOfferBunny();
       const offerBanner = document.getElementById("grimoire-offer-banner");
       const collab21Active = Boolean(state.hired[21] && state.hired[22]);
+      const eliteCount = getEliteHiredCount();
+      const eliteBonusPct = Math.round((getElitePrestigeMultiplier() - 1) * 100);
       if (offerBanner) {
+        const eliteText = ` · ★ Élite Lunar: ${eliteCount}/14 (+${eliteBonusPct}% Oro/s)`;
         const collabText = collab21Active
-          ? " · ♥ Bono Mesa 21 activo (+15% VIP)"
-          : " · Collab 21: contrata a Shiro y Akane para +15% VIP";
+          ? " · ♥ Mesa 21 (+15% VIP)"
+          : " · Collab 21: Shiro + Akane (+15% VIP)";
         if (offer && !state.hired[offer.id]) {
-          offerBanner.textContent = `★ Oferta de la Noche ${state.night}: ${offer.nombre} (${offer.rareza}) con 20% dto. — ${formatNumber(getBunnyContractCost(offer))} Oro (antes ${formatNumber(offer.costoContrato)})${collabText}`;
+          offerBanner.textContent = `★ Oferta de la Noche ${state.night}: ${offer.nombre} (${offer.rareza}) con 20% dto. — ${formatNumber(getBunnyContractCost(offer))} Oro (antes ${formatNumber(offer.costoContrato)})${collabText}${eliteText}`;
         } else {
-          offerBanner.textContent = `★ Oferta de la Noche ${state.night}: ya reclamada o sin descuento activo.${collabText}`;
+          offerBanner.textContent = `★ Oferta de la Noche ${state.night}: ya reclamada o sin descuento activo.${collabText}${eliteText}`;
         }
       }
 
@@ -2679,6 +2757,8 @@
         const cost = getBunnyContractCost(b);
         const isOffer = !hired && offer && offer.id === b.id;
         const canAfford = state.gold >= cost;
+        const best = getBestRoomEstimate(b);
+        const eliteTag = isEliteBunny(b) ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-300/50 text-[10px] text-cyan-200">Élite</span>' : "";
         return `
           <article class="group glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3">
             <div class="space-y-2.5">
@@ -2687,7 +2767,7 @@
               </button>
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <h3 class="font-semibold text-base truncate">${escapeHtml(b.nombre)} ${isOffer ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-300/50 text-[10px] text-amber-200">-20%</span>' : ''}</h3>
+                  <h3 class="font-semibold text-base truncate">${escapeHtml(b.nombre)} ${eliteTag}${isOffer ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-300/50 text-[10px] text-amber-200">-20%</span>' : ''}</h3>
                   <p class="text-[11px] opacity-75 truncate">${escapeHtml(b.titulo)}</p>
                 </div>
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold rarity-${escapeHtml(b.rareza)} shrink-0">${escapeHtml(b.rareza)}</span>
@@ -2699,7 +2779,11 @@
               </div>
               <div class="text-[11px] opacity-75 flex justify-between">
                 <span>Energía: ${b.energiaMax}</span>
-                <span>Salario: ${b.salario} Oro</span>
+                <span>Salario: ${formatNumber(b.salario)} Oro</span>
+              </div>
+              <div class="text-[11px] text-emerald-300/90 flex justify-between">
+                <span>Mejor sala: ${escapeHtml(best.roomName)}</span>
+                <span class="tabular-nums">+${best.gps.toFixed(1)} Oro/s base</span>
               </div>
             </div>
             ${hired
@@ -2791,24 +2875,24 @@
       }
     }
 
-    function rollNightEvent(finishedNight) {
+    function rollNightEvent(finishedNight, earned = 0) {
       if (finishedNight < 2 || Math.random() > 0.45) return null;
       const events = [
         {
           label: "Noche de Gala Lunar",
-          gold: 180 + finishedNight * 35,
+          gold: Math.round(180 + finishedNight * 45 + earned * 0.22),
           rep: 4,
           text: "La nobleza dejó propinas extraordinarias."
         },
         {
           label: "Cata de Elixires",
-          gold: 140 + finishedNight * 25,
+          gold: Math.round(140 + finishedNight * 30 + earned * 0.15),
           rep: 2,
           text: "La Cava Real atrajo visitantes curiosos."
         },
         {
           label: "Serenata de Medianoche",
-          gold: 90 + finishedNight * 20,
+          gold: Math.round(90 + finishedNight * 25 + earned * 0.10),
           rep: 6,
           text: "El espectáculo elevó la fama del castillo."
         }
@@ -2839,19 +2923,20 @@
       addLog(`Fin de Noche ${finishedNight}. Ganancia: +${formatNumber(earned)} Oro. Salarios: -${formatNumber(salary)} Oro.`, "salary");
       soundEngine.nightBell();
 
-      state.night += 1;
-      state.nightElapsed = 0;
-      state.nightEarnings = 0;
-      saveState();
-      showToast(`Noche ${state.night} iniciada.`, "gold");
-      renderAll();
-
-      const nightEvent = rollNightEvent(finishedNight);
+      const nightEvent = rollNightEvent(finishedNight, earned);
       if (nightEvent) {
         state.gold += nightEvent.gold;
         state.reputation += nightEvent.rep;
         addLog(`Evento (${nightEvent.label}): +${formatNumber(nightEvent.gold)} Oro, +${nightEvent.rep} Rep. ${nightEvent.text}`, "gold");
       }
+
+      state.night += 1;
+      state.nightElapsed = 0;
+      state.nightEarnings = 0;
+      getNightlyOfferBunny();
+      saveState();
+      showToast(`Noche ${state.night} iniciada.`, "gold");
+      renderAll();
 
       const summary = {
         night: finishedNight,
@@ -2894,13 +2979,14 @@
             state.reputation += out.repPerSec * simDt;
 
             if (floatGoldTimer >= 2.2 && out.goldPerSec > 0.1) {
-              spawnFloatingText(def.x + def.width * 0.5, -45, `+${(out.goldPerSec * 2.2).toFixed(0)} Oro`, "#fde68a", 12);
+              spawnFloatingText(def.x + def.width * 0.5, -45, `+${formatNumber(Math.round(out.goldPerSec * 2.2))} Oro`, "#fde68a", 12);
             }
 
             room.assigned.forEach(id => {
               const h = state.hired[id];
               if (!h || h.tired) return;
-              h.energy = Math.max(0, h.energy - 2.0 * simDt);
+              const drainMult = out.hasGuard ? 0.8 : 1;
+              h.energy = Math.max(0, h.energy - 2.0 * drainMult * simDt);
               if (h.energy === 0) {
                 h.tired = true;
                 addLog(`${getBunnyById(id).nombre} está agotada en ${def.nombre}.`, "warn");
