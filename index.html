@@ -1,7 +1,3 @@
-
-
-Index
- · HTML
 <!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
@@ -11,7 +7,7 @@ Index
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-obsidian: #07050c;
@@ -23,7 +19,7 @@ Index
       --magenta: #d946ef;
       --cyan: #22d3ee;
     }
- 
+
     html.light {
       --bg-obsidian: #f4efe8;
       --bg-panel: #fffdf9;
@@ -31,9 +27,9 @@ Index
       --text-muted: rgba(49, 34, 71, 0.78);
       --border-soft: rgba(49, 34, 71, 0.14);
     }
- 
+
     * { box-sizing: border-box; }
- 
+
     body {
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-obsidian);
@@ -42,38 +38,54 @@ Index
       overflow-x: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
- 
+
     html.dark body {
       background-image:
         radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.14), transparent 38%),
         radial-gradient(circle at 85% 15%, rgba(229, 193, 88, 0.10), transparent 35%),
         radial-gradient(circle at 50% 90%, rgba(34, 211, 238, 0.08), transparent 45%);
     }
- 
+
     html.light body {
       background-image:
         radial-gradient(circle at 15% 10%, rgba(217, 70, 239, 0.08), transparent 40%),
         radial-gradient(circle at 85% 15%, rgba(229, 193, 88, 0.18), transparent 42%);
     }
- 
-    .font-serif-luxury { font-family: 'Cinzel', serif; }
- 
+
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', Garamond, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size-adjust: 0.46;
+    }
+
+    .logo-lunar {
+      color: #fbf4f6;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .logo-moon { color: #ffffff; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55)); }
+    /* En tema claro el blanco no se vería */
+    html.light .logo-lunar { color: #1d1629; }
+    html.light .logo-moon { color: #8b7fb0; }
+
     .glass-panel {
       background: linear-gradient(160deg, rgba(22, 16, 36, 0.94), rgba(11, 8, 20, 0.97));
       border: 1px solid var(--border-soft);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
     }
- 
+
     html.light .glass-panel {
       background: linear-gradient(160deg, rgba(255, 253, 249, 0.96), rgba(244, 238, 229, 0.98));
       box-shadow: 0 12px 28px rgba(49, 34, 71, 0.10);
     }
- 
+
     .gold-border {
       border: 1px solid rgba(229, 193, 88, 0.38);
       box-shadow: 0 0 22px rgba(229, 193, 88, 0.08);
     }
- 
+
     .tab-btn { transition: all 0.18s ease; }
     .tab-btn { position: relative; }
     .tab-btn.has-dot::after {
@@ -93,11 +105,11 @@ Index
       color: #fde68a;
       box-shadow: 0 0 16px rgba(229, 193, 88, 0.15);
     }
- 
+
     html.light .tab-btn.active {
       color: #6b4400;
     }
- 
+
     /* Botón en forma de libro gótico (Grimorio) */
     .book-btn {
       position: relative;
@@ -117,7 +129,7 @@ Index
       transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
       cursor: pointer;
     }
- 
+
     .book-btn::before {
       content: "";
       position: absolute;
@@ -135,7 +147,7 @@ Index
       );
       box-shadow: 2px 0 6px rgba(0, 0, 0, 0.45);
     }
- 
+
     .book-btn::after {
       content: "";
       position: absolute;
@@ -148,7 +160,7 @@ Index
       border-bottom-right-radius: 3px;
       box-shadow: 0 2px 6px rgba(217, 70, 239, 0.45);
     }
- 
+
     .book-btn:hover {
       transform: translateY(-2px) rotate(-0.8deg);
       filter: brightness(1.09);
@@ -157,7 +169,7 @@ Index
         0 8px 0 #120714,
         0 16px 28px rgba(217, 70, 239, 0.24);
     }
- 
+
     .book-btn:active {
       transform: translateY(3px);
       box-shadow:
@@ -165,7 +177,7 @@ Index
         0 2px 0 #120714,
         0 6px 12px rgba(0, 0, 0, 0.5);
     }
- 
+
     .rarity-SSR {
       background: linear-gradient(135deg, rgba(229, 193, 88, 0.24), rgba(217, 70, 239, 0.24));
       border: 1px solid rgba(229, 193, 88, 0.72);
@@ -181,13 +193,13 @@ Index
       border: 1px solid rgba(34, 211, 238, 0.52);
       color: #cffafe;
     }
- 
+
     .love-bar-fill {
       background: linear-gradient(90deg, #ec4899 0%, #d946ef 58%, #fde047 100%);
       box-shadow: 0 0 10px rgba(236, 72, 153, 0.45);
       transition: width 0.25s ease;
     }
- 
+
     .castle-canvas {
       display: block;
       width: 100%;
@@ -196,7 +208,7 @@ Index
       touch-action: pan-y;
     }
     .castle-canvas.dragging { cursor: grabbing; }
- 
+
     .coin-2d-box {
       width: 44px;
       height: 44px;
@@ -209,18 +221,18 @@ Index
       box-shadow: 0 0 12px rgba(229, 193, 88, 0.2);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
     }
- 
+
     .coin-2d-box.burst {
       transform: scale(1.12);
       box-shadow: 0 0 20px rgba(253, 224, 71, 0.55);
     }
- 
+
     .coin-2d-box canvas {
       width: 100%;
       height: 100%;
       display: block;
     }
- 
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: rgba(11, 7, 20, 0.4); }
     ::-webkit-scrollbar-thumb { background: #3b2d59; border-radius: 999px; }
@@ -229,29 +241,27 @@ Index
 </head>
 <body class="antialiased selection:bg-fuchsia-500/30 selection:text-amber-200">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-4">
- 
+
     <!-- Barra Superior -->
     <header class="glass-panel gold-border rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="flex items-start sm:items-center gap-3">
-          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/20 via-fuchsia-500/20 to-cyan-400/20 border border-amber-300/40 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 24 24" class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.6">
-              <path d="M9 3c-1.5 2-2 5-1.5 7.5M15 3c1.5 2 2 5 1.5 7.5" stroke-linecap="round"/>
-              <path d="M12 10c-3.5 0-6 2.5-6 6s2.5 5 6 5 6-1.5 6-5-2.5-6-6-6z"/>
-              <circle cx="9.8" cy="15.2" r="0.8" fill="currentColor"/>
-              <circle cx="14.2" cy="15.2" r="0.8" fill="currentColor"/>
-            </svg>
-          </div>
           <div>
-            <h1 class="font-serif-luxury text-xl sm:text-2xl font-bold tracking-wide text-amber-300">
-              Castillo Lunar
-            </h1>
-            <p id="roster-goal-label" class="text-xs sm:text-sm opacity-80">
+            <div style="display:flex;align-items:center;gap:10px;width:max-content;padding-right:8px">
+            <svg class="logo-moon" viewBox="0 0 24 24" width="26" height="26" style="flex-shrink:0" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A9 9 0 1 1 9.4 3.5a7.2 7.2 0 0 0 11.1 11.1z"/></svg>
+            <h1 class="logo-lunar font-serif-luxury text-3xl sm:text-4xl">Castillo Lunar</h1>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-2 text-xs">
+              <canvas id="castle-rank-gem" width="112" height="112" style="width:56px;height:56px" aria-hidden="true"></canvas>
+              <span id="castle-rank" class="px-2.5 py-0.5 rounded-lg border font-semibold bg-black/40"></span>
+              <span id="castle-rank-next" class="opacity-75 tabular-nums"></span>
+            </div>
+            <p id="roster-goal-label" class="mt-1.5 text-xs sm:text-sm opacity-80">
               Integrantes: 2 / 100 (38 disponibles)
             </p>
           </div>
         </div>
- 
+
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full lg:w-auto">
           <div class="bg-black/35 dark:bg-black/45 border border-amber-400/30 rounded-xl px-3 py-2 flex items-center gap-2.5">
             <div id="gold-coin-mount" class="coin-2d-box" aria-hidden="true"></div>
@@ -260,7 +270,7 @@ Index
               <div id="stat-gold" class="text-base sm:text-lg font-bold text-amber-300 tabular-nums truncate">800</div>
             </div>
           </div>
- 
+
           <div class="bg-black/35 dark:bg-black/45 border border-fuchsia-400/25 rounded-xl px-3 py-2">
             <div class="text-[10px] uppercase tracking-wider text-fuchsia-300/80">Reputación</div>
             <div id="stat-rep" class="text-base sm:text-lg font-bold text-fuchsia-300 tabular-nums">10</div>
@@ -275,7 +285,7 @@ Index
           </div>
         </div>
       </div>
- 
+
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-white/10">
         <div class="flex-1 space-y-1.5">
           <div class="flex items-center justify-between text-xs opacity-85">
@@ -286,7 +296,7 @@ Index
             <div id="night-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-fuchsia-500 to-amber-300 transition-all duration-150" style="width:0%;"></div>
           </div>
         </div>
- 
+
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl bg-black/40 p-1 border border-white/10">
             <button data-speed="0" class="speed-btn px-3 py-1.5 text-xs font-medium rounded-lg opacity-80 hover:opacity-100">Pausa</button>
@@ -314,7 +324,7 @@ Index
         </div>
       </div>
     </header>
- 
+
     <!-- Navegación + Botón Grimorio -->
     <nav class="flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex flex-wrap gap-2">
@@ -334,7 +344,7 @@ Index
           Registro
         </button>
       </div>
- 
+
       <button id="btn-open-grimoire" class="book-btn text-xs sm:text-sm font-serif-luxury font-bold tracking-wide" aria-label="Abrir Grimorio de Reclutamiento">
         <svg viewBox="0 0 24 24" class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8">
           <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -347,7 +357,7 @@ Index
         </span>
       </button>
     </nav>
- 
+
     <!-- TAB 1: CASTILLO 2.5D -->
     <main id="tab-castillo" class="tab-panel space-y-4">
       <div class="glass-panel gold-border rounded-2xl overflow-hidden">
@@ -365,13 +375,13 @@ Index
             Arrastra el corredor o haz clic en una integrante para inspeccionar
           </div>
         </div>
- 
+
         <div id="floor-map" class="px-3 py-2 space-y-1 border-b border-white/10 bg-black/30"></div>
         <div id="canvas-wrap" class="relative w-full h-[380px] sm:h-[440px] lg:h-[480px] bg-[#07050d]">
           <canvas id="castle-canvas" class="castle-canvas"></canvas>
         </div>
       </div>
- 
+
       <div id="inspector-bar" class="glass-panel rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div id="inspector-content" class="space-y-1 flex-1 min-w-0">
           <div class="text-xs uppercase tracking-wider text-amber-300/80">Inspector del Castillo</div>
@@ -380,7 +390,7 @@ Index
         <div id="inspector-actions" class="flex flex-wrap items-center gap-2 shrink-0"></div>
       </div>
     </main>
- 
+
     <!-- TAB 2: PLANTILLA -->
     <section id="tab-plantilla" class="tab-panel hidden space-y-4">
       <div class="glass-panel rounded-2xl p-4 space-y-3">
@@ -426,7 +436,7 @@ Index
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="roster-grid"></div>
     </section>
- 
+
     <!-- TAB 3: MEJORAS -->
     <section id="tab-mejoras" class="tab-panel hidden space-y-4">
       <div class="glass-panel rounded-2xl p-4">
@@ -434,6 +444,10 @@ Index
         <p class="text-xs opacity-75">Amplía la capacidad, producción y recuperación de las alas del castillo.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="upgrades-grid"></div>
+      <div class="glass-panel rounded-2xl p-4 space-y-3">
+        <h3 class="font-serif-luxury text-base text-amber-300">Rangos del Castillo</h3>
+        <div id="rank-showcase" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
+      </div>
       <div class="glass-panel gold-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="font-serif-luxury text-base text-amber-300">Nuevo Eclipse</h3>
@@ -449,11 +463,11 @@ Index
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="milestones-grid"></div>
       </div>
     </section>
- 
+
     <section id="tab-expediciones" class="tab-panel hidden space-y-4">
       <div id="expeditions-content" class="space-y-4"></div>
     </section>
- 
+
     <!-- TAB 4: REGISTRO -->
     <section id="tab-registro" class="tab-panel hidden space-y-4">
       <div class="glass-panel rounded-2xl p-4 flex items-center justify-between">
@@ -469,7 +483,7 @@ Index
       <div class="glass-panel rounded-2xl p-4 max-h-[460px] overflow-y-auto space-y-2" id="log-container"></div>
     </section>
   </div>
- 
+
   <!-- Grimorio de Reclutamiento -->
   <div id="grimoire-drawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="grimoire-title">
     <div class="glass-panel gold-border rounded-t-2xl sm:rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
@@ -506,7 +520,7 @@ Index
       <div class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="recruitment-grid"></div>
     </div>
   </div>
- 
+
   <!-- Modal Ficha Completa de Chica Conejo -->
   <div id="bunny-detail-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="bunny-detail-title">
     <div class="glass-panel gold-border rounded-2xl w-full max-w-2xl overflow-hidden">
@@ -522,7 +536,7 @@ Index
       <div id="bunny-detail-body" class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-5 items-center"></div>
     </div>
   </div>
- 
+
   <!-- Modal Resumen de Fin de Noche -->
   <div id="night-summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="night-summary-title">
     <div class="glass-panel gold-border rounded-2xl max-w-md w-full p-6 space-y-4">
@@ -538,7 +552,7 @@ Index
       </div>
     </div>
   </div>
- 
+
   <!-- Mientras no estabas -->
   <div id="away-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
     <div class="glass-panel gold-border rounded-2xl max-w-md w-full p-6 space-y-4 text-purple-100" style="background:#140d24">
@@ -549,7 +563,7 @@ Index
       </div>
     </div>
   </div>
- 
+
   <div id="scene-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true">
     <div class="gold-border rounded-2xl max-w-md w-full p-6 space-y-4 text-purple-100" style="background:#140d24">
       <h3 id="scene-title" class="font-serif-luxury text-lg text-amber-300"></h3>
@@ -559,7 +573,7 @@ Index
       </div>
     </div>
   </div>
- 
+
   <div id="guide-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true">
     <div class="gold-border rounded-2xl max-w-md w-full p-6 space-y-4 text-purple-100" style="background:#140d24">
       <div class="flex justify-between items-center">
@@ -573,10 +587,10 @@ Index
       </div>
     </div>
   </div>
- 
+
   <!-- Toast -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
- 
+
   <!-- Modal Reinicio -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="reset-title">
     <div class="glass-panel gold-border rounded-2xl max-w-sm w-full p-6 space-y-4">
@@ -594,14 +608,14 @@ Index
       </div>
     </div>
   </div>
- 
+
   <script>
     const TARGET_TOTAL_BUNNIES = 100;
     const SAVE_KEY = "castillo_lunar_save_v3";
     const THEME_KEY = "castillo_lunar_theme_v1";
     const AUDIO_KEY = "castillo_lunar_audio_v1";
     const NIGHT_DURATION_SECONDS = 45;
- 
+
     // Catálogo de integrantes (38 personajes)
     const BUNNY_ROSTER = [
       { id: 1, nombre: "Selene", titulo: "Anfitriona de la Luna", rareza: "R", rol: "Anfitriona", encanto: 28, servicio: 24, energiaMax: 100, costoContrato: 0, salario: 45, imagen: "./imagenes/bunny1.png", earColor: "#e2e8f0", dressColor: "#1e3a8a", accentColor: "#38bdf8" },
@@ -643,23 +657,23 @@ Index
       { id: 37, nombre: "Vanya", titulo: "Vampira de Escarcha", rareza: "SR", rol: "Bailarina", tier: "elite", encanto: 94, servicio: 78, energiaMax: 138, costoContrato: 70500, salario: 325, imagen: "./imagenes/bunny36.png", earColor: "#18181b", dressColor: "#09090b", accentColor: "#f43f5e" },
       { id: 38, nombre: "Luneth", titulo: "Soberana del Claro Lunar", rareza: "SSR", rol: "Anfitriona", tier: "elite", encanto: 200, servicio: 104, energiaMax: 300, costoContrato: 900000, salario: 460, imagen: "./imagenes/luneth.png", earColor: "#f8fafc", dressColor: "#e2e8f0", accentColor: "#c084fc" }
     ];
- 
+
     function isEliteBunny(b) {
       return Boolean(b && b.tier === "elite");
     }
- 
+
     function countEliteInState(s) {
       return Object.keys((s && s.hired) || {}).filter(id => isEliteBunny(getBunnyById(id))).length;
     }
- 
+
     function getEliteHiredCount() {
       return countEliteInState(state);
     }
- 
+
     function getElitePrestigeMultiplier() {
       return 1 + Math.min(getEliteHiredCount(), 14) * 0.03;
     }
- 
+
     function getBestRoomEstimate(b, statsOverride = null) {
       const enc = statsOverride ? statsOverride.encanto : b.encanto;
       const ser = statsOverride ? statsOverride.servicio : b.servicio;
@@ -669,7 +683,7 @@ Index
       }));
       return opts.reduce((best, cur) => (cur.gps > best.gps ? cur : best), opts[0]);
     }
- 
+
     // Para agregar una sala basta con añadir un bloque aquí.
     // x es global: cada piso ocupa un tramo continuo (baja 0-1680, torre 1680-4480, sótano 4480-6160).
     const ROOM_DEFINITIONS = [
@@ -679,7 +693,7 @@ Index
         oro: [0.06, 0.24], roles: { Barista: 1.3 }, rep: 0.04, repRol: true, vip: ["Barista", "Anfitriona"] },
       { id: "salon_trono", piso: "baja", nombre: "Salón del Trono", subtitulo: "Recinto VIP de la corte", tipo: "trabajo", x: 1120, width: 560, costoBase: 550, capBase: 1, accent: "#e5c158",
         oro: [0.32, 0.08], roles: { Bailarina: 1.25, Anfitriona: 1.25, Guardia: 1.15 }, rep: 0.09, repRol: true, vip: ["Bailarina", "Anfitriona"], abrir: { oro: 1500, rep: 20 } },
- 
+
       { id: "jardin_cristal", piso: "torre", nombre: "Jardín de Cristal", subtitulo: "Invernadero bioluminiscente · Elixires", tipo: "descanso", x: 1680, width: 560, costoBase: 380, capBase: 2, accent: "#2dd4bf",
         recupera: [4.2, 1.8], abrir: { oro: 2500, rep: 30 } },
       { id: "observatorio_astral", piso: "torre", nombre: "Observatorio Astral", subtitulo: "Cúpula celeste · Reputación y VIP", tipo: "trabajo", x: 2240, width: 560, costoBase: 480, capBase: 2, accent: "#38bdf8",
@@ -690,7 +704,7 @@ Index
         oro: [0.05, 0.05], roles: {}, rep: 0.10, abrir: { oro: 20000, rep: 110 } },
       { id: "torre_vigia", piso: "torre", nombre: "Torre de Vigía", subtitulo: "Con guardia en turno llegan más VIP", tipo: "trabajo", x: 3920, width: 560, costoBase: 800, capBase: 1, accent: "#60a5fa",
         oro: [0.04, 0.14], roles: { Guardia: 1.3 }, rep: 0.08, abrir: { oro: 30000, rep: 140 } },
- 
+
       { id: "aposentos_luna", piso: "sotano", nombre: "Aposentos de la Luna", subtitulo: "Santuario de descanso", tipo: "descanso", x: 4480, width: 560, costoBase: 220, capBase: 3, accent: "#34d399",
         recupera: [5.5, 2.5] },
       { id: "termas_plata", piso: "sotano", nombre: "Termas de Plata", subtitulo: "Descanso muy rápido", tipo: "descanso", x: 5040, width: 560, costoBase: 600, capBase: 2, accent: "#93c5fd",
@@ -698,14 +712,14 @@ Index
       { id: "cocina_alba", piso: "sotano", nombre: "Cocina del Alba", subtitulo: "Todo el castillo se cansa menos", tipo: "trabajo", x: 5600, width: 560, costoBase: 650, capBase: 2, accent: "#fb923c",
         oro: [0.04, 0.10], roles: { Barista: 1.2 }, rep: 0.04, abrir: { oro: 15000, rep: 90 } }
     ];
- 
+
     const FLOORS = [
       { id: "torre", nombre: "Torre" },
       { id: "baja", nombre: "Planta baja" },
       { id: "sotano", nombre: "Sótano" }
     ];
     let currentFloor = "baja";
- 
+
     function floorRange(floor) {
       const rooms = ROOM_DEFINITIONS.filter(r => r.piso === floor);
       return [rooms[0].x, rooms[rooms.length - 1].x + rooms[rooms.length - 1].width];
@@ -736,7 +750,7 @@ Index
     function totalRoomLevels(s) {
       return ROOM_DEFINITIONS.reduce((acc, r) => acc + (s.rooms[r.id]?.unlocked ? s.rooms[r.id].level : 0), 0);
     }
- 
+
     const MILESTONE_DEFINITIONS = [
       { id: "night_3", titulo: "Tres Lunas", desc: "Alcanza la Noche 3.", rewardGold: 450, rewardRep: 8, check: s => s.night >= 3, progress: s => [Math.min(s.night, 3), 3] },
       { id: "roster_5", titulo: "Corte en Expansión", desc: "Recluta al menos 5 integrantes.", rewardGold: 700, rewardRep: 12, check: s => Object.keys(s.hired).length >= 5, progress: s => [Math.min(Object.keys(s.hired).length, 5), 5] },
@@ -749,7 +763,7 @@ Index
       { id: "elite_1", titulo: "Primera Leyenda", desc: "Contrata 1 integrante Élite Lunar (id 25–38).", rewardGold: 20000, rewardRep: 50, check: s => countEliteInState(s) >= 1, progress: s => [Math.min(countEliteInState(s), 1), 1] },
       { id: "elite_5", titulo: "Quinteto Celestial", desc: "Contrata 5 integrantes Élite Lunar.", rewardGold: 45000, rewardRep: 90, check: s => countEliteInState(s) >= 5, progress: s => [Math.min(countEliteInState(s), 5), 5] }
     ];
- 
+
     const AFFINITY_LEVEL_LABELS = [
       "Conocida",
       "Cercana",
@@ -757,20 +771,20 @@ Index
       "Devota",
       "Alma Lunar"
     ];
- 
+
     const AFFINITY_ACTIONS = {
       talk: { id: "talk", label: "Charlar", goldCost: 0, affinityGain: 8, energyGain: 0, energyPct: 0 },
       flowers: { id: "flowers", label: "Flores", goldCost: 180, affinityGain: 16, energyGain: 15, energyPct: 0.15 },
       elixir: { id: "elixir", label: "Elixir", goldCost: 400, affinityGain: 22, energyGain: 35, energyPct: 0.35 }
     };
- 
+
     const AWAY_RATE = 0.25;          // rendimiento (y nómina) con el juego en segundo plano o cerrado
     const SALARY_MULT = 3;
     const HIRE_INFLATION = 0.08;     // cada contratación encarece la siguiente
     const NIGHT_REWARD_CAP = 50;     // las propinas dejan de crecer con la noche a partir de aquí
     const ECLIPSE_BONUS = 0.25;
     const ECLIPSE_MIN_HIRED = 12;
- 
+
     const SKILLS = {
       calma: { nombre: "Calma", desc: p => `Su sala se cansa ${p}% menos`, base: 8 },
       mezcla: { nombre: "Buena mano", desc: p => `Su sala produce ${p}% más Oro`, base: 6 },
@@ -780,7 +794,7 @@ Index
     };
     const SKILL_BY_ID = { 1: "fama", 2: "mezcla", 3: "propina", 4: "calma" };
     const SKILL_ORDER = ["vigor", "calma", "mezcla", "fama", "propina"];
- 
+
     function getSkill(b) {
       const key = SKILL_BY_ID[b.id] || SKILL_ORDER[b.id % SKILL_ORDER.length];
       const skill = SKILLS[key];
@@ -788,7 +802,7 @@ Index
       const pct = Math.round(skill.base * mult);
       return { key, pct, nombre: skill.nombre, texto: skill.desc(pct) };
     }
- 
+
     // Suma de una habilidad entre quienes trabajan despiertas en la sala
     function roomSkill(roomId, key) {
       return state.rooms[roomId].assigned.reduce((acc, id) => {
@@ -797,29 +811,119 @@ Index
         return acc + (h && !h.tired && sk.key === key ? sk.pct / 100 : 0);
       }, 0);
     }
- 
+
     function vigorMult(b) {
       const sk = getSkill(b);
       return sk.key === "vigor" ? 1 + sk.pct / 100 : 1;
     }
- 
+
     const DIALOGUES = {
       Anfitriona: ["Empiezo a reconocer tus pasos.", "Te guardé el mejor lugar del salón.", "Contigo no necesito fingir la sonrisa.", "Esta casa es mi hogar porque estás tú."],
       Barista: ["Ya sé cómo te gusta la copa.", "Probé una receta nueva; tú primero.", "Hay secretos que solo cuento en la barra.", "Mi mejor elixir lleva tu nombre."],
       Bailarina: ["¿Viste mi último giro?", "Ensayé un paso pensando en ti.", "Cuando miras, la música suena distinta.", "El último vals siempre será tuyo."],
       Guardia: ["Todo en orden. Puedes descansar.", "Me alegra hacer la ronda contigo.", "Confío en ti, y eso no es poco.", "Mientras yo esté, nada te pasará."]
     };
- 
+
+    const CASTLE_RANKS = [
+      { nombre: "Bronce", rep: 0, color: "#d08c52" },
+      { nombre: "Plata", rep: 1000, color: "#cbd5e1" },
+      { nombre: "Oro", rep: 5000, color: "#f5c84c" },
+      { nombre: "Platino", rep: 25000, color: "#7dd3c7" },
+      { nombre: "Diamante", rep: 100000, color: "#8ecbff" }
+    ];
+    const RANK_BONUS = 0.03;
+
+    function castleRankIndex() {
+      return CASTLE_RANKS.reduce((best, r, i) => (state.stats.rep >= r.rep ? i : best), 0);
+    }
+    function rankMult() { return 1 + castleRankIndex() * RANK_BONUS; }
+    function globalMult() { return eclipseMult() * rankMult(); }
+
+    // Gema 3D dibujada en canvas: cada rango tiene más caras que el anterior
+    const GEM_SIDES = [4, 5, 6, 8, 10];
+    function drawRankGem(canvas, index, angle) {
+      const c = canvas.getContext("2d");
+      const size = canvas.width, n = GEM_SIDES[index];
+      const tilt = 0.38, light = [-0.5, 0.65, 0.57];
+      const base = CASTLE_RANKS[index].color.match(/\w\w/g).map(x => parseInt(x, 16));
+      const ring = Array.from({ length: n }, (_, i) => {
+        const a = angle + i * Math.PI * 2 / n;
+        return [Math.cos(a) * 0.72, 0.12, Math.sin(a) * 0.72];
+      });
+      const faces = [];
+      ring.forEach((v, i) => {
+        const w = ring[(i + 1) % n];
+        faces.push([[0, 0.82, 0], w, v], [[0, -0.95, 0], v, w]);
+      });
+      const tilted = faces.map(f => f.map(([x, y, z]) => [x, y * Math.cos(tilt) - z * Math.sin(tilt), y * Math.sin(tilt) + z * Math.cos(tilt)]));
+      tilted.sort((a, b) => (a[0][2] + a[1][2] + a[2][2]) - (b[0][2] + b[1][2] + b[2][2]));
+
+      c.clearRect(0, 0, size, size);
+      tilted.forEach(([p0, p1, p2]) => {
+        const u = p1.map((v, k) => v - p0[k]), w = p2.map((v, k) => v - p0[k]);
+        const normal = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+        const len = Math.hypot(...normal) || 1;
+        const lit = Math.max(0, normal.reduce((acc, v, k) => acc + v / len * light[k], 0));
+        const shine = Math.pow(lit, 8) * 150;
+        const rgb = base.map(v => Math.min(255, Math.round(v * (0.35 + lit * 0.75) + shine)));
+        c.beginPath();
+        [p0, p1, p2].forEach(([x, y], k) => c[k ? "lineTo" : "moveTo"](size / 2 + x * size * 0.47, size / 2 - y * size * 0.47));
+        c.closePath();
+        c.fillStyle = `rgb(${rgb})`;
+        c.strokeStyle = "rgba(255,255,255,0.35)";
+        c.lineWidth = 1;
+        c.fill();
+        c.stroke();
+      });
+    }
+
+    function animateRankGems(now) {
+      const angle = now * 0.0011;
+      const main = document.getElementById("castle-rank-gem");
+      drawRankGem(main, castleRankIndex(), angle);
+      if (activeTab === "mejoras") {
+        document.querySelectorAll("[data-rank-gem]").forEach(el => drawRankGem(el, Number(el.dataset.rankGem), angle));
+      }
+    }
+
+    function renderRankShowcase() {
+      const current = castleRankIndex();
+      document.getElementById("rank-showcase").innerHTML = CASTLE_RANKS.map((r, i) => `
+        <div class="rounded-xl border p-3 text-center text-xs bg-black/35 ${i === current ? 'border-amber-300' : 'border-white/10'}">
+          <canvas data-rank-gem="${i}" width="180" height="180" style="width:90px;height:90px;margin:0 auto;${i > current ? 'filter:grayscale(0.8) brightness(0.6)' : ''}" aria-hidden="true"></canvas>
+          <strong style="color:${r.color}">${r.nombre}</strong><br>
+          <span class="opacity-75">${formatNumber(r.rep)} Rep · +${Math.round(i * RANK_BONUS * 100)}% Oro</span>
+        </div>`).join("");
+    }
+
+    function updateCastleRank() {
+      const i = castleRankIndex();
+      const rank = CASTLE_RANKS[i], next = CASTLE_RANKS[i + 1];
+      const badge = document.getElementById("castle-rank");
+      badge.textContent = `Rango ${rank.nombre}${i ? ` · +${Math.round(i * RANK_BONUS * 100)}% Oro` : ""}`;
+      badge.style.color = rank.color;
+      badge.style.borderColor = rank.color;
+      document.getElementById("castle-rank-next").textContent = next
+        ? `${formatNumber(state.stats.rep)} / ${formatNumber(next.rep)} Rep para ${next.nombre}`
+        : "Rango máximo";
+      if (i > state.rankSeen && !catchingUp) {
+        state.rankSeen = i;
+        soundEngine.vip();
+        addLog(`¡El castillo subió a Rango ${rank.nombre}!`, "gold");
+        showToast(`¡Rango ${rank.nombre}! +${Math.round(i * RANK_BONUS * 100)}% de Oro.`, "success");
+      }
+    }
+
     function eclipseMult() { return 1 + (state.eclipses || 0) * ECLIPSE_BONUS; }
     function isAway() { return catchingUp || document.hidden === true; }
     function awayMult() { return isAway() ? AWAY_RATE : 1; }
     let awayReport = null;
- 
+
     const EXPEDITION_HOURS = [1, 4, 8];
     const MAX_EXPEDITIONS = 2;
     let expPick = new Set();
     let expHours = 1;
- 
+
     const TEAMS = [
       { nombre: "Turno de Apertura", ids: [1, 2], bonus: 0.10 },
       { nombre: "Dúo de Vals", ids: [3, 7], bonus: 0.12 },
@@ -828,7 +932,7 @@ Index
       { nombre: "Eclipse Imperial", ids: [9, 10], bonus: 0.20 },
       { nombre: "Mesa 21", ids: [21, 22], bonus: 0.15 }
     ];
- 
+
     // Escribe aquí escenas propias: id: ["escena de Confidente", "escena de Alma Lunar"]
     const SCENES_BY_ID = {
       1: [
@@ -838,7 +942,43 @@ Index
       2: [
         "Mina derrama media botella y se queda helada. Cuando te ríes, ella también. «En la cava anterior me habrían echado», confiesa mientras limpian juntos.",
         "Mina pone frente a ti una copa plateada. «Ya no soy aprendiz. Esta receta es mía.» Espera tu primer sorbo sin respirar. La llamó como al castillo."
-      ]
+      ],
+      3: ["Velvet repasa sus zapatillas gastadas. «Bailé en salones donde nadie miraba. Aquí cuento los ojos que se quedan.»", "Velvet corta una cinta de su vestido y la ata a tu muñeca. «El terciopelo guarda la forma de lo que abraza. Yo también.»"],
+      4: ["Kuro no aparta la vista de la puerta. «Si me siento, me duermo.» Te sientas a vigilar en su lugar y, por primera vez, cierra los ojos.", "Kuro te muestra una muesca en el marco. «Marqué aquí cada noche tranquila. Ya no caben.»"],
+      5: ["Liora sirve una copa vacía y la alza hacia la luna. «Primero se prueba el silencio. Si sabe bien, lo demás también.»", "Liora abre su cuaderno de cosechas. En la última página no hay un vino, sino la fecha en que llegaste."],
+      6: ["Soraia enciende los faroles uno por uno. «Siempre dejo uno apagado, por quien no ha vuelto.» Hoy te pide que lo enciendas tú.", "Soraia camina contigo por el corredor iluminado. «Ya no espero a nadie. Qué extraño es sentirse completa.»"],
+      7: ["Nyxia tararea un vals de tres tiempos. «Me falta el cuarto compás. Lo perdí hace años.» Lo busca mientras la escuchas.", "A medianoche, Nyxia se detiene a mitad del giro. «Ya lo encontré», susurra, y termina el vals por primera vez."],
+      8: ["Vesper pule el respaldo del trono vacío. «Lo protejo aunque nadie lo use. Un lugar respetado siempre espera a alguien.»", "Vesper baja la lanza ante ti. «Juré lealtad a una silla. Ahora prefiero jurarla a una persona.»"],
+      9: ["Nocturne despide a la corte con un gesto y se quita la corona. «Pesa menos cuando nadie finge que no pesa.»", "Nocturne coloca la corona entre los dos. «Gobernar sola fue fácil. Escuchar consejo es lo que me costaba.»"],
+      10: ["Solenne observa la luna cubrirse. «Durante el eclipse nadie ve mis errores. Es cuando ensayo lo nuevo.»", "Solenne baila a plena luz. «Ya no necesito la sombra. Mírame equivocarme si quiero.»"],
+      11: ["Amethyst baraja sus piedras y frunce el ceño. «Sobre todos veo algo. Sobre ti, nada. Qué descanso.»", "Amethyst guarda las piedras. «No quiero saber cómo acaba esto. Quiero vivirlo en orden.»"],
+      12: ["Cacao sale de la cava con la nariz manchada. «Explotó, pero solo un poco.» El aroma a chocolate tarda días en irse.", "Cacao te entrega un frasco tibio. «Receta de mi abuela. La hacía cuando alguien ya era de la casa.»"],
+      13: ["Morana baila donde la luz no llega. «No me escondo. Así veo quién se molesta en buscarme.»", "Morana da un paso hacia la lámpara. «Me encontraste tantas veces que ya no tiene caso irme lejos.»"],
+      14: ["Violetta ordena las invitaciones de la corte. «Sé quién odia a quién. De ti no tengo ningún chisme y eso me preocupa.»", "Violetta rompe una carta sellada. «Me ofrecían un puesto mejor. Mejor no significa mío.»"],
+      15: ["Carmine venda su propio puño sin quejarse. Le quitas la venda torcida y la haces de nuevo. «Nadie me corrige», dice, sorprendida.", "Carmine te enseña a sostener su escudo. «No para que me cuides siempre. Solo cuando yo lo pida.»"],
+      16: ["Moka prepara una mesa junto a la ventana. «La gente cuenta la verdad cuando la silla es cómoda.» Te acerca la mejor.", "Moka saca un álbum de servilletas firmadas. La tuya está en blanco. «Escribe algo que quiera releer.»"],
+      17: ["Cinnabar ajusta un reloj sin manecillas. «Cuando bailo no quiero saber cuánto falta.»", "Cinnabar te regala la llave de cuerda. «El reloj anda mientras alguien se acuerde de él. Acuérdate.»"],
+      18: ["Rosalia esconde terrones de azúcar en los bolsillos. «Para emergencias.» Decide que tu cara de cansancio es una.", "Rosalia deja de sonreír un momento. «No siempre soy dulce.» Espera tu respuesta y respira cuando te quedas."],
+      19: ["Heliodora descorcha una botella antes de tiempo. «Si espero la ocasión perfecta, nunca brindo.»", "Heliodora alza dos copas. «Por nada en especial», dice, y los dos saben que es por todo."],
+      20: ["Zafira hace la última ronda contando estrellas. «Si sale la misma cantidad que ayer, todo está bien.»", "Zafira pierde la cuenta porque estabas hablando. No vuelve a empezar. «Todo está bien», decide."],
+      21: ["Shiro reparte dos cartas boca abajo. «Con veintiuno se gana. Con veintidós se pierde. Saber parar es todo el juego.»", "Shiro te muestra el as de picas que lleva siempre. «Mi carta de salida. Guárdala tú; ya no la necesito.»"],
+      22: ["Akane baraja sin mirar. «Siempre pido una carta más. Shiro dice que un día me pasaré.»", "Akane se planta en diecinueve y sonríe. «Por primera vez no quiero arriesgar lo que tengo.»"],
+      23: ["Rubí salta sobre el escenario antes de que suene la música. «Las chispas no esperan la señal.»", "Rubí te confiesa que se cansa de brillar. Se sienta a tu lado, callada, y tú no le pides nada."],
+      24: ["Glaucia mira su reflejo en un zafiro. «Me dicen serena. Nadie ve cuánto practico para parecerlo.»", "Glaucia deja la piedra en tu mano. «Contigo no tengo que estar en calma. Y por eso lo estoy.»"],
+      25: ["Ivory toca una campanilla y escucha hasta que se apaga. «La mayoría se va antes del final.» Tú sigues ahí.", "Ivory te da la campanilla. «Tócala cuando me necesites. Iré antes de que termine de sonar.»"],
+      26: ["Blanche se quita el guante de plata y revela pintura en los dedos. «No todo en mí es armadura.»", "Blanche te enseña un retrato del castillo. En la puerta pintó dos figuras. «Las guardias también imaginan.»"],
+      27: ["Celestia deja secar lavanda entre las páginas de sus coreografías. «Así recuerdo a qué olía cada noche.»", "Celestia te ofrece una ramita nueva. «Esta noche todavía no termina y ya quiero recordarla.»"],
+      28: ["Lapis mezcla un azul imposible y lo tira. «Casi. El color de casi no lo sirvo.»", "Lapis enciende la copa de cobalto. «Ese es. Salió el día que dejé de intentar impresionarte.»"],
+      29: ["Camelia limpia una copa ya limpia. «Cuando estoy nerviosa, brilla todo el bar.» Hoy brilla mucho.", "Camelia sirve su propia copa y se sienta del otro lado de la barra. «Hoy me atienden a mí.»"],
+      30: ["Raven cuelga boca abajo de una viga. «Desde aquí el castillo se ve más honesto.»", "Raven baja sin hacer la pirueta. «Las sombras no piden que las atrapen. Yo sí, a veces.»"],
+      31: ["Peonia habla con los capullos cerrados. «No los apures. Abren cuando se sienten a salvo.»", "Peonia te pone un pétalo en la palma. «Tardé, ¿verdad? Gracias por no apurarme.»"],
+      32: ["Aurelia cuenta burbujas en silencio. «Las que suben primero duran menos. Yo prefiero tardar.»", "Aurelia brinda contigo al amanecer. «La noche era para la corte. La mañana te la doy a ti.»"],
+      33: ["Scarlet enseña el colmillo cuando alguien levanta la voz. Luego pregunta, bajito, si exageró.", "Scarlet se queda de espaldas a ti, vigilando. «No le doy la espalda a cualquiera.»"],
+      34: ["Elizabeth tuesta avellanas en la chimenea. «La nobleza no sabe hacer esto. Yo tampoco sabía.»", "Elizabeth guarda su sello familiar en un cajón. «Aquí me llaman por mi nombre y me basta.»"],
+      35: ["Esmeralda injerta una vid bajo la cúpula. «Dará fruto en tres años.» Te mira: «¿Piensas estar?»", "Esmeralda te muestra el primer brote. «Lo planté cuando dudaba de todo. Creció igual.»"],
+      36: ["Ondina deja la mano en una fuente. «El agua recuerda voces. La tuya ya la reconoce.»", "Ondina te entrega un zafiro pequeño. «Los de mi pueblo dan uno en la vida. No me preguntes si estoy segura.»"],
+      37: ["Vanya dibuja en la escarcha del cristal. «Se borra al amanecer. Por eso me atrevo.»", "Vanya toma una taza caliente con las dos manos. «No siento el calor. Siento que la preparaste.»"],
+      38: ["Luneth contempla el claro desde el balcón. «Todos piden mi bendición. ¿Qué quieres tú?» Escucha largo rato.", "Luneth se sienta en el suelo a tu lado. «Fui soberana de la luna. Aquí prefiero ser compañía.»"]
     };
     const ROLE_SCENES = {
       Anfitriona: ["Al cerrar, {n} se quita los guantes y se sienta a tu lado. «Todos preguntan cómo estoy, pero nadie espera la respuesta. Tú sí.»", "{n} te entrega la llave del salón. «La corte me conoce como {t}. Contigo basta con mi nombre.»"],
@@ -846,41 +986,41 @@ Index
       Bailarina: ["Sin música ni público, {n} ensaya y falla el último giro. «Que esto quede entre nosotros», dice, y vuelve a intentarlo hasta que sale.", "{n} apaga las lámparas y te tiende la mano. «{t} baila para la corte. Esta pieza no es para la corte.»"],
       Guardia: ["{n} hace la ronda y por primera vez te deja acompañarla. «Camina a mi izquierda. A la derecha llevo la guardia en alto.»", "{n} deja su insignia sobre la mesa. «No me quedo porque sea mi deber. Me quedo porque quiero.»"]
     };
- 
+
     function getScene(b, index) {
       const text = (SCENES_BY_ID[b.id] || ROLE_SCENES[b.rol])[index];
       return text.replace(/\{n\}/g, b.nombre).replace(/\{t\}/g, b.titulo);
     }
- 
+
     function onExpedition(id) {
       return state.expeditions.some(x => x.ids.includes(Number(id)));
     }
- 
+
     function teamActiveIn(team, roomId) {
       return team.ids.every(id => state.rooms[roomId].assigned.includes(id) && !state.hired[id]?.tired);
     }
- 
+
     function teamBonus(roomId) {
       return TEAMS.reduce((acc, t) => acc + (teamActiveIn(t, roomId) ? t.bonus : 0), 0);
     }
- 
+
     function expeditionReward(ids, hours) {
       const power = ids.reduce((acc, id) => {
         const e = getEffectiveBunnyStats(id);
         return acc + e.encanto + e.servicio;
       }, 0);
-      return { gold: Math.round(power * hours * 60 * eclipseMult()), rep: ids.length * hours * 4 };
+      return { gold: Math.round(power * hours * 60 * globalMult()), rep: ids.length * hours * 4 };
     }
- 
+
     function timeLeft(end) {
       const sec = Math.max(0, Math.ceil((end - Date.now()) / 1000));
       if (!sec) return "¡Lista!";
       const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60);
       return h ? `${h} h ${m} min` : m ? `${m} min ${sec % 60} s` : `${sec} s`;
     }
- 
+
     const spriteCache = new Map();
- 
+
     function preloadBunnySprites() {
       BUNNY_ROSTER.forEach(b => {
         if (spriteCache.has(b.id)) return;
@@ -897,7 +1037,7 @@ Index
         spriteCache.set(b.id, entry);
       });
     }
- 
+
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -906,7 +1046,7 @@ Index
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
     }
- 
+
     function getBunnyPortraitHtml(b, sizeClass = "w-12 h-12") {
       const safeName = escapeHtml(b.nombre);
       const safeImg = escapeHtml(b.imagen);
@@ -930,7 +1070,7 @@ Index
         </div>
       `;
     }
- 
+
     function applyTheme(theme) {
       const isLight = theme === "light";
       document.documentElement.classList.toggle("light", isLight);
@@ -939,7 +1079,7 @@ Index
       if (btn) btn.textContent = isLight ? "Tema: Claro" : "Tema: Oscuro";
       try { localStorage.setItem(THEME_KEY, isLight ? "light" : "dark"); } catch {}
     }
- 
+
     function initTheme() {
       let saved = "dark";
       try {
@@ -948,12 +1088,12 @@ Index
       } catch {}
       applyTheme(saved);
     }
- 
+
     // Audio ligero sintético con Web Audio API (sin archivos externos)
     const soundEngine = (() => {
       let ctxAudio = null;
       let enabled = true;
- 
+
       function init() {
         try {
           const raw = localStorage.getItem(AUDIO_KEY);
@@ -961,19 +1101,19 @@ Index
         } catch {}
         syncButton();
       }
- 
+
       function syncButton() {
         const btn = document.getElementById("btn-audio");
         if (btn) btn.textContent = enabled ? "Audio: Sí" : "Audio: No";
       }
- 
+
       function toggle() {
         enabled = !enabled;
         try { localStorage.setItem(AUDIO_KEY, enabled ? "1" : "0"); } catch {}
         syncButton();
         if (enabled) playTone(587.33, 0.09, "triangle", 0.05);
       }
- 
+
       function playTone(freq, duration, type = "sine", gainVal = 0.05, delay = 0) {
         if (!enabled || catchingUp) return;
         try {
@@ -981,24 +1121,24 @@ Index
           if (!AudioCtx) return;
           if (!ctxAudio) ctxAudio = new AudioCtx();
           if (ctxAudio.state === "suspended") ctxAudio.resume();
- 
+
           const now = ctxAudio.currentTime + delay;
           const osc = ctxAudio.createOscillator();
           const gain = ctxAudio.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(freq, now);
- 
+
           gain.gain.setValueAtTime(0.0001, now);
           gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
- 
+
           osc.connect(gain);
           gain.connect(ctxAudio.destination);
           osc.start(now);
           osc.stop(now + duration + 0.02);
         } catch {}
       }
- 
+
       return {
         init,
         toggle,
@@ -1010,14 +1150,14 @@ Index
         nightBell() { playTone(392.0, 0.35, "sine", 0.05); playTone(587.33, 0.45, "sine", 0.04, 0.14); }
       };
     })();
- 
+
     // Controlador 2D de la moneda animada de Oro en la barra superior
     const goldCoinController = (() => {
       let canvasEl = null;
       let coinCtx = null;
       let angle = 0;
       let burstTimer = 0;
- 
+
       function init() {
         const mount = document.getElementById("gold-coin-mount");
         if (!mount) return;
@@ -1028,13 +1168,13 @@ Index
         mount.appendChild(canvasEl);
         coinCtx = canvasEl.getContext("2d");
       }
- 
+
       function triggerBurst() {
         burstTimer = 0.45;
         const mount = document.getElementById("gold-coin-mount");
         if (mount) mount.classList.add("burst");
       }
- 
+
       function update(dt) {
         if (!coinCtx) return;
         const speed = burstTimer > 0 ? 7.5 : 2.6;
@@ -1046,16 +1186,16 @@ Index
             if (mount) mount.classList.remove("burst");
           }
         }
- 
+
         const w = canvasEl.width;
         const h = canvasEl.height;
         const cx = w / 2;
         const cy = h / 2;
         const rx = Math.max(5, Math.abs(Math.cos(angle)) * 28);
         const ry = 28;
- 
+
         coinCtx.clearRect(0, 0, w, h);
- 
+
         const glow = coinCtx.createRadialGradient(cx, cy, 4, cx, cy, 38);
         glow.addColorStop(0, burstTimer > 0 ? "rgba(253, 224, 71, 0.48)" : "rgba(229, 193, 88, 0.24)");
         glow.addColorStop(1, "rgba(229, 193, 88, 0)");
@@ -1063,12 +1203,12 @@ Index
         coinCtx.beginPath();
         coinCtx.arc(cx, cy, 38, 0, Math.PI * 2);
         coinCtx.fill();
- 
+
         const grad = coinCtx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
         grad.addColorStop(0, "#fef08a");
         grad.addColorStop(0.5, "#e5c158");
         grad.addColorStop(1, "#92400e");
- 
+
         coinCtx.fillStyle = grad;
         coinCtx.strokeStyle = "#fffbeb";
         coinCtx.lineWidth = 2;
@@ -1076,7 +1216,7 @@ Index
         coinCtx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
         coinCtx.fill();
         coinCtx.stroke();
- 
+
         if (rx > 12) {
           coinCtx.strokeStyle = "rgba(120, 53, 15, 0.72)";
           coinCtx.lineWidth = 2;
@@ -1085,10 +1225,10 @@ Index
           coinCtx.stroke();
         }
       }
- 
+
       return { init, triggerBurst, update };
     })();
- 
+
     function createInitialState() {
       return {
         gold: 800,
@@ -1104,7 +1244,8 @@ Index
         pendingBonus: 0,
         lastSeen: 0,
         expeditions: [],
-        stats: { gold: 0, nights: 0, vips: 0, expeditions: 0 },
+        stats: { gold: 0, nights: 0, vips: 0, expeditions: 0, rep: 10 },
+        rankSeen: 0,
         seenScenes: [],
         guideSeen: false,
         nightlyOfferNight: 0,
@@ -1124,16 +1265,16 @@ Index
         ]
       };
     }
- 
+
     function getBunnyById(id) { return BUNNY_ROSTER.find(b => b.id === Number(id)); }
     function getRoomDef(id) { return ROOM_DEFINITIONS.find(r => r.id === id); }
- 
+
     function getBunnyAffinity(bunnyId) {
       const h = state.hired[Number(bunnyId)];
       if (!h) return 0;
       return Math.max(0, Math.min(100, Number(h.affinity) || 0));
     }
- 
+
     function getAffinityLevel(affinity) {
       const a = Math.max(0, Math.min(100, Number(affinity) || 0));
       if (a >= 90) return 5;
@@ -1142,12 +1283,12 @@ Index
       if (a >= 20) return 2;
       return 1;
     }
- 
+
     function getAffinityLabel(affinity) {
       const lv = getAffinityLevel(affinity);
       return AFFINITY_LEVEL_LABELS[lv - 1] || AFFINITY_LEVEL_LABELS[0];
     }
- 
+
     function renderLoveMeterHtml(affinity, compact = false) {
       const pct = Math.max(0, Math.min(100, Math.round(Number(affinity) || 0)));
       const level = getAffinityLevel(pct);
@@ -1165,7 +1306,7 @@ Index
         </div>
       `;
     }
- 
+
     function addAffinity(bunnyId, delta, sourceLabel = "") {
       const b = getBunnyById(bunnyId);
       const h = state.hired[Number(bunnyId)];
@@ -1176,7 +1317,7 @@ Index
       h.affinity = next;
       const nextLv = getAffinityLevel(next);
       const gained = next - prev;
- 
+
       if (nextLv > prevLv) {
         soundEngine.vip();
         const vis = ensureBunnyVisual(b.id);
@@ -1191,23 +1332,23 @@ Index
       }
       return gained;
     }
- 
+
     function interactWithBunny(bunnyId, actionKey) {
       const b = getBunnyById(bunnyId);
       const h = state.hired[Number(bunnyId)];
       const action = AFFINITY_ACTIONS[actionKey];
       if (!b || !h || !action) return;
- 
+
       if (actionKey === "talk" && Number(h.lastTalkNight) === Number(state.night)) {
         showToast(`Ya charlaste con ${b.nombre} esta noche. Prueba Flores o Elixir.`, "gold");
         return;
       }
- 
+
       if (action.goldCost > 0 && state.gold < action.goldCost) {
         showToast(`Necesitas ${formatNumber(action.goldCost)} Oro para ${action.label}.`, "error");
         return;
       }
- 
+
       if (action.goldCost > 0) state.gold -= action.goldCost;
       if (actionKey === "talk") h.lastTalkNight = state.night;
       const energyRestore = action.energyPct
@@ -1217,7 +1358,7 @@ Index
         h.energy = Math.min(b.energiaMax, h.energy + energyRestore);
         if (h.tired && h.energy >= b.energiaMax * 0.4) h.tired = false;
       }
- 
+
       const gained = addAffinity(b.id, action.affinityGain, action.label);
       soundEngine.heart();
       addLog(`${action.label} con ${b.nombre} (+${gained} ♥${action.goldCost ? `, -${action.goldCost} Oro` : ""}).`, "info");
@@ -1225,7 +1366,7 @@ Index
       saveState();
       renderAll();
     }
- 
+
     function getNightlyOfferBunny() {
       const currentNight = Math.max(1, Number(state.night) || 1);
       if (state.nightlyOfferNight === currentNight && state.nightlyOfferId) {
@@ -1240,11 +1381,11 @@ Index
       state.nightlyOfferId = picked.id;
       return picked;
     }
- 
+
     function hireMult() {
       return 1 + Math.max(0, Object.keys(state.hired).length - 2) * HIRE_INFLATION;
     }
- 
+
     function getBunnyContractCost(bunny) {
       if (!bunny) return 0;
       const offer = getNightlyOfferBunny();
@@ -1253,11 +1394,11 @@ Index
       }
       return Math.round(bunny.costoContrato * hireMult());
     }
- 
+
     function sanitizeState(raw) {
       const base = createInitialState();
       if (!raw || typeof raw !== "object") return base;
- 
+
       const safe = {
         gold: Number.isFinite(Number(raw.gold)) ? Math.max(0, Number(raw.gold)) : base.gold,
         reputation: Number.isFinite(Number(raw.reputation)) ? Math.max(0, Number(raw.reputation)) : base.reputation,
@@ -1280,7 +1421,7 @@ Index
         hired: {},
         logs: Array.isArray(raw.logs) ? raw.logs.slice(0, 80) : base.logs
       };
- 
+
       const rawHired = raw.hired && typeof raw.hired === "object" ? raw.hired : base.hired;
       Object.keys(rawHired).forEach(idStr => {
         const b = getBunnyById(idStr);
@@ -1295,12 +1436,13 @@ Index
         safe.hired[b.id] = { energy, tired: Boolean(entry.tired) || energy <= 0, rank, affinity, lastTalkNight, poseAlt: Boolean(entry.poseAlt), locked: Boolean(entry.locked), home: ROOM_DEFINITIONS.some(r => r.id === entry.home && r.tipo === "trabajo") ? entry.home : null };
       });
       if (Object.keys(safe.hired).length === 0) safe.hired = base.hired;
- 
+
       const num = v => Math.max(0, Number(v) || 0);
-      safe.stats = { gold: num(raw.stats?.gold), nights: num(raw.stats?.nights), vips: num(raw.stats?.vips), expeditions: num(raw.stats?.expeditions) };
+      safe.stats = { gold: num(raw.stats?.gold), nights: num(raw.stats?.nights), vips: num(raw.stats?.vips), expeditions: num(raw.stats?.expeditions), rep: num(raw.stats?.rep ?? raw.reputation) };
+      safe.rankSeen = num(raw.rankSeen);
       safe.seenScenes = Array.isArray(raw.seenScenes) ? raw.seenScenes.map(String) : [];
       safe.guideSeen = raw.guideSeen === true;
- 
+
       const away = new Set();
       safe.expeditions = (Array.isArray(raw.expeditions) ? raw.expeditions : []).slice(0, 2).map(x => ({
         ids: (Array.isArray(x.ids) ? x.ids : []).map(Number).filter(id => safe.hired[id] && !away.has(id) && away.add(id)),
@@ -1309,7 +1451,7 @@ Index
         gold: Math.max(0, Number(x.gold) || 0),
         rep: Math.max(0, Number(x.rep) || 0)
       })).filter(x => x.ids.length);
- 
+
       const seenAssigned = new Set(away);
       ROOM_DEFINITIONS.forEach(def => {
         const r = raw.rooms && raw.rooms[def.id] ? raw.rooms[def.id] : base.rooms[def.id];
@@ -1328,10 +1470,10 @@ Index
         }
         safe.rooms[def.id] = { level, assigned, unlocked };
       });
- 
+
       return safe;
     }
- 
+
     function loadState() {
       try {
         const raw = localStorage.getItem(SAVE_KEY);
@@ -1341,7 +1483,7 @@ Index
         return createInitialState();
       }
     }
- 
+
     let state = loadState();
     let lastGoldSeen = state.gold;
     let activeTab = "castillo";
@@ -1351,14 +1493,14 @@ Index
     let pendingNightSummary = null;
     let detailBunnyId = null;
     let detailPoseAlt = false;
- 
+
     // Estado visual: Visitantes VIP y números flotantes en el canvas
     let activeVip = null;
     let vipSpawnTimer = 9;
     let floatingTexts = [];
     let floatGoldTimer = 0;
     let passiveAffinityTimer = 0;
- 
+
     function spawnFloatingText(worldX, yOffset, text, color = "#fde68a", size = 13) {
       if (catchingUp) return;
       floatingTexts.push({
@@ -1373,7 +1515,7 @@ Index
       });
       if (floatingTexts.length > 40) floatingTexts.shift();
     }
- 
+
     function spawnVipVisitor() {
       const workRooms = ROOM_DEFINITIONS.filter(r => r.vip && isUnlocked(r.id));
       const roomDef = workRooms[Math.floor(Math.random() * workRooms.length)];
@@ -1387,7 +1529,7 @@ Index
       const castleGps = calculateTotalGoldPerSec();
       const rewardGold = Math.round((140 + Math.min(state.night, NIGHT_REWARD_CAP) * 45 + state.rooms[roomDef.id].level * 55 + castleGps * 12) * obsBonus * collab21Mult);
       const rewardRep = Math.round((3 + Math.floor(state.rooms[roomDef.id].level / 2)) * obsBonus * collab21Mult);
- 
+
       activeVip = {
         name: names[Math.floor(Math.random() * names.length)],
         roomId: roomDef.id,
@@ -1399,12 +1541,12 @@ Index
         maxTimer: 18 + (obsRoom ? obsRoom.assigned.length * 2 : 0),
         x: roomDef.x + roomDef.width * 0.5
       };
- 
+
       spawnFloatingText(activeVip.x, -85, `VIP · ${requiredRole}${collab21Active ? " · 21" : ""}`, "#e879f9", 14);
       addLog(`Visitante VIP (${activeVip.name}) llegó a ${roomDef.nombre} buscando una ${requiredRole}${collab21Active ? " (Bono Mesa 21 +15%)" : ""}.`, "info");
       showToast(`VIP en ${roomDef.nombre}: pide ${requiredRole}.`, "gold");
     }
- 
+
     function updateVipAndFloats(simDt, realDt) {
       if (activeVip) {
         activeVip.timer -= simDt;
@@ -1414,7 +1556,7 @@ Index
           const h = state.hired[id];
           return b && h && !h.tired && h.energy > 0 && b.rol === activeVip.requiredRole;
         });
- 
+
         if (fulfilledIds.length > 0) {
           const vipGold = Math.round(activeVip.rewardGold * (1 + roomSkill(activeVip.roomId, "propina")) * awayMult());
           state.gold += vipGold;
@@ -1423,6 +1565,7 @@ Index
           state.stats.vips += 1;
           if (awayReport) awayReport.vips += 1;
           state.reputation += activeVip.rewardRep;
+          state.stats.rep += activeVip.rewardRep;
           fulfilledIds.forEach(id => addAffinity(id, 3));
           soundEngine.vip();
           spawnFloatingText(activeVip.x, -92, `+${formatNumber(vipGold)} Oro VIP`, "#fde047", 15);
@@ -1440,7 +1583,7 @@ Index
         vipSpawnTimer -= simDt * (staffed("torre_vigia") ? 1.5 : 1);
         if (vipSpawnTimer <= 0) spawnVipVisitor();
       }
- 
+
       for (let i = floatingTexts.length - 1; i >= 0; i--) {
         const ft = floatingTexts[i];
         ft.y += ft.vy * realDt;
@@ -1448,7 +1591,7 @@ Index
         if (ft.life <= 0) floatingTexts.splice(i, 1);
       }
     }
- 
+
     const bunnyVisuals = new Map();
     function ensureBunnyVisual(bunnyId) {
       if (bunnyVisuals.has(bunnyId)) return bunnyVisuals.get(bunnyId);
@@ -1469,7 +1612,7 @@ Index
       bunnyVisuals.set(bunnyId, vis);
       return vis;
     }
- 
+
     function getRoomCapacity(roomId) {
       const def = getRoomDef(roomId);
       return def.capBase + Math.floor((state.rooms[roomId].level - 1) / 2);
@@ -1486,7 +1629,7 @@ Index
       }
       return null;
     }
- 
+
     function calculateRoomOutput(roomId) {
       const room = state.rooms[roomId];
       const def = getRoomDef(roomId);
@@ -1496,7 +1639,7 @@ Index
         const isGarden = roomId === "jardin_cristal";
         const elixirBonus = isGarden ? room.assigned.length * 0.65 * (1 + (room.level - 1) * 0.15) : 0;
         return {
-          goldPerSec: elixirBonus * eliteMult * eclipseMult(),
+          goldPerSec: elixirBonus * eliteMult * globalMult(),
           repPerSec: isGarden ? 0.05 * room.assigned.length : 0,
           recoveryPerSec: def.recupera[0] + (room.level - 1) * def.recupera[1],
           synergyMult: 1,
@@ -1509,7 +1652,7 @@ Index
       let hasGuard = false;
       const levelMult = 1 + (room.level - 1) * 0.35;
       const rolesPresent = new Set();
- 
+
       room.assigned.forEach(bunnyId => {
         const b = getBunnyById(bunnyId);
         const h = state.hired[bunnyId];
@@ -1523,10 +1666,10 @@ Index
         goldPerSec += baseGold * levelMult;
         repPerSec += baseRep * (1 + (room.level - 1) * 0.12);
       });
- 
+
       const synergyMult = rolesPresent.size >= 2 ? 1 + (rolesPresent.size - 1) * 0.08 : 1;
       return {
-        goldPerSec: goldPerSec * synergyMult * eliteMult * eclipseMult() * (1 + roomSkill(roomId, "mezcla") + teamBonus(roomId)),
+        goldPerSec: goldPerSec * synergyMult * eliteMult * globalMult() * (1 + roomSkill(roomId, "mezcla") + teamBonus(roomId)),
         repPerSec: repPerSec * synergyMult * (1 + roomSkill(roomId, "fama")),
         recoveryPerSec: 0,
         synergyMult,
@@ -1534,28 +1677,28 @@ Index
         hasGuard
       };
     }
- 
+
     function calculateTotalGoldPerSec() {
       return ROOM_DEFINITIONS.reduce((acc, r) => acc + calculateRoomOutput(r.id).goldPerSec, 0);
     }
- 
+
     function calculateTotalSalary() {
       return Object.keys(state.hired).reduce((acc, id) => {
         const b = getBunnyById(id);
         return acc + (b ? b.salario : 0);
       }, 0) * SALARY_MULT;
     }
- 
+
     function formatNumber(n) { return Math.floor(n).toLocaleString("es-MX"); }
- 
+
     let catchingUp = false;
- 
+
     function addLog(text, type = "info") {
       state.logs.unshift({ night: state.night, type, text });
       if (state.logs.length > 80) state.logs.pop();
       if (activeTab === "registro" && !catchingUp) renderLogs();
     }
- 
+
     function showToast(message, tone = "gold") {
       if (catchingUp) return;
       const container = document.getElementById("toast-container");
@@ -1574,7 +1717,7 @@ Index
         setTimeout(() => el.remove(), 300);
       }, 2600);
     }
- 
+
     function saveState(manual = false) {
       if (catchingUp) return;
       try {
@@ -1585,7 +1728,7 @@ Index
         if (manual) showToast("No se pudo guardar.", "error");
       }
     }
- 
+
     function hireBunny(bunnyId) {
       const b = getBunnyById(bunnyId);
       if (!b || state.hired[bunnyId]) return;
@@ -1603,14 +1746,14 @@ Index
       saveState();
       renderAll();
     }
- 
+
     function assignBunnyToRoom(bunnyId, targetRoomId) {
       bunnyId = Number(bunnyId);
       if (!state.hired[bunnyId]) return;
       if (targetRoomId && !isUnlocked(targetRoomId)) { showToast("Esa sala aún no está construida.", "error"); renderAll(); return; }
       if (onExpedition(bunnyId)) { showToast("Está en una expedición.", "error"); return; }
       const previousRoom = getBunnyRoom(bunnyId);
- 
+
       if (targetRoomId) {
         const cap = getRoomCapacity(targetRoomId);
         const currentList = state.rooms[targetRoomId].assigned;
@@ -1620,12 +1763,12 @@ Index
           return;
         }
       }
- 
+
       state.hired[bunnyId].home = null;
       Object.keys(state.rooms).forEach(rId => {
         state.rooms[rId].assigned = state.rooms[rId].assigned.filter(id => id !== bunnyId);
       });
- 
+
       if (targetRoomId) {
         state.rooms[targetRoomId].assigned.push(bunnyId);
         const def = getRoomDef(targetRoomId);
@@ -1638,7 +1781,7 @@ Index
       saveState();
       renderAll();
     }
- 
+
     function sendTiredBunniesToRest() {
       let moved = 0;
       const movedTo = {};
@@ -1670,7 +1813,7 @@ Index
         showToast("No hay integrantes agotadas por mover o las salas de descanso están llenas.", "gold");
       }
     }
- 
+
     function autoRotate() {
       if (!state.autoRotate) return;
       let changed = false;
@@ -1681,7 +1824,7 @@ Index
         changed = true;
       };
       const restRoom = freeRestRoom;
- 
+
       Object.keys(state.hired).map(Number).forEach(id => {
         if (onExpedition(id)) return;
         const h = state.hired[id];
@@ -1702,17 +1845,17 @@ Index
       });
       if (changed) renderAfterAuto();
     }
- 
+
     function renderAfterAuto() {
       if (document.activeElement && document.activeElement.tagName === "SELECT") return;
       renderAll();
     }
- 
+
     function unseenScenes(id) {
       const h = state.hired[id];
       return [3, 5].filter((lv, i) => getAffinityLevel(h.affinity) >= lv && !state.seenScenes.includes(`${id}-${i}`)).length;
     }
- 
+
     function updateDots() {
       const dots = {
         expediciones: state.expeditions.some(x => Date.now() >= x.end),
@@ -1721,7 +1864,7 @@ Index
       };
       Object.entries(dots).forEach(([tab, on]) => document.querySelector(`[data-tab="${tab}"]`)?.classList.toggle("has-dot", on));
     }
- 
+
     function refreshLive() {
       updateDots();
       let finished = false;
@@ -1749,18 +1892,18 @@ Index
         ["bg-amber-400/20", "border-amber-300/60", "text-amber-300"].forEach(c => btn.classList.toggle(c, ok));
       });
     }
- 
+
     function optimizeShift() {
       Object.values(state.hired).forEach(h => { h.home = null; });
       const prevRoom = {};
       ROOM_DEFINITIONS.forEach(def => {
         state.rooms[def.id].assigned.forEach(id => { prevRoom[id] = def.id; });
       });
- 
+
       const allIds = Object.keys(state.hired).map(Number).filter(id => !onExpedition(id));
       const used = new Set();
       let lockedKept = 0;
- 
+
       ROOM_DEFINITIONS.forEach(def => {
         const cap = getRoomCapacity(def.id);
         const kept = [];
@@ -1774,10 +1917,10 @@ Index
         });
         state.rooms[def.id].assigned = kept;
       });
- 
+
       const lockedUnassigned = allIds.filter(id => state.hired[id].locked && !prevRoom[id]).length;
       const lockedTotal = lockedKept + lockedUnassigned;
- 
+
       allIds
         .filter(id => !used.has(id) && !state.hired[id].locked && (state.hired[id].tired || state.hired[id].energy <= 0))
         .sort((a, b) => state.hired[a].energy - state.hired[b].energy)
@@ -1788,7 +1931,7 @@ Index
             used.add(id);
           }
         });
- 
+
       const score = (def, id) => {
         const b = getBunnyById(id), eff = getEffectiveBunnyStats(id);
         return roleMult(def, b.rol) * (eff.encanto * def.oro[0] + eff.servicio * def.oro[1]) * (0.4 + 0.6 * (state.hired[id].energy / b.energiaMax));
@@ -1807,7 +1950,7 @@ Index
               used.add(id);
             });
         });
- 
+
       ROOM_DEFINITIONS.forEach(def => {
         state.rooms[def.id].assigned.forEach(id => {
           if (prevRoom[id] === def.id) return;
@@ -1816,14 +1959,14 @@ Index
           vis.targetDepth = 0.25 + Math.random() * 0.65;
         });
       });
- 
+
       const lockNote = lockedTotal > 0 ? ` (${lockedTotal} fijada${lockedTotal > 1 ? "s" : ""} respetada${lockedTotal > 1 ? "s" : ""})` : "";
       addLog(`Turno optimizado automáticamente según energía y afinidad de rol${lockNote}.`, "info");
       showToast(`Turno optimizado: salas cubiertas y agotadas en descanso${lockNote}.`, "success");
       saveState();
       renderAll();
     }
- 
+
     function upgradeRoom(roomId) {
       const cost = getRoomUpgradeCost(roomId);
       if (!canAffordRoom(roomId)) {
@@ -1849,11 +1992,11 @@ Index
       saveState();
       renderAll();
     }
- 
+
     const canvas = document.getElementById("castle-canvas");
     const ctx = canvas.getContext("2d");
     const canvasWrap = document.getElementById("canvas-wrap");
- 
+
     let viewW = 960;
     let viewH = 460;
     let dpr = 1;
@@ -1864,7 +2007,7 @@ Index
     let dragStartCam = 0;
     let dragMoved = false;
     let hitboxes = [];
- 
+
     function resizeCanvas() {
       const rect = canvasWrap.getBoundingClientRect();
       viewW = Math.max(320, Math.floor(rect.width));
@@ -1875,14 +2018,14 @@ Index
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       clampCamera();
     }
- 
+
     function clampCamera() {
       const [minCam, end] = floorRange(currentFloor);
       const maxCam = Math.max(minCam, end - viewW);
       cameraX = Math.max(minCam, Math.min(maxCam, cameraX));
       targetCameraX = Math.max(minCam, Math.min(maxCam, targetCameraX));
     }
- 
+
     function panToZone(roomId) {
       const def = getRoomDef(roomId);
       if (!def) return;
@@ -1893,7 +2036,7 @@ Index
       targetCameraX = def.x + def.width / 2 - viewW / 2;
       clampCamera();
     }
- 
+
     function updateBunnyVisuals(dt) {
       Object.keys(state.hired).forEach(idStr => {
         const id = Number(idStr);
@@ -1902,30 +2045,30 @@ Index
         const roomId = getBunnyRoom(id);
         const zoneId = roomId || "gran_salon";
         const def = getRoomDef(zoneId);
- 
+
         if (vis.x < def.x + 65 || vis.x > def.x + def.width - 65) {
           vis.x = def.x + 90 + Math.random() * Math.max(40, def.width - 180);
           vis.targetX = def.x + 90 + Math.random() * Math.max(40, def.width - 180);
         }
- 
+
         vis.earTwitchTimer -= dt;
         if (vis.earTwitchTimer <= 0) {
           vis.earTwitch = 1;
           vis.earTwitchTimer = 2.2 + Math.random() * 4;
         }
         vis.earTwitch = Math.max(0, vis.earTwitch - dt * 4.5);
- 
+
         vis.wanderTimer -= dt;
         if (vis.wanderTimer <= 0) {
           vis.targetX = def.x + 85 + Math.random() * (def.width - 170);
           vis.targetDepth = 0.2 + Math.random() * 0.72;
           vis.wanderTimer = 2.4 + Math.random() * 3.8;
         }
- 
+
         const dx = vis.targetX - vis.x;
         const dy = vis.targetDepth - vis.yDepth;
         const dist = Math.hypot(dx, dy * 120);
- 
+
         if (dist > 6) {
           const speed = h.tired ? 42 : 76;
           vis.x += Math.sign(dx) * Math.min(Math.abs(dx), speed * dt);
@@ -1938,7 +2081,7 @@ Index
         }
       });
     }
- 
+
     function roundRect(c, x, y, w, h, r) {
       c.beginPath();
       c.moveTo(x + r, y);
@@ -1948,20 +2091,20 @@ Index
       c.arcTo(x, y, x + w, y, r);
       c.closePath();
     }
- 
+
     function drawBunnySprite(b, h, vis, screenX, floorY, isSelected) {
       const scale = 0.86 + vis.yDepth * 0.26;
       const bob = vis.mode === "walk" ? Math.abs(Math.sin(vis.walkPhase)) * -5 : Math.sin(performance.now() * 0.003 + b.id) * -1.2;
       const sprite = spriteCache.get(b.id);
- 
+
       ctx.save();
       ctx.translate(screenX, floorY);
- 
+
       ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
       ctx.beginPath();
       ctx.ellipse(0, 0, 20 * scale, 6 * scale, 0, 0, Math.PI * 2);
       ctx.fill();
- 
+
       if (isSelected) {
         ctx.strokeStyle = "#fde68a";
         ctx.lineWidth = 2;
@@ -1969,10 +2112,10 @@ Index
         ctx.ellipse(0, 0, 26 * scale, 8 * scale, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
- 
+
       ctx.translate(0, bob);
       ctx.scale(scale, scale);
- 
+
       if (sprite && sprite.loaded && !sprite.failed) {
         const drawH = 104;
         const ratio = sprite.img.naturalWidth / Math.max(1, sprite.img.naturalHeight);
@@ -1993,7 +2136,7 @@ Index
         ctx.moveTo(5, -14);
         ctx.lineTo(5 - legSwing, -2);
         ctx.stroke();
- 
+
         ctx.fillStyle = b.dressColor;
         ctx.strokeStyle = b.accentColor;
         ctx.lineWidth = 1.5;
@@ -2005,7 +2148,7 @@ Index
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
- 
+
         ctx.save();
         ctx.translate(0, -40);
         ctx.rotate(earTilt);
@@ -2015,46 +2158,64 @@ Index
         ctx.ellipse(6, -14, 4.4, 15, 0.16, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
- 
+
         ctx.fillStyle = "#fde6d8";
         ctx.beginPath();
         ctx.arc(0, -39, 10.5, 0, Math.PI * 2);
         ctx.fill();
       }
- 
+
       const label = b.nombre;
       ctx.font = "600 11px Inter, sans-serif";
       const boxW = ctx.measureText(label).width + 14;
       const boxH = 18;
       const boxY = -126;
- 
+
       ctx.fillStyle = "rgba(10, 7, 18, 0.86)";
       ctx.strokeStyle = h.tired ? "rgba(244, 63, 94, 0.8)" : b.accentColor;
       ctx.lineWidth = 1;
       roundRect(ctx, -boxW / 2, boxY, boxW, boxH, 6);
       ctx.fill();
       ctx.stroke();
- 
+
       ctx.fillStyle = h.tired ? "#fda4af" : "#f8fafc";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(label, 0, boxY + boxH / 2 + 0.5);
- 
+
       const pct = Math.max(0, Math.min(1, h.energy / b.energiaMax));
       ctx.fillStyle = "rgba(255,255,255,0.16)";
       ctx.fillRect(-16, boxY + boxH + 3, 32, 3);
       ctx.fillStyle = h.tired ? "#f43f5e" : "#22d3ee";
       ctx.fillRect(-16, boxY + boxH + 3, 32 * pct, 3);
- 
+
       const affPct = Math.max(0, Math.min(1, (Number(h.affinity) || 0) / 100));
       ctx.fillStyle = "rgba(244, 114, 182, 0.22)";
       ctx.fillRect(-16, boxY + boxH + 7, 32, 2.5);
       ctx.fillStyle = "#f472b6";
       ctx.fillRect(-16, boxY + boxH + 7, 32 * affPct, 2.5);
- 
+
       ctx.restore();
     }
- 
+
+    // Fondos opcionales: imagenes/salas/<id de la sala>.png (recomendado 1120 x 480)
+    const roomArt = new Map();
+    function drawRoomArt(def, sx, floorTop) {
+      let art = roomArt.get(def.id);
+      if (!art) {
+        art = new Image();
+        art.src = `./imagenes/salas/${def.id}.png`;
+        roomArt.set(def.id, art);
+      }
+      if (!art.complete || !art.naturalWidth) return false;
+      // Cubre la pared sin deformar, anclada al suelo
+      const w = def.width, h = floorTop - 36;
+      const scale = Math.max(w / art.naturalWidth, h / art.naturalHeight);
+      const sw = w / scale, sh = h / scale;
+      ctx.drawImage(art, (art.naturalWidth - sw) / 2, art.naturalHeight - sh, sw, sh, sx, 36, w, h);
+      return true;
+    }
+
     function drawNewRoomDecor(def, sx, floorTop) {
       const cx = sx + def.width / 2;
       const t = performance.now() * 0.002;
@@ -2101,7 +2262,7 @@ Index
       }
       ctx.restore();
     }
- 
+
     function renderFloorMap() {
       const wrap = document.getElementById("floor-map");
       wrap.innerHTML = FLOORS.map(floor => `
@@ -2117,7 +2278,7 @@ Index
             }).join("")}
           </div>
         </div>`).join("");
- 
+
       wrap.querySelectorAll("[data-floor]").forEach(btn => btn.addEventListener("click", () => {
         selectedBunnyId = null;
         selectedZoneId = ROOM_DEFINITIONS.find(r => r.piso === btn.dataset.floor).id;
@@ -2132,19 +2293,19 @@ Index
         renderAll();
       }));
     }
- 
+
     function renderCastleCanvas() {
       cameraX += (targetCameraX - cameraX) * 0.18;
       clampCamera();
       hitboxes = [];
- 
+
       const skyGrad = ctx.createLinearGradient(0, 0, 0, viewH);
       skyGrad.addColorStop(0, "#07050f");
       skyGrad.addColorStop(0.55, "#150c26");
       skyGrad.addColorStop(1, "#0b0714");
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, viewW, viewH);
- 
+
       const moonX = viewW * 0.78 - (cameraX * 0.08) % (viewW * 0.5);
       ctx.fillStyle = "rgba(253, 230, 138, 0.14)";
       ctx.beginPath();
@@ -2154,7 +2315,7 @@ Index
       ctx.beginPath();
       ctx.arc(moonX, 76, 28, 0, Math.PI * 2);
       ctx.fill();
- 
+
       ctx.fillStyle = "rgba(28, 17, 48, 0.65)";
       const spireOffset = -(cameraX * 0.25) % 240;
       for (let x = spireOffset - 240; x < viewW + 240; x += 240) {
@@ -2166,19 +2327,19 @@ Index
         ctx.closePath();
         ctx.fill();
       }
- 
+
       const floorTop = viewH * 0.58;
       const floorBottom = viewH - 22;
- 
+
       ROOM_DEFINITIONS.forEach(def => {
         const sx = def.x - cameraX;
         if (sx + def.width < -60 || sx > viewW + 60) return;
         const room = state.rooms[def.id];
         const isSelected = selectedZoneId === def.id && selectedBunnyId === null;
- 
+
         ctx.fillStyle = "rgba(18, 12, 30, 0.72)";
         ctx.fillRect(sx, 36, def.width, floorTop - 36);
- 
+
         ctx.strokeStyle = isSelected ? "rgba(229, 193, 88, 0.55)" : "rgba(255, 255, 255, 0.08)";
         ctx.lineWidth = isSelected ? 2.5 : 1.5;
         for (let ax = sx + 75; ax < sx + def.width - 50; ax += 160) {
@@ -2189,13 +2350,13 @@ Index
           ctx.lineTo(ax - 52, floorTop);
           ctx.stroke();
         }
- 
+
         ctx.strokeStyle = "rgba(229, 193, 88, 0.25)";
         ctx.beginPath();
         ctx.moveTo(sx, 28);
         ctx.lineTo(sx, floorBottom);
         ctx.stroke();
- 
+
         // Decoración temática: Gran Salón (lámparas doradas y alfombra real)
         if (def.id === "gran_salon") {
           const t = performance.now() * 0.002;
@@ -2205,7 +2366,7 @@ Index
           ctx.strokeStyle = "rgba(229, 193, 88, 0.4)";
           ctx.lineWidth = 2;
           ctx.strokeRect(cx - 118, floorTop + 2, 236, floorBottom - floorTop - 4);
- 
+
           [cx - 140, cx + 140].forEach((lx, i) => {
             const sway = Math.sin(t + i) * 3;
             ctx.strokeStyle = "rgba(229, 193, 88, 0.65)";
@@ -2222,7 +2383,7 @@ Index
             ctx.fill();
           });
         }
- 
+
         // Decoración temática: Cava Real (barra y estantes iluminados)
         if (def.id === "cava_real") {
           const barX = sx + 70;
@@ -2232,7 +2393,7 @@ Index
           ctx.fill();
           ctx.strokeStyle = "rgba(217, 70, 239, 0.4)";
           ctx.stroke();
- 
+
           const colors = ["#e879f9", "#22d3ee", "#fde047", "#fb7185"];
           for (let i = 0; i < 8; i++) {
             ctx.fillStyle = colors[i % colors.length];
@@ -2245,7 +2406,7 @@ Index
           ctx.strokeStyle = "rgba(229, 193, 88, 0.45)";
           ctx.stroke();
         }
- 
+
         // Decoración temática: Salón del Trono (estrado, trono y pendones)
         if (def.id === "salon_trono") {
           const cx = sx + def.width * 0.5;
@@ -2254,14 +2415,14 @@ Index
           ctx.fill();
           roundRect(ctx, cx + 146, floorTop - 98, 34, 82, 4);
           ctx.fill();
- 
+
           ctx.fillStyle = "rgba(30, 14, 48, 0.92)";
           roundRect(ctx, cx - 44, floorTop - 86, 88, 86, 12);
           ctx.fill();
           ctx.strokeStyle = "#e5c158";
           ctx.lineWidth = 2;
           ctx.stroke();
- 
+
           ctx.fillStyle = "rgba(229, 193, 88, 0.25)";
           ctx.beginPath();
           ctx.moveTo(cx - 24, floorTop - 86);
@@ -2270,7 +2431,7 @@ Index
           ctx.closePath();
           ctx.fill();
         }
- 
+
         // Decoración temática: Aposentos de la Luna (camas con dosel)
         if (def.id === "aposentos_luna") {
           [sx + 100, sx + 320].forEach(bx => {
@@ -2279,17 +2440,17 @@ Index
             ctx.fill();
             ctx.strokeStyle = "rgba(52, 211, 153, 0.5)";
             ctx.stroke();
- 
+
             ctx.fillStyle = "rgba(209, 250, 229, 0.72)";
             roundRect(ctx, bx + 12, floorTop - 36, 36, 16, 6);
             ctx.fill();
- 
+
             ctx.fillStyle = "rgba(16, 185, 129, 0.28)";
             roundRect(ctx, bx + 54, floorTop - 34, 72, 26, 5);
             ctx.fill();
           });
         }
- 
+
         // Decoración temática del Jardín de Cristal (botánica bioluminiscente)
         if (def.id === "jardin_cristal") {
           const t = performance.now() * 0.002;
@@ -2298,13 +2459,13 @@ Index
           domeGrad.addColorStop(1, "rgba(13, 148, 136, 0.02)");
           ctx.fillStyle = domeGrad;
           ctx.fillRect(sx + 8, 36, def.width - 16, floorTop - 36);
- 
+
           ctx.strokeStyle = "rgba(94, 234, 212, 0.34)";
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(sx + def.width * 0.5, 165, 240, Math.PI, 0);
           ctx.stroke();
- 
+
           for (let vx = sx + 55; vx < sx + def.width - 40; vx += 78) {
             const sway = Math.sin(t + vx * 0.03) * 6;
             const len = 48 + ((vx * 17) % 38);
@@ -2314,20 +2475,20 @@ Index
             ctx.moveTo(vx, 38);
             ctx.quadraticCurveTo(vx + sway, 38 + len * 0.5, vx - sway * 0.6, 38 + len);
             ctx.stroke();
- 
+
             ctx.fillStyle = "rgba(153, 246, 228, 0.85)";
             ctx.beginPath();
             ctx.arc(vx - sway * 0.6, 38 + len, 3.2, 0, Math.PI * 2);
             ctx.fill();
           }
- 
+
           const potXs = [sx + 70, sx + 175, sx + 385, sx + 490];
           potXs.forEach((px, idx) => {
             const pulse = 0.72 + 0.28 * Math.sin(t * 1.6 + idx * 1.4);
             ctx.fillStyle = "rgba(20, 83, 75, 0.88)";
             roundRect(ctx, px - 16, floorTop - 22, 32, 22, 5);
             ctx.fill();
- 
+
             ctx.strokeStyle = "rgba(52, 211, 153, 0.85)";
             ctx.lineWidth = 2.5;
             ctx.beginPath();
@@ -2336,7 +2497,7 @@ Index
             ctx.moveTo(px, floorTop - 22);
             ctx.quadraticCurveTo(px + 12, floorTop - 52, px + 18 * pulse, floorTop - 68);
             ctx.stroke();
- 
+
             ctx.fillStyle = idx % 2 === 0 ? "rgba(45, 212, 191, 0.9)" : "rgba(163, 230, 53, 0.85)";
             ctx.beginPath();
             ctx.arc(px - 20 * pulse, floorTop - 66, 5.5 * pulse, 0, Math.PI * 2);
@@ -2344,7 +2505,7 @@ Index
             ctx.fill();
           });
         }
- 
+
         // Decoración temática del Observatorio Astral (constelaciones y telescopio)
         if (def.id === "observatorio_astral") {
           const t = performance.now() * 0.0012;
@@ -2354,7 +2515,7 @@ Index
           domeGrad.addColorStop(1, "rgba(7, 5, 15, 0)");
           ctx.fillStyle = domeGrad;
           ctx.fillRect(sx + 8, 36, def.width - 16, floorTop - 36);
- 
+
           ctx.save();
           ctx.translate(sx + def.width * 0.5, 132);
           ctx.strokeStyle = "rgba(125, 211, 252, 0.34)";
@@ -2368,7 +2529,7 @@ Index
           ctx.ellipse(0, 0, 96, 26, 0.35, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
- 
+
           const stars = [
             { x: sx + 85, y: 105 },
             { x: sx + 150, y: 82 },
@@ -2392,7 +2553,7 @@ Index
             ctx.arc(st.x, st.y, twinkle, 0, Math.PI * 2);
             ctx.fill();
           });
- 
+
           const tx = sx + def.width - 96;
           const ty = floorTop - 10;
           ctx.strokeStyle = "rgba(229, 193, 88, 0.75)";
@@ -2405,7 +2566,7 @@ Index
           ctx.moveTo(tx, ty - 44);
           ctx.lineTo(tx, ty);
           ctx.stroke();
- 
+
           ctx.save();
           ctx.translate(tx, ty - 46);
           ctx.rotate(-0.55 + Math.sin(t * 0.8) * 0.08);
@@ -2415,7 +2576,7 @@ Index
           ctx.fillStyle = "#fde68a";
           ctx.fillRect(28, -9, 10, 18);
           ctx.restore();
- 
+
           ctx.fillStyle = "#e0e7ff";
           const bgStars = [[95, 92], [180, 128], [265, 86], [355, 134], [445, 98], [495, 148]];
           bgStars.forEach(([ox, oy], idx) => {
@@ -2427,41 +2588,41 @@ Index
           });
           ctx.globalAlpha = 1;
         }
- 
-        drawNewRoomDecor(def, sx, floorTop);
+
+        if (!drawRoomArt(def, sx, floorTop)) drawNewRoomDecor(def, sx, floorTop);
         if (!room.unlocked) {
           ctx.fillStyle = "rgba(4, 3, 8, 0.82)";
           ctx.fillRect(sx, 36, def.width, floorTop - 36);
           ctx.textAlign = "center";
           ctx.fillStyle = "#fde68a";
-          ctx.font = "700 15px Cinzel, serif";
+          ctx.font = "italic 700 19px 'Cormorant Garamond', Garamond, serif";
           ctx.fillText("Sala sin construir", sx + def.width / 2, 140);
           ctx.fillStyle = "#e9d5ff";
           ctx.font = "500 12px Inter, sans-serif";
           ctx.fillText(`${formatNumber(def.abrir.oro)} Oro · ${def.abrir.rep} Rep`, sx + def.width / 2, 164);
         }
- 
+
         ctx.fillStyle = "rgba(9, 6, 16, 0.85)";
         roundRect(ctx, sx + 14, 42, 245, 34, 8);
         ctx.fill();
         ctx.strokeStyle = def.accent;
         ctx.lineWidth = 1.2;
         ctx.stroke();
- 
+
         ctx.fillStyle = "#f8fafc";
-        ctx.font = "700 12px Cinzel, serif";
+        ctx.font = "italic 700 16px 'Cormorant Garamond', Garamond, serif";
         ctx.textAlign = "left";
         ctx.fillText(`${def.nombre} · Nv.${room.level}`, sx + 26, 63);
- 
+
         hitboxes.push({ type: "zone", id: def.id, x: sx, y: 32, w: def.width, h: floorBottom - 32 });
       });
- 
+
       const floorGrad = ctx.createLinearGradient(0, floorTop, 0, floorBottom);
       floorGrad.addColorStop(0, "#1d142e");
       floorGrad.addColorStop(1, "#0b0714");
       ctx.fillStyle = floorGrad;
       ctx.fillRect(0, floorTop, viewW, floorBottom - floorTop);
- 
+
       const gardenDef = getRoomDef("jardin_cristal");
       if (gardenDef) {
         const gsx = gardenDef.x - cameraX;
@@ -2471,7 +2632,7 @@ Index
           gFloor.addColorStop(1, "rgba(6, 28, 34, 0.92)");
           ctx.fillStyle = gFloor;
           ctx.fillRect(gsx, floorTop, gardenDef.width, floorBottom - floorTop);
- 
+
           ctx.strokeStyle = "rgba(94, 234, 212, 0.25)";
           ctx.lineWidth = 1.5;
           ctx.beginPath();
@@ -2479,7 +2640,7 @@ Index
           ctx.stroke();
         }
       }
- 
+
       ctx.strokeStyle = "rgba(229, 193, 88, 0.22)";
       ctx.lineWidth = 1;
       for (let i = 0; i <= 5; i++) {
@@ -2489,12 +2650,12 @@ Index
         ctx.lineTo(viewW, y);
         ctx.stroke();
       }
- 
+
       const drawables = Object.keys(state.hired).map(idStr => {
         const id = Number(idStr);
         return { id, b: getBunnyById(id), h: state.hired[id], vis: ensureBunnyVisual(id) };
       }).filter(d => !onExpedition(d.id)).sort((a, b) => a.vis.yDepth - b.vis.yDepth);
- 
+
       drawables.forEach(({ id, b, h, vis }) => {
         const sx = vis.x - cameraX;
         if (sx < -90 || sx > viewW + 90) return;
@@ -2502,7 +2663,7 @@ Index
         drawBunnySprite(b, h, vis, sx, floorY, selectedBunnyId === id);
         hitboxes.push({ type: "bunny", id, x: sx - 36, y: floorY - 118, w: 72, h: 126 });
       });
- 
+
       if (activeVip) {
         const vx = activeVip.x - cameraX;
         if (vx > -120 && vx < viewW + 120) {
@@ -2515,16 +2676,16 @@ Index
           roundRect(ctx, -78, -56, 156, 44, 10);
           ctx.fill();
           ctx.stroke();
- 
+
           ctx.fillStyle = "#fde047";
           ctx.font = "700 11px Inter, sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(`★ VIP · Pide ${activeVip.requiredRole}`, 0, -39);
- 
+
           ctx.fillStyle = "#f5d0fe";
           ctx.font = "500 10px Inter, sans-serif";
           ctx.fillText(`+${formatNumber(activeVip.rewardGold)} Oro · ${Math.ceil(activeVip.timer)}s`, 0, -24);
- 
+
           const pct = Math.max(0, activeVip.timer / activeVip.maxTimer);
           ctx.fillStyle = "rgba(255,255,255,0.2)";
           ctx.fillRect(-62, -16, 124, 3);
@@ -2533,7 +2694,7 @@ Index
           ctx.restore();
         }
       }
- 
+
       floatingTexts.forEach(ft => {
         const sx = ft.x - cameraX;
         if (sx < -100 || sx > viewW + 100) return;
@@ -2551,7 +2712,7 @@ Index
         ctx.restore();
       });
     }
- 
+
     canvas.addEventListener("pointerdown", e => {
       const rect = canvas.getBoundingClientRect();
       dragStartX = e.clientX - rect.left;
@@ -2560,7 +2721,7 @@ Index
       dragMoved = false;
       canvas.classList.add("dragging");
     });
- 
+
     window.addEventListener("pointermove", e => {
       if (!isDragging) return;
       const rect = canvas.getBoundingClientRect();
@@ -2569,7 +2730,7 @@ Index
       targetCameraX = dragStartCam - dx;
       clampCamera();
     });
- 
+
     window.addEventListener("pointerup", e => {
       if (!isDragging) return;
       isDragging = false;
@@ -2578,7 +2739,7 @@ Index
       const rect = canvas.getBoundingClientRect();
       const px = e.clientX - rect.left;
       const py = e.clientY - rect.top;
- 
+
       const bunnyHit = [...hitboxes].reverse().find(h => h.type === "bunny" && px >= h.x && px <= h.x + h.w && py >= h.y && py <= h.y + h.h);
       if (bunnyHit) {
         selectedBunnyId = bunnyHit.id;
@@ -2594,14 +2755,15 @@ Index
         renderZonePills();
       }
     });
- 
+
     canvas.addEventListener("wheel", e => {
       e.preventDefault();
       targetCameraX += (e.deltaY || e.deltaX) * 0.9;
       clampCamera();
     }, { passive: false });
- 
+
     function renderTopStats() {
+      updateCastleRank();
       const hiredCount = Object.keys(state.hired).length;
       document.getElementById("roster-goal-label").textContent =
         `Integrantes: ${hiredCount} / ${TARGET_TOTAL_BUNNIES} (${BUNNY_ROSTER.length} disponibles)`;
@@ -2615,12 +2777,12 @@ Index
       document.getElementById("stat-rep").textContent = formatNumber(state.reputation);
       document.getElementById("stat-gps").textContent = `+${calculateTotalGoldPerSec().toFixed(1)}`;
       document.getElementById("stat-night").textContent = state.night;
- 
+
       if (Math.floor(state.gold) > Math.floor(lastGoldSeen)) {
         goldCoinController.triggerBurst();
       }
       lastGoldSeen = state.gold;
- 
+
       const pct = Math.min(100, Math.round((state.nightElapsed / NIGHT_DURATION_SECONDS) * 100));
       document.getElementById("night-progress-bar").style.width = `${pct}%`;
       document.getElementById("night-timer-label").textContent = `${pct}%`;
@@ -2630,7 +2792,7 @@ Index
           : state.speed === 0
             ? "Ciclo nocturno en pausa"
             : `Noche ${state.night} en curso (${state.speed}x)`;
- 
+
       const restBtn = document.getElementById("btn-rest-all-tired");
       if (restBtn) {
         const tiredPending = Object.keys(state.hired).filter(idStr => {
@@ -2648,7 +2810,7 @@ Index
         restBtn.classList.toggle("cursor-not-allowed", !canSend);
       }
     }
- 
+
     function renderZonePills() {
       const wrap = document.getElementById("zone-pills");
       if (!wrap) return;
@@ -2666,7 +2828,7 @@ Index
         });
       });
     }
- 
+
     function buildRoomOptionsHtml(currentRoom, bunnyId) {
       return ROOM_DEFINITIONS.filter(r => isUnlocked(r.id)).map(def => {
         const cap = getRoomCapacity(def.id);
@@ -2677,11 +2839,11 @@ Index
         return `<option value="${def.id}" ${currentRoom === def.id ? "selected" : ""} ${isFull ? "disabled" : ""}>${escapeHtml(def.nombre)} (${count}/${cap}${fullLabel})</option>`;
       }).join("");
     }
- 
+
     function renderInspector() {
       const content = document.getElementById("inspector-content");
       const actions = document.getElementById("inspector-actions");
- 
+
       if (selectedBunnyId && state.hired[selectedBunnyId] && !onExpedition(selectedBunnyId)) {
         const b = getBunnyById(selectedBunnyId);
         const h = state.hired[selectedBunnyId];
@@ -2726,7 +2888,7 @@ Index
         });
         return;
       }
- 
+
       const def = getRoomDef(selectedZoneId) || ROOM_DEFINITIONS[0];
       const room = state.rooms[def.id];
       const cap = getRoomCapacity(def.id);
@@ -2739,7 +2901,7 @@ Index
         ? `${out.synergyMult > 1 ? ` · Sinergia x${out.synergyMult.toFixed(2)}` : " · Sinergia: 2+ roles distintos"}${guardText}${eliteText}`
         : eliteText;
       const teamText = TEAMS.filter(t => teamActiveIn(t, def.id)).map(t => ` · ${t.nombre} +${t.bonus * 100}%`).join("");
- 
+
       content.innerHTML = `
         <div class="text-xs uppercase tracking-wider text-amber-300/80">Zona seleccionada · Nivel ${room.level}</div>
         <div class="text-base font-semibold">${escapeHtml(def.nombre)} <span class="text-xs font-normal opacity-75">(${room.assigned.length}/${cap} asignadas)</span></div>
@@ -2752,14 +2914,14 @@ Index
       `;
       document.getElementById("inspector-upgrade-btn").addEventListener("click", () => upgradeRoom(def.id));
     }
- 
+
     function getBunnySpriteUrl(bunnyId, isAlt = false) {
       const bunny = getBunnyById(bunnyId);
       const baseUrl = (bunny && bunny.imagen) ? bunny.imagen : `./imagenes/bunny${Number(bunnyId)}.png`;
       if (!isAlt) return baseUrl;
       return baseUrl.replace(/(\.[a-zA-Z0-9]+)$/, "_alt$1");
     }
- 
+
     function getBunnyFullBodyHtml(bunny, heightClass = "h-64 sm:h-72", isAlt = false) {
       const url = escapeHtml(getBunnySpriteUrl(bunny.id, isAlt));
       const safeName = escapeHtml(bunny.nombre);
@@ -2781,7 +2943,7 @@ Index
           <text x="110" y="308" text-anchor="middle" fill="#fde68a" font-size="16" font-family="sans-serif">${bunny.nombre}${poseTag}</text>
         </svg>`
       )}`;
- 
+
       return `
         <div class="relative w-full ${heightClass} rounded-xl bg-gradient-to-t ${aura} border overflow-hidden flex items-end justify-center px-3 pt-3">
           <div class="absolute inset-x-6 bottom-2 h-5 rounded-full bg-black/55 blur-md pointer-events-none"></div>
@@ -2795,7 +2957,7 @@ Index
         </div>
       `;
     }
- 
+
     function openBunnyDetailModal(bunnyId) {
       const b = getBunnyById(bunnyId);
       if (!b) return;
@@ -2806,14 +2968,14 @@ Index
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
- 
+
     function closeBunnyDetailModal() {
       const modal = document.getElementById("bunny-detail-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       detailBunnyId = null;
     }
- 
+
     function renderBunnyDetailModal() {
       const b = getBunnyById(detailBunnyId);
       if (!b) return;
@@ -2821,7 +2983,7 @@ Index
       const currentRoom = getBunnyRoom(b.id) || "";
       document.getElementById("bunny-detail-title").textContent = b.nombre;
       document.getElementById("bunny-detail-subtitle").textContent = `${b.titulo} · ${b.rareza} · ${b.rol}`;
- 
+
       const talkedTonight = h && Number(h.lastTalkNight) === Number(state.night);
       const body = document.getElementById("bunny-detail-body");
       body.innerHTML = `
@@ -2911,7 +3073,7 @@ Index
           }
         </div>
       `;
- 
+
       document.getElementById("btn-toggle-bunny-pose").addEventListener("click", () => {
         detailPoseAlt = !detailPoseAlt;
         if (state.hired[b.id]) {
@@ -2921,7 +3083,7 @@ Index
         }
         renderBunnyDetailModal();
       });
- 
+
       const lockBtn = document.getElementById("btn-toggle-bunny-lock");
       if (lockBtn && h) {
         lockBtn.addEventListener("click", () => {
@@ -2931,7 +3093,7 @@ Index
           renderRoster();
         });
       }
- 
+
       body.querySelectorAll(".scene-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const sceneKey = `${b.id}-${btn.dataset.scene}`;
@@ -2948,14 +3110,14 @@ Index
           modal.classList.add("flex");
         });
       });
- 
+
       body.querySelectorAll(".aff-action-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           interactWithBunny(b.id, btn.dataset.affAction);
           renderBunnyDetailModal();
         });
       });
- 
+
       const roomSel = document.getElementById("detail-room-select");
       if (roomSel) {
         roomSel.addEventListener("change", () => {
@@ -2963,7 +3125,7 @@ Index
           renderBunnyDetailModal();
         });
       }
- 
+
       const hireBtn = document.getElementById("detail-hire-btn");
       if (hireBtn) {
         hireBtn.addEventListener("click", () => {
@@ -2971,7 +3133,7 @@ Index
           renderBunnyDetailModal();
         });
       }
- 
+
       const promoteBtn = document.getElementById("detail-promote-btn");
       if (promoteBtn) {
         promoteBtn.addEventListener("click", () => {
@@ -2980,13 +3142,13 @@ Index
         });
       }
     }
- 
+
     function getBunnyRank(bunnyId) {
       const h = state.hired[Number(bunnyId)];
       if (!h) return 1;
       return Math.max(1, Math.min(5, Number(h.rank) || 1));
     }
- 
+
     function getBunnyPromoteCost(bunnyId) {
       const b = getBunnyById(bunnyId);
       const rank = getBunnyRank(bunnyId);
@@ -2997,14 +3159,14 @@ Index
         rep: Math.round((6 + (rank - 1) * 6) * (isEliteBunny(b) ? 1.5 : 1))
       };
     }
- 
+
     function canPromoteBunny(bunnyId) {
       const rank = getBunnyRank(bunnyId);
       if (rank >= 5) return false;
       const cost = getBunnyPromoteCost(bunnyId);
       return state.gold >= cost.gold && state.reputation >= cost.rep;
     }
- 
+
     function getEffectiveBunnyStats(bunnyId) {
       const b = getBunnyById(bunnyId);
       if (!b) return { encanto: 0, servicio: 0, rank: 1 };
@@ -3017,7 +3179,7 @@ Index
         rank
       };
     }
- 
+
     function promoteBunny(bunnyId) {
       const b = getBunnyById(bunnyId);
       const h = state.hired[Number(bunnyId)];
@@ -3043,7 +3205,7 @@ Index
       saveState();
       renderAll();
     }
- 
+
     function renderTeams() {
       document.getElementById("teams-list").innerHTML = TEAMS.map(t => {
         const active = ROOM_DEFINITIONS.find(r => r.tipo === "trabajo" && teamActiveIn(t, r.id));
@@ -3052,7 +3214,7 @@ Index
           <strong class="text-amber-200">${t.nombre} · +${t.bonus * 100}% Oro</strong><br>${names}${active ? `<br><span class="text-emerald-300">Activo en ${active.nombre}</span>` : ""}</div>`;
       }).join("");
     }
- 
+
     function renderExpeditions() {
       const wrap = document.getElementById("expeditions-content");
       const free = Object.keys(state.hired).map(Number).filter(id => !onExpedition(id));
@@ -3076,7 +3238,7 @@ Index
             <button id="btn-exp-start" ${ready ? "" : "disabled"} class="px-4 py-1.5 rounded-xl text-xs font-semibold border ${ready ? 'bg-emerald-500/20 border-emerald-400/60' : 'bg-white/5 border-white/10 opacity-45'}">Enviar${reward ? ` · ${formatNumber(reward.gold)} Oro, ${reward.rep} Rep` : ""}</button>
           </div>
         </div>`;
- 
+
       wrap.querySelectorAll("[data-exp-pick]").forEach(btn => btn.addEventListener("click", () => {
         const id = Number(btn.dataset.expPick);
         if (expPick.has(id)) expPick.delete(id);
@@ -3090,7 +3252,7 @@ Index
       wrap.querySelectorAll("[data-exp-claim]").forEach(btn => btn.addEventListener("click", () => claimExpedition(Number(btn.dataset.expClaim))));
       document.getElementById("btn-exp-start").addEventListener("click", startExpedition);
     }
- 
+
     function startExpedition() {
       const ids = [...expPick].filter(id => state.hired[id] && !onExpedition(id));
       if (ids.length < 2 || state.expeditions.length >= MAX_EXPEDITIONS) return;
@@ -3104,7 +3266,7 @@ Index
       saveState();
       renderAll();
     }
- 
+
     function claimExpedition(index) {
       const x = state.expeditions[index];
       if (!x || Date.now() < x.end) return;
@@ -3113,6 +3275,7 @@ Index
       state.stats.gold += x.gold;
       state.stats.expeditions += 1;
       state.reputation += x.rep;
+      state.stats.rep += x.rep;
       x.ids.forEach(id => addAffinity(id, x.hours * 3));
       soundEngine.coin();
       addLog(`Expedición completada: +${formatNumber(x.gold)} Oro, +${x.rep} Rep.`, "gold");
@@ -3120,7 +3283,7 @@ Index
       saveState();
       renderAll();
     }
- 
+
     function renderRoster() {
       renderTeams();
       const grid = document.getElementById("roster-grid");
@@ -3129,10 +3292,10 @@ Index
       const netEst = grossEst - salaryTotal;
       document.getElementById("salary-summary").textContent =
         `Nómina: ${formatNumber(salaryTotal)} · Bruto máx./noche: ${formatNumber(grossEst)} · Balance est.: ${netEst >= 0 ? "+" : ""}${formatNumber(netEst)}`;
- 
+
       const statusFilter = document.getElementById("roster-filter-status")?.value || "ALL";
       const sortMode = document.getElementById("roster-sort")?.value || "energy_desc";
- 
+
       let ids = Object.keys(state.hired).map(Number).filter(id => {
         const h = state.hired[id];
         const room = getBunnyRoom(id);
@@ -3143,7 +3306,7 @@ Index
         if (statusFilter === "UNASSIGNED") return !room;
         return true;
       });
- 
+
       ids.sort((a, b) => {
         const ba = getBunnyById(a), bb = getBunnyById(b);
         const ha = state.hired[a], hb = state.hired[b];
@@ -3154,12 +3317,12 @@ Index
         if (sortMode === "salary_desc") return bb.salario - ba.salario;
         return (hb.energy / bb.energiaMax) - (ha.energy / ba.energiaMax);
       });
- 
+
       if (!ids.length) {
         grid.innerHTML = `<div class="col-span-full text-center text-xs opacity-65 py-10">No hay integrantes que coincidan con este filtro.</div>`;
         return;
       }
- 
+
       grid.innerHTML = ids.map(id => {
         const b = getBunnyById(id);
         const h = state.hired[id];
@@ -3197,7 +3360,7 @@ Index
           </article>
         `;
       }).join("");
- 
+
       grid.querySelectorAll(".bunny-detail-trigger").forEach(btn => {
         btn.addEventListener("click", () => openBunnyDetailModal(Number(btn.dataset.detailId)));
       });
@@ -3207,7 +3370,7 @@ Index
         });
       });
     }
- 
+
     function renderUpgrades() {
       const grid = document.getElementById("upgrades-grid");
       grid.innerHTML = ROOM_DEFINITIONS.map(def => {
@@ -3250,13 +3413,13 @@ Index
           </article>
         `;
       }).join("");
- 
+
       grid.querySelectorAll(".upgrade-room-btn").forEach(btn => {
         btn.addEventListener("click", () => upgradeRoom(btn.dataset.upgradeRoom));
       });
       renderMilestones();
     }
- 
+
     function claimMilestone(milestoneId) {
       const def = MILESTONE_DEFINITIONS.find(m => m.id === milestoneId);
       if (!def) return;
@@ -3270,13 +3433,14 @@ Index
       state.gold += def.rewardGold;
       state.stats.gold += def.rewardGold;
       state.reputation += def.rewardRep;
+      state.stats.rep += def.rewardRep;
       soundEngine.vip();
       addLog(`Hito reclamado: ${def.titulo} (+${formatNumber(def.rewardGold)} Oro, +${def.rewardRep} Rep).`, "gold");
       showToast(`¡Hito "${def.titulo}" reclamado!`, "success");
       saveState();
       renderAll();
     }
- 
+
     function renderEclipse() {
       const count = Object.keys(state.hired).length;
       const ready = count >= ECLIPSE_MIN_HIRED;
@@ -3286,13 +3450,14 @@ Index
       btn.disabled = !ready;
       btn.classList.toggle("opacity-45", !ready);
     }
- 
+
     function renderMilestones() {
       renderEclipse();
+      renderRankShowcase();
       const grid = document.getElementById("milestones-grid");
       if (!grid) return;
       const claimed = new Set(state.claimedMilestones || []);
- 
+
       grid.innerHTML = MILESTONE_DEFINITIONS.map(m => {
         const isClaimed = claimed.has(m.id);
         const unlocked = m.check(state);
@@ -3310,18 +3475,18 @@ Index
           </div>
         `;
       }).join("");
- 
+
       grid.querySelectorAll(".claim-milestone-btn").forEach(btn => {
         btn.addEventListener("click", () => claimMilestone(btn.dataset.milestoneId));
       });
     }
- 
+
     function renderRecruitment() {
       const searchQuery = (document.getElementById("filter-search").value || "").trim().toLowerCase();
       const rarityFilter = document.getElementById("filter-rarity").value;
       const statusFilter = document.getElementById("filter-status").value;
       const grid = document.getElementById("recruitment-grid");
- 
+
       const offer = getNightlyOfferBunny();
       const offerBanner = document.getElementById("grimoire-offer-banner");
       const collab21Active = Boolean(state.hired[21] && state.hired[22]);
@@ -3338,7 +3503,7 @@ Index
           offerBanner.textContent = `★ Oferta de la Noche ${state.night}: ya reclamada o sin descuento activo.${collabText}${eliteText}`;
         }
       }
- 
+
       const list = BUNNY_ROSTER.filter(b => {
         if (searchQuery) {
           const hay = `${b.nombre} ${b.rol} ${b.titulo}`.toLowerCase();
@@ -3396,7 +3561,7 @@ Index
           </article>
         `;
       }).join("");
- 
+
       grid.querySelectorAll(".bunny-detail-trigger").forEach(btn => {
         btn.addEventListener("click", () => openBunnyDetailModal(Number(btn.dataset.detailId)));
       });
@@ -3404,7 +3569,7 @@ Index
         btn.addEventListener("click", () => hireBunny(Number(btn.dataset.hireId)));
       });
     }
- 
+
     function renderStats() {
       const rows = [
         ["Oro ganado", formatNumber(state.stats.gold)],
@@ -3416,7 +3581,7 @@ Index
       document.getElementById("stats-grid").innerHTML = rows.map(([k, v]) =>
         `<div class="glass-panel rounded-xl p-3 text-xs">${k}<br><strong class="text-base text-amber-300">${v}</strong></div>`).join("");
     }
- 
+
     function renderLogs() {
       renderStats();
       const container = document.getElementById("log-container");
@@ -3431,7 +3596,7 @@ Index
         </div>
       `).join("");
     }
- 
+
     function renderAll() {
       if (catchingUp) return;
       updateDots();
@@ -3445,11 +3610,11 @@ Index
       if (activeTab === "expediciones") renderExpeditions();
       if (!document.getElementById("grimoire-drawer").classList.contains("hidden")) renderRecruitment();
     }
- 
+
     let lastTimestamp = performance.now();
     let autoSaveTimer = 0;
     let topStatsTimer = 0;
- 
+
     function openNightSummaryModal(summary) {
       const modal = document.getElementById("night-summary-modal");
       document.getElementById("summary-night-badge").textContent = `Noche ${summary.night}`;
@@ -3480,7 +3645,7 @@ Index
       modal.classList.add("flex");
       renderTopStats();
     }
- 
+
     function closeNightSummaryModal() {
       const modal = document.getElementById("night-summary-modal");
       modal.classList.add("hidden");
@@ -3494,7 +3659,7 @@ Index
         renderTopStats();
       }
     }
- 
+
     function rollNightEvent(finishedNight, earned = 0) {
       if (finishedNight < 2 || Math.random() > 0.45) return null;
       finishedNight = Math.min(finishedNight, NIGHT_REWARD_CAP);
@@ -3520,16 +3685,16 @@ Index
       ];
       return events[Math.floor(Math.random() * events.length)];
     }
- 
+
     function endNightCycle() {
       const salary = Math.round(calculateTotalSalary() * awayMult());
       const earned = Math.round(state.nightEarnings);
       const finishedNight = state.night;
       const hadDeficit = state.gold < salary;
       let penaltyText = "";
- 
+
       state.gold = Math.max(0, state.gold - salary);
- 
+
       if (hadDeficit) {
         state.deficitNights += 1;
         const repLoss = Math.min(state.reputation, 3 + state.deficitNights);
@@ -3539,11 +3704,11 @@ Index
       } else {
         state.deficitNights = 0;
       }
- 
+
       const tiredCount = Object.keys(state.hired).filter(id => state.hired[id].tired).length;
       addLog(`Fin de Noche ${finishedNight}. Ganancia: +${formatNumber(earned)} Oro. Salarios: -${formatNumber(salary)} Oro.`, "salary");
       soundEngine.nightBell();
- 
+
       const nightEvent = rollNightEvent(finishedNight, earned);
       if (nightEvent) {
         nightEvent.gold = Math.round(nightEvent.gold * awayMult());
@@ -3551,9 +3716,10 @@ Index
         state.gold += nightEvent.gold;
         state.stats.gold += nightEvent.gold;
         state.reputation += nightEvent.rep;
+        state.stats.rep += nightEvent.rep;
         addLog(`Evento (${nightEvent.label}): +${formatNumber(nightEvent.gold)} Oro, +${nightEvent.rep} Rep. ${nightEvent.text}`, "gold");
       }
- 
+
       state.night += 1;
       state.stats.nights += 1;
       state.nightElapsed = 0;
@@ -3562,7 +3728,7 @@ Index
       saveState();
       showToast(`Noche ${state.night} iniciada.`, "gold");
       renderAll();
- 
+
       const summary = {
         night: finishedNight,
         earned,
@@ -3572,21 +3738,21 @@ Index
         penaltyText,
         eventText: nightEvent ? `${nightEvent.label}: +${formatNumber(nightEvent.gold)} Oro, +${nightEvent.rep} Rep` : ""
       };
- 
+
       if (catchingUp || !state.showSummary) return;
- 
+
       if (isNightSummaryOpen) {
         pendingNightSummary = summary;
       } else {
         openNightSummaryModal(summary);
       }
     }
- 
+
     function simulate(simDt) {
         state.nightElapsed += simDt;
         floatGoldTimer += simDt;
         passiveAffinityTimer += simDt;
- 
+
         ROOM_DEFINITIONS.forEach(def => {
           const room = state.rooms[def.id];
           const out = calculateRoomOutput(def.id);
@@ -3596,11 +3762,12 @@ Index
             state.nightEarnings += g;
             state.stats.gold += g;
             state.reputation += out.repPerSec * simDt * awayMult();
- 
+            state.stats.rep += out.repPerSec * simDt * awayMult();
+
             if (floatGoldTimer >= 2.2 && out.goldPerSec > 0.1) {
               spawnFloatingText(def.x + def.width * 0.5, -45, `+${formatNumber(Math.round(out.goldPerSec * 2.2))} Oro`, "#fde68a", 12);
             }
- 
+
             room.assigned.forEach(id => {
               const h = state.hired[id];
               if (!h || h.tired) return;
@@ -3618,7 +3785,8 @@ Index
               state.nightEarnings += g;
             state.stats.gold += g;
               state.reputation += out.repPerSec * simDt * awayMult();
- 
+              state.stats.rep += out.repPerSec * simDt * awayMult();
+
               const gainTick = Math.round(out.goldPerSec * 2.2);
               if (floatGoldTimer >= 2.2 && gainTick >= 1) {
                 spawnFloatingText(def.x + def.width * 0.5, -45, `+${formatNumber(gainTick)} Oro`, "#67e8f9", 12);
@@ -3634,7 +3802,7 @@ Index
             });
           }
         });
- 
+
         if (passiveAffinityTimer >= 15) {
           passiveAffinityTimer = 0;
           Object.keys(state.hired).forEach(idStr => {
@@ -3643,9 +3811,9 @@ Index
             if (h && !h.tired && getBunnyRoom(id)) addAffinity(id, getBunnyRoom(id) === "biblioteca" ? 3 : 1);
           });
         }
- 
+
         if (floatGoldTimer >= 2.2) floatGoldTimer = 0;
- 
+
         Object.keys(state.hired).forEach(idStr => {
           const id = Number(idStr);
           if (!getBunnyRoom(id)) {
@@ -3655,16 +3823,16 @@ Index
             if (h.tired && h.energy >= b.energiaMax * 0.4) h.tired = false;
           }
         });
- 
+
         updateVipAndFloats(simDt, simDt / state.speed);
- 
+
         if (staffed("teatro_lunar")) {
           showTimer += simDt;
           if (showTimer >= 90) {
             showTimer = 0;
             const room = state.rooms.teatro_lunar;
             const charm = room.assigned.reduce((acc, id) => acc + (state.hired[id].tired ? 0 : getEffectiveBunnyStats(id).encanto), 0);
-            const prize = Math.round(charm * 15 * (1 + (room.level - 1) * 0.35) * eclipseMult() * awayMult());
+            const prize = Math.round(charm * 15 * (1 + (room.level - 1) * 0.35) * globalMult() * awayMult());
             state.gold += prize;
             state.nightEarnings += prize;
             state.stats.gold += prize;
@@ -3675,18 +3843,18 @@ Index
         autoRotate();
         if (state.nightElapsed >= NIGHT_DURATION_SECONDS) endNightCycle();
     }
- 
+
     let showTimer = 0;
     const MAX_CATCH_UP_SECONDS = 8 * 3600;
     let lastSimTime = Date.now();
- 
+
     // Usa el reloj real: funciona aunque el navegador frene la pestaña oculta
     function advance() {
       const now = Date.now();
       const real = Math.min(MAX_CATCH_UP_SECONDS, Math.max(0, (now - lastSimTime) / 1000));
       lastSimTime = now;
       if (state.speed === 0 || isNightSummaryOpen || real === 0) return;
- 
+
       // Un salto grande (equipo dormido o juego cerrado) cuenta como ausencia
       const jump = real > 5;
       if ((jump || document.hidden) && !awayReport) startAway();
@@ -3699,10 +3867,10 @@ Index
         pending -= step;
       }
       catchingUp = false;
- 
+
       if (jump) renderAll();
       if (awayReport && !document.hidden) finishAway();
- 
+
       autoSaveTimer += real;
       if (autoSaveTimer >= 12) {
         autoSaveTimer = 0;
@@ -3715,7 +3883,7 @@ Index
         refreshLive();
       }
     }
- 
+
     const GUIDE_STEPS = [
       ["Tus salas", "Asigna integrantes a las salas para ganar Oro y Reputación. Combinar roles distintos da sinergia, y cada noche se paga la nómina."],
       ["Descanso", "Trabajar gasta energía. Con «Auto: Sí», las agotadas van a descansar y regresan solas."],
@@ -3724,7 +3892,7 @@ Index
       ["Para volver", "El castillo sigue en segundo plano o cerrado, con menor rendimiento. Un punto rojo en una pestaña indica algo pendiente."]
     ];
     let guideIndex = 0;
- 
+
     function renderGuide() {
       const [title, text] = GUIDE_STEPS[guideIndex];
       document.getElementById("guide-title").textContent = title;
@@ -3732,7 +3900,7 @@ Index
       document.getElementById("guide-step").textContent = `${guideIndex + 1} / ${GUIDE_STEPS.length}`;
       document.getElementById("btn-guide-next").textContent = guideIndex === GUIDE_STEPS.length - 1 ? "Entendido" : "Siguiente";
     }
- 
+
     function openGuide() {
       guideIndex = 0;
       renderGuide();
@@ -3740,7 +3908,7 @@ Index
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
- 
+
     function closeGuide() {
       const modal = document.getElementById("guide-modal");
       modal.classList.add("hidden");
@@ -3748,7 +3916,7 @@ Index
       state.guideSeen = true;
       saveState();
     }
- 
+
     document.getElementById("btn-guide").addEventListener("click", openGuide);
     document.getElementById("btn-guide-skip").addEventListener("click", closeGuide);
     document.getElementById("btn-guide-next").addEventListener("click", () => {
@@ -3756,11 +3924,11 @@ Index
       guideIndex += 1;
       renderGuide();
     });
- 
+
     function startAway() {
       awayReport = { seconds: 0, gold: state.gold, night: state.night, vips: 0, events: 0 };
     }
- 
+
     function finishAway() {
       const r = awayReport;
       awayReport = null;
@@ -3771,7 +3939,7 @@ Index
       renderAll();
       showAwayModal(r, gained);
     }
- 
+
     function showAwayModal(r, gained) {
       const mins = Math.round(r.seconds / 60);
       const time = mins >= 60 ? `${Math.floor(mins / 60)} h ${mins % 60} min` : `${mins} min`;
@@ -3791,13 +3959,13 @@ Index
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
- 
+
     document.getElementById("btn-close-scene").addEventListener("click", () => {
       const modal = document.getElementById("scene-modal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     });
- 
+
     document.getElementById("btn-claim-away").addEventListener("click", () => {
       state.gold += state.pendingBonus;
       state.stats.gold += state.pendingBonus;
@@ -3808,7 +3976,7 @@ Index
       saveState();
       renderAll();
     });
- 
+
     // Limpia lo que solo existe en pantalla al cambiar de partida
     function resetRuntime() {
       lastGoldSeen = state.gold;
@@ -3829,17 +3997,17 @@ Index
       saveState();
       renderAll();
     }
- 
+
     document.getElementById("btn-eclipse").addEventListener("click", () => {
       if (Object.keys(state.hired).length < ECLIPSE_MIN_HIRED) return;
       if (!confirm("Se reiniciarán oro, salas, integrantes y noches. Ganas +25% de Oro permanente. ¿Continuar?")) return;
       const prev = state;
       state = createInitialState();
-      Object.assign(state, { eclipses: prev.eclipses + 1, speed: prev.speed, autoRotate: prev.autoRotate, showSummary: prev.showSummary, stats: prev.stats, seenScenes: prev.seenScenes, guideSeen: prev.guideSeen });
+      Object.assign(state, { eclipses: prev.eclipses + 1, speed: prev.speed, autoRotate: prev.autoRotate, showSummary: prev.showSummary, stats: prev.stats, rankSeen: prev.rankSeen, seenScenes: prev.seenScenes, guideSeen: prev.guideSeen });
       resetRuntime();
       showToast(`Eclipse ${state.eclipses}: bono de Oro +${Math.round((eclipseMult() - 1) * 100)}%.`, "success");
     });
- 
+
     document.getElementById("btn-export").addEventListener("click", () => {
       saveState();
       const url = URL.createObjectURL(new Blob([JSON.stringify(state)], { type: "application/json" }));
@@ -3865,19 +4033,20 @@ Index
         showToast("Ese archivo no es una partida válida.", "error");
       }
     });
- 
+
     function frame(now) {
       const dt = Math.min(0.05, Math.max(0, (now - lastTimestamp) / 1000));
       lastTimestamp = now;
- 
+
       goldCoinController.update(dt);
+      animateRankGems(now);
       updateBunnyVisuals(dt);
       advance();
- 
+
       if (activeTab === "castillo") renderCastleCanvas();
       requestAnimationFrame(frame);
     }
- 
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         activeTab = btn.dataset.tab;
@@ -3889,7 +4058,7 @@ Index
         renderAll();
       });
     });
- 
+
     function syncSpeedButtons() {
       document.querySelectorAll(".speed-btn").forEach(btn => {
         const isActive = Number(btn.dataset.speed) === state.speed;
@@ -3898,7 +4067,7 @@ Index
           : "speed-btn px-3 py-1.5 text-xs font-medium rounded-lg opacity-80 hover:opacity-100";
       });
     }
- 
+
     document.querySelectorAll(".speed-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         state.speed = Number(btn.dataset.speed);
@@ -3907,12 +4076,12 @@ Index
         renderTopStats();
       });
     });
- 
+
     document.getElementById("btn-theme").addEventListener("click", () => {
       const next = document.documentElement.classList.contains("light") ? "dark" : "light";
       applyTheme(next);
     });
- 
+
     function syncToggles() {
       document.getElementById("btn-auto").textContent = state.autoRotate ? "Auto: Sí" : "Auto: No";
       document.getElementById("btn-summary").textContent = state.showSummary ? "Resumen: Sí" : "Resumen: No";
@@ -3927,11 +4096,11 @@ Index
       syncToggles();
       saveState();
     });
- 
+
     document.getElementById("btn-audio").addEventListener("click", () => {
       soundEngine.toggle();
     });
- 
+
     const grimoireDrawer = document.getElementById("grimoire-drawer");
     document.getElementById("btn-open-grimoire").addEventListener("click", () => {
       soundEngine.click();
@@ -3939,7 +4108,7 @@ Index
       grimoireDrawer.classList.remove("hidden");
       grimoireDrawer.classList.add("flex");
     });
- 
+
     document.getElementById("btn-close-grimoire").addEventListener("click", () => {
       grimoireDrawer.classList.add("hidden");
       grimoireDrawer.classList.remove("flex");
@@ -3950,19 +4119,19 @@ Index
         grimoireDrawer.classList.remove("flex");
       }
     });
- 
+
     const bunnyDetailModal = document.getElementById("bunny-detail-modal");
     document.getElementById("btn-close-bunny-detail").addEventListener("click", closeBunnyDetailModal);
     bunnyDetailModal.addEventListener("click", e => {
       if (e.target === bunnyDetailModal) closeBunnyDetailModal();
     });
- 
+
     const nightSummaryModal = document.getElementById("night-summary-modal");
     document.getElementById("btn-close-summary").addEventListener("click", closeNightSummaryModal);
     nightSummaryModal.addEventListener("click", e => {
       if (e.target === nightSummaryModal) closeNightSummaryModal();
     });
- 
+
     document.getElementById("btn-optimize-shift").addEventListener("click", optimizeShift);
     document.getElementById("btn-rest-all-tired").addEventListener("click", sendTiredBunniesToRest);
     document.getElementById("roster-filter-status").addEventListener("change", renderRoster);
@@ -3974,7 +4143,7 @@ Index
     document.getElementById("filter-status").addEventListener("change", renderRecruitment);
     document.getElementById("btn-save").addEventListener("click", () => saveState(true));
     document.getElementById("btn-clear-log").addEventListener("click", () => { state.logs = []; saveState(); renderLogs(); });
- 
+
     const resetModal = document.getElementById("reset-modal");
     document.getElementById("btn-reset").addEventListener("click", () => { resetModal.classList.remove("hidden"); resetModal.classList.add("flex"); });
     document.getElementById("btn-cancel-reset").addEventListener("click", () => { resetModal.classList.add("hidden"); resetModal.classList.remove("flex"); });
@@ -4003,7 +4172,7 @@ Index
       showToast("Progreso reiniciado.", "gold");
       renderAll();
     });
- 
+
     document.addEventListener("keydown", e => {
       if (e.key !== "Escape") return;
       if (!bunnyDetailModal.classList.contains("hidden")) {
@@ -4022,7 +4191,7 @@ Index
         resetModal.classList.remove("flex");
       }
     });
- 
+
     window.addEventListener("resize", resizeCanvas);
     window.addEventListener("load", () => {
       initTheme();
@@ -4031,6 +4200,7 @@ Index
       syncSpeedButtons();
       syncToggles();
       preloadBunnySprites();
+      document.fonts?.load("italic 700 16px 'Cormorant Garamond'");
       Object.keys(state.hired).forEach(id => ensureBunnyVisual(Number(id)));
       resizeCanvas();
       renderAll();
