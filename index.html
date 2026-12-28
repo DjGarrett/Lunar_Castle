@@ -237,6 +237,87 @@
     ::-webkit-scrollbar-track { background: rgba(11, 7, 20, 0.4); }
     ::-webkit-scrollbar-thumb { background: #3b2d59; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #5a4487; }
+    /* ---- Tema oscuro ---- */
+    html.dark { color-scheme: dark; --bg-obsidian: #08060f; --text-muted: rgba(233, 213, 255, 0.82); }
+    html.dark body {
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.55), transparent 100%),
+        radial-gradient(1px 1px at 70% 15%, rgba(255,255,255,0.45), transparent 100%),
+        radial-gradient(1.5px 1.5px at 45% 70%, rgba(253,230,138,0.45), transparent 100%),
+        radial-gradient(1px 1px at 85% 60%, rgba(186,230,253,0.45), transparent 100%),
+        radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.20), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(236, 72, 153, 0.10), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.09), transparent 48%);
+      background-attachment: fixed;
+    }
+    html.dark .glass-panel {
+      background: linear-gradient(165deg, rgba(27, 21, 46, 0.95), rgba(13, 10, 24, 0.97));
+      border-color: rgba(196, 181, 253, 0.16);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    html.dark .gold-border { border-color: rgba(229, 193, 88, 0.42); }
+    html.dark select option { background: #171128; color: #f3e8ff; }
+
+    /* ---- Tema claro ---- */
+    html.light { color-scheme: light; --bg-obsidian: #f3eef8; --text-main: #241a36; }
+    html.light body {
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(167, 139, 250, 0.28), transparent 42%),
+        radial-gradient(circle at 92% 8%, rgba(251, 191, 136, 0.32), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(244, 114, 182, 0.14), transparent 48%);
+      background-attachment: fixed;
+    }
+    html.light .glass-panel {
+      background: linear-gradient(165deg, #ffffff, #faf6fc);
+      border-color: rgba(92, 64, 132, 0.16);
+      box-shadow: 0 10px 26px rgba(76, 49, 117, 0.10);
+    }
+    html.light .gold-border { border-color: rgba(166, 124, 20, 0.45); }
+    html.light ::-webkit-scrollbar-track { background: #ebe4f3; }
+    html.light ::-webkit-scrollbar-thumb { background: #b6a3d4; }
+    html.light .text-amber-200:not(.keep-dark, .keep-dark *),
+    html.light .text-amber-300:not(.keep-dark, .keep-dark *),
+    html.light .text-amber-300\/80:not(.keep-dark, .keep-dark *),
+    html.light .text-amber-300\/90:not(.keep-dark, .keep-dark *),
+    html.light .text-amber-200\/80:not(.keep-dark, .keep-dark *) { color: #8a5a00; }
+    html.light .text-fuchsia-200:not(.keep-dark, .keep-dark *),
+    html.light .text-fuchsia-300:not(.keep-dark, .keep-dark *),
+    html.light .text-fuchsia-300\/80:not(.keep-dark, .keep-dark *) { color: #86198f; }
+    html.light .text-cyan-200:not(.keep-dark, .keep-dark *),
+    html.light .text-cyan-300:not(.keep-dark, .keep-dark *),
+    html.light .text-cyan-300\/80:not(.keep-dark, .keep-dark *) { color: #0e6378; }
+    html.light .text-emerald-200:not(.keep-dark, .keep-dark *),
+    html.light .text-emerald-300:not(.keep-dark, .keep-dark *),
+    html.light .text-emerald-300\/90:not(.keep-dark, .keep-dark *) { color: #05664a; }
+    html.light .text-rose-300:not(.keep-dark, .keep-dark *),
+    html.light .text-rose-400:not(.keep-dark, .keep-dark *) { color: #b0103a; }
+    html.light .text-pink-200:not(.keep-dark, .keep-dark *),
+    html.light .text-pink-300:not(.keep-dark, .keep-dark *) { color: #9d174d; }
+    html.light .text-sky-200:not(.keep-dark, .keep-dark *) { color: #075985; }
+    html.light .text-purple-100:not(.keep-dark, .keep-dark *),
+    html.light .text-purple-100\/80:not(.keep-dark, .keep-dark *),
+    html.light .text-purple-200\/75:not(.keep-dark, .keep-dark *) { color: #2b1f3d; }
+    html.light .bg-black\/30:not(.keep-dark, .keep-dark *),
+    html.light .bg-black\/35:not(.keep-dark, .keep-dark *),
+    html.light .bg-black\/40:not(.keep-dark, .keep-dark *),
+    html.light .bg-black\/45:not(.keep-dark, .keep-dark *),
+    html.light .bg-black\/50:not(.keep-dark, .keep-dark *),
+    html.light .bg-black\/55:not(.keep-dark, .keep-dark *),
+    html.light .bg-black\/60:not(.keep-dark, .keep-dark *),
+    html.light .bg-black\/70:not(.keep-dark, .keep-dark *) { background-color: rgba(92, 64, 132, 0.08); }
+    html.light .bg-white\/5:not(.keep-dark, .keep-dark *),
+    html.light .bg-white\/10:not(.keep-dark, .keep-dark *) { background-color: rgba(49, 34, 71, 0.06); }
+    html.light .border-white\/10:not(.keep-dark, .keep-dark *),
+    html.light .border-white\/15:not(.keep-dark, .keep-dark *),
+    html.light .border-white\/20:not(.keep-dark, .keep-dark *) { border-color: rgba(49, 34, 71, 0.18); }
+    html.light select:not(.keep-dark, .keep-dark *),
+    html.light input:not(.keep-dark, .keep-dark *) { background-color: #fffdf9; color: #2b1f3d; }
+    html.light .rarity-SSR:not(.keep-dark, .keep-dark *) { color: #7a4a00; }
+    html.light .rarity-SR:not(.keep-dark, .keep-dark *) { color: #86198f; }
+    html.light .rarity-R:not(.keep-dark, .keep-dark *) { color: #0e6378; }
+
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    button:not(:disabled):hover { filter: brightness(1.08); }
   </style>
 </head>
 <body class="antialiased selection:bg-fuchsia-500/30 selection:text-amber-200">
@@ -253,7 +334,7 @@
             </div>
             <div class="mt-2 flex flex-wrap items-center gap-2 text-xs">
               <canvas id="castle-rank-gem" width="112" height="112" style="width:56px;height:56px" aria-hidden="true"></canvas>
-              <span id="castle-rank" class="px-2.5 py-0.5 rounded-lg border font-semibold bg-black/40"></span>
+              <span id="castle-rank" class="keep-dark px-2.5 py-0.5 rounded-lg border font-semibold bg-black/40"></span>
               <span id="castle-rank-next" class="opacity-75 tabular-nums"></span>
             </div>
             <p id="roster-goal-label" class="mt-1.5 text-xs sm:text-sm opacity-80">
@@ -487,7 +568,7 @@
   <!-- Grimorio de Reclutamiento -->
   <div id="grimoire-drawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="grimoire-title">
     <div class="glass-panel gold-border rounded-t-2xl sm:rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-amber-300/25 bg-gradient-to-r from-[#26102c] via-[#170e28] to-[#261b10] flex flex-wrap items-center justify-between gap-3">
+      <div class="keep-dark px-5 py-4 border-b border-amber-300/25 bg-gradient-to-r from-[#26102c] via-[#170e28] to-[#261b10] flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 id="grimoire-title" class="font-serif-luxury text-lg sm:text-xl text-amber-200">Grimorio de Reclutamiento</h2>
           <p id="grimoire-offer-banner" class="text-xs text-amber-300/90">Oferta nocturna cargando...</p>
@@ -524,7 +605,7 @@
   <!-- Modal Ficha Completa de Chica Conejo -->
   <div id="bunny-detail-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="bunny-detail-title">
     <div class="glass-panel gold-border rounded-2xl w-full max-w-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-amber-300/25 bg-gradient-to-r from-[#26102c] via-[#170e28] to-[#261b10] flex items-center justify-between gap-3">
+      <div class="keep-dark px-5 py-4 border-b border-amber-300/25 bg-gradient-to-r from-[#26102c] via-[#170e28] to-[#261b10] flex items-center justify-between gap-3">
         <div>
           <h3 id="bunny-detail-title" class="font-serif-luxury text-lg sm:text-xl text-amber-200">Ficha de Integrante</h3>
           <p id="bunny-detail-subtitle" class="text-xs text-purple-200/75"></p>
@@ -555,7 +636,7 @@
 
   <!-- Mientras no estabas -->
   <div id="away-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-    <div class="glass-panel gold-border rounded-2xl max-w-md w-full p-6 space-y-4 text-purple-100" style="background:#140d24">
+    <div class="keep-dark glass-panel gold-border rounded-2xl max-w-md w-full p-6 space-y-4 text-purple-100" style="background:#140d24">
       <h3 class="font-serif-luxury text-lg text-amber-300">Mientras no estabas</h3>
       <div id="away-body" class="space-y-2 text-sm"></div>
       <div class="flex justify-end">
@@ -565,7 +646,7 @@
   </div>
 
   <div id="scene-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true">
-    <div class="gold-border rounded-2xl max-w-md w-full p-6 space-y-4 text-purple-100" style="background:#140d24">
+    <div class="keep-dark gold-border rounded-2xl max-w-md w-full p-6 space-y-4 text-purple-100" style="background:#140d24">
       <h3 id="scene-title" class="font-serif-luxury text-lg text-amber-300"></h3>
       <p id="scene-text" class="text-sm leading-relaxed"></p>
       <div class="flex justify-end">
@@ -575,7 +656,7 @@
   </div>
 
   <div id="guide-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true">
-    <div class="gold-border rounded-2xl max-w-md w-full p-6 space-y-4 text-purple-100" style="background:#140d24">
+    <div class="keep-dark gold-border rounded-2xl max-w-md w-full p-6 space-y-4 text-purple-100" style="background:#140d24">
       <div class="flex justify-between items-center">
         <h3 id="guide-title" class="font-serif-luxury text-lg text-amber-300"></h3>
         <span id="guide-step" class="text-xs opacity-70"></span>
@@ -889,7 +970,7 @@
     function renderRankShowcase() {
       const current = castleRankIndex();
       document.getElementById("rank-showcase").innerHTML = CASTLE_RANKS.map((r, i) => `
-        <div class="rounded-xl border p-3 text-center text-xs bg-black/35 ${i === current ? 'border-amber-300' : 'border-white/10'}">
+        <div class="keep-dark rounded-xl border p-3 text-center text-xs bg-black/35 text-purple-100 ${i === current ? 'border-amber-300' : 'border-white/10'}">
           <canvas data-rank-gem="${i}" width="180" height="180" style="width:90px;height:90px;margin:0 auto;${i > current ? 'filter:grayscale(0.8) brightness(0.6)' : ''}" aria-hidden="true"></canvas>
           <strong style="color:${r.color}">${r.nombre}</strong><br>
           <span class="opacity-75">${formatNumber(r.rep)} Rep · +${Math.round(i * RANK_BONUS * 100)}% Oro</span>
@@ -2300,9 +2381,10 @@
       hitboxes = [];
 
       const skyGrad = ctx.createLinearGradient(0, 0, 0, viewH);
-      skyGrad.addColorStop(0, "#07050f");
-      skyGrad.addColorStop(0.55, "#150c26");
-      skyGrad.addColorStop(1, "#0b0714");
+      const dawn = document.documentElement.classList.contains("light");
+      skyGrad.addColorStop(0, dawn ? "#8f86c9" : "#07050f");
+      skyGrad.addColorStop(0.55, dawn ? "#f0b9b4" : "#150c26");
+      skyGrad.addColorStop(1, dawn ? "#f8d9b8" : "#0b0714");
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, viewW, viewH);
 
@@ -2337,7 +2419,7 @@
         const room = state.rooms[def.id];
         const isSelected = selectedZoneId === def.id && selectedBunnyId === null;
 
-        ctx.fillStyle = "rgba(18, 12, 30, 0.72)";
+        ctx.fillStyle = dawn ? "rgba(76, 56, 112, 0.55)" : "rgba(18, 12, 30, 0.72)";
         ctx.fillRect(sx, 36, def.width, floorTop - 36);
 
         ctx.strokeStyle = isSelected ? "rgba(229, 193, 88, 0.55)" : "rgba(255, 255, 255, 0.08)";
@@ -2618,8 +2700,8 @@
       });
 
       const floorGrad = ctx.createLinearGradient(0, floorTop, 0, floorBottom);
-      floorGrad.addColorStop(0, "#1d142e");
-      floorGrad.addColorStop(1, "#0b0714");
+      floorGrad.addColorStop(0, dawn ? "#6d5a8c" : "#1d142e");
+      floorGrad.addColorStop(1, dawn ? "#47365f" : "#0b0714");
       ctx.fillStyle = floorGrad;
       ctx.fillRect(0, floorTop, viewW, floorBottom - floorTop);
 
